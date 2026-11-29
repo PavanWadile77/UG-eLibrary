@@ -34,6 +34,16 @@ const CATEGORY_ALIASES: Record<string, EducationCategory> = {
   bca: "BCA",
 };
 
+const BRANCH_ALIASES: Record<string, string> = {
+  // Explicit short forms already recognized by admin_panel/src/utils/branchUtils.ts.
+  cse: "computerscienceandengineering",
+  it: "informationtechnology",
+  aiandds: "artificialintelligenceanddatascience",
+  aiandml: "artificialintelligenceandmachinelearning",
+  entc: "electronicstelecommunicationengineering",
+  extc: "electronicstelecommunicationengineering",
+};
+
 export function normalizeEducationCategory(value: unknown): EducationCategory | null {
   if (typeof value !== "string") return null;
   return CATEGORY_ALIASES[value.trim().toLocaleLowerCase("en-US")] ?? null;
@@ -54,7 +64,8 @@ export function normalizeBranch(value: unknown): string | null {
     .toLocaleLowerCase("en-US")
     .replace(/&/g, " and ")
     .replace(/[^a-z0-9]+/g, "");
-  return branch.length > 0 && branch.length <= 100 ? branch : null;
+  const canonicalBranch = BRANCH_ALIASES[branch] ?? branch;
+  return canonicalBranch.length > 0 && canonicalBranch.length <= 100 ? canonicalBranch : null;
 }
 
 export function normalizeSemester(value: unknown): string | null {
@@ -128,6 +139,35 @@ export function createdAfterEligibility(
   return typeof createdAtMillis === "number" && Number.isFinite(createdAtMillis) &&
     typeof eligibleFromMillis === "number" && Number.isFinite(eligibleFromMillis) &&
     createdAtMillis >= eligibleFromMillis;
+}
+
+export function notificationRecipientMismatchReason(
+  profile: Record<string, unknown>,
+  documentUid: string,
+  target: NormalizedNotificationTarget,
+  createdAtMillis: number | null | undefined,
+  eligibleFromMillis: number | null | undefined,
+): string | null {
+  if (!documentUid || profile.userId !== documentUid) return "profile-uid-mismatch";
+  if (profile.role !== "student") return "profile-not-student";
+  if (profile.status !== "active") return "profile-not-active";
+  if (profile.approved === false) return "profile-not-approved";
+  if (typeof eligibleFromMillis !== "number" || !Number.isFinite(eligibleFromMillis)) return "missing-eligibility-cutoff";
+  if (!createdAfterEligibility(createdAtMillis, eligibleFromMillis)) return "resource-before-eligibility-cutoff";
+
+  const profileCollegeCode = profile.dteCode ?? profile.collegeCode;
+  const currentTarget = normalizeNotificationTarget({
+    educationCategory: typeof profile.educationCategory === "string" ? profile.educationCategory : "",
+    collegeCode: typeof profileCollegeCode === "string" || typeof profileCollegeCode === "number" ? String(profileCollegeCode) : "",
+    branch: typeof profile.branch === "string" ? profile.branch : "",
+    semester: typeof profile.semester === "string" || typeof profile.semester === "number" ? profile.semester : "",
+  });
+  if (!currentTarget) return "profile-target-incomplete-or-invalid";
+  if (currentTarget.educationCategory !== target.educationCategory) return "education-category-mismatch";
+  if (currentTarget.collegeCode !== target.collegeCode) return "college-code-mismatch";
+  if (currentTarget.branch !== target.branch) return "branch-mismatch";
+  if (currentTarget.semester !== target.semester) return "semester-mismatch";
+  return null;
 }
 
 export interface NotificationVisibilityRecord {

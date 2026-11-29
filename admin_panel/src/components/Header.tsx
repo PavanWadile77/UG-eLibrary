@@ -11,6 +11,7 @@ import {
   listenForUnreadCount,
   listenForUnreadNotifications,
   markNotificationRead,
+  ensureStudentNotificationEligibility,
   registerCurrentPushDevice,
 } from '../services/notifications';
 import { markThenHideNotification } from '../../../shared/notificationRead';
@@ -78,9 +79,39 @@ export default function Header({ title }: HeaderProps) {
       try {
         const profileSnap = await getDoc(doc(db, 'users', uid));
         if (cancelled || !profileSnap.exists()) return;
-        const profile = profileSnap.data();
+        let profile = profileSnap.data();
+        if (profile.role !== 'student') {
+          setUserProfile(profile);
+          return;
+        }
+        const hasNotificationProfile = profile.status === 'active' &&
+          typeof profile.notificationEligibleFrom?.toMillis === 'function' &&
+          typeof profile.educationCategoryNormalized === 'string' &&
+          typeof profile.collegeCodeNormalized === 'string' &&
+          typeof profile.branchNormalized === 'string' &&
+          typeof profile.semesterNormalized === 'string';
+        if (!hasNotificationProfile) {
+          try {
+            await ensureStudentNotificationEligibility();
+            const refreshedProfile = await getDoc(doc(db, 'users', uid));
+            if (!refreshedProfile.exists()) return;
+            profile = refreshedProfile.data();
+          } catch (error) {
+            if (cancelled) return;
+            setUserProfile(profile);
+            const code = (error as { code?: string })?.code;
+            if (code === 'functions/failed-precondition') {
+              setNotificationError('Complete your education category, college, branch, and semester in Profile Settings to receive notifications.');
+            } else {
+              setNotificationError('Could not initialize notification targeting. Please try again.');
+            }
+            console.error('Could not initialize notification eligibility:', error);
+            return;
+          }
+        }
+        if (cancelled) return;
         setUserProfile(profile);
-        if (profile.role !== 'student') return;
+        if (!profile.notificationEligibleFrom || profile.status !== 'active') return;
         unsubscribeCount = listenForUnreadCount(uid, setUnreadCount, (error) => {
           setNotificationError('Could not load unread count. Please try again.');
           console.error('Notification count listener failed:', error);

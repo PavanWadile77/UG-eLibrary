@@ -6,6 +6,7 @@ import {
   hasMatchingTarget,
   isAuthorizedUploaderForTarget,
   isNotificationVisibleToStudent,
+  notificationRecipientMismatchReason,
   normalizeNotificationTarget,
   notificationTopic,
   notificationTopicsForStudent,
@@ -29,6 +30,47 @@ test("normalizes category, DTE code, branch, and semester consistently", () => {
     semester: "3",
   });
   assert.equal(notificationTopic(target!), "college_05545_engineering_computerengineering_sem_3");
+});
+
+test("normalizes only explicit branch aliases to their verified canonical labels", () => {
+  assert.equal(normalizeNotificationTarget({ ...engineeringSem3, branch: "IT" })?.branch, "informationtechnology");
+  assert.equal(normalizeNotificationTarget({ ...engineeringSem3, branch: "Information Technology" })?.branch, "informationtechnology");
+  assert.equal(normalizeNotificationTarget({ ...engineeringSem3, branch: "CSE" })?.branch, "computerscienceandengineering");
+  assert.equal(normalizeNotificationTarget({ ...engineeringSem3, branch: "Computer Science and Engineering" })?.branch, "computerscienceandengineering");
+  assert.equal(normalizeNotificationTarget({ ...engineeringSem3, branch: "AI & DS" })?.branch, "artificialintelligenceanddatascience");
+  assert.notEqual(normalizeNotificationTarget({ ...engineeringSem3, branch: "Computer Engineering" })?.branch,
+    normalizeNotificationTarget({ ...engineeringSem3, branch: "Computer Science and Engineering" })?.branch);
+});
+
+test("missing or invalid target dimensions are excluded", () => {
+  assert.equal(normalizeNotificationTarget({ ...engineeringSem3, educationCategory: "" }), null);
+  assert.equal(normalizeNotificationTarget({ ...engineeringSem3, collegeCode: " " }), null);
+  assert.equal(normalizeNotificationTarget({ ...engineeringSem3, branch: "" }), null);
+  assert.equal(normalizeNotificationTarget({ ...engineeringSem3, semester: "All Semesters" }), null);
+});
+
+test("recipient revalidation reports the exact mismatched dimension and fails closed", () => {
+  const target = normalizeNotificationTarget(engineeringSem3)!;
+  const profile = {
+    userId: "student-a",
+    role: "student",
+    status: "active",
+    approved: true,
+    educationCategory: "Engineering",
+    dteCode: "05545",
+    branch: "Computer Engineering",
+    semester: "Sem 3",
+  };
+  const mismatch = (patch: Record<string, unknown>) => notificationRecipientMismatchReason(
+    { ...profile, ...patch }, "student-a", target, 101, 100,
+  );
+  assert.equal(mismatch({}), null);
+  assert.equal(mismatch({ dteCode: "01002" }), "college-code-mismatch");
+  assert.equal(mismatch({ branch: "Information Technology" }), "branch-mismatch");
+  assert.equal(mismatch({ semester: "5" }), "semester-mismatch");
+  assert.equal(mismatch({ educationCategory: "Pharmacy" }), "education-category-mismatch");
+  assert.equal(mismatch({ dteCode: "" }), "profile-target-incomplete-or-invalid");
+  assert.equal(notificationRecipientMismatchReason(profile, "student-b", target, 101, 100), "profile-uid-mismatch");
 });
 
 test("receives only the exact four-field tuple", () => {
@@ -87,16 +129,25 @@ test("general notification inbox records are visible only to their own eligible 
   assert.equal(isNotificationVisibleToStudent(notification, "student-a", engineeringSem3, 99, 100), false);
 });
 
-test("topic changes move the device from the old tuple to the new tuple", () => {
-  const oldTarget = normalizeNotificationTarget(engineeringSem3)!;
-  const newTarget = normalizeNotificationTarget({ ...engineeringSem3, semester: "4" })!;
-  const oldTopics = notificationTopicsForStudent(notificationTopic(oldTarget));
-  const newTopics = notificationTopicsForStudent(notificationTopic(newTarget));
-  assert.ok(oldTopics.includes("college_05545_engineering_computerengineering_sem_3"));
-  assert.ok(newTopics.includes("college_05545_engineering_computerengineering_sem_4"));
-  assert.ok(oldTopics.includes("announcements"));
-  assert.ok(newTopics.includes("announcements"));
-  assert.notEqual(oldTopics.find((topic) => topic.startsWith("college_")), newTopics.find((topic) => topic.startsWith("college_")));
+test("college, branch, semester, or category changes replace the exact topic", () => {
+  const changes = [
+    { collegeCode: "01002" },
+    { branch: "Information Technology" },
+    { semester: "4" },
+    { educationCategory: "Pharmacy" },
+  ];
+  for (const change of changes) {
+    const oldTarget = normalizeNotificationTarget(engineeringSem3)!;
+    const newTarget = normalizeNotificationTarget({ ...engineeringSem3, ...change })!;
+    const oldTopics = notificationTopicsForStudent(notificationTopic(oldTarget));
+    const newTopics = notificationTopicsForStudent(notificationTopic(newTarget));
+    assert.ok(oldTopics.includes("college_05545_engineering_computerengineering_sem_3"));
+    assert.ok(newTopics.includes(notificationTopic(newTarget)));
+    assert.ok(oldTopics.includes("announcements"));
+    assert.ok(newTopics.includes("announcements"));
+    assert.notEqual(oldTopics.find((topic) => topic.startsWith("college_")),
+      newTopics.find((topic) => topic.startsWith("college_")));
+  }
   assert.deepEqual(notificationTopicsForStudent(null), []);
 });
 

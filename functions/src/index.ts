@@ -10,6 +10,7 @@ import {
   isAuthorizedUploaderForTarget,
   notificationTopic,
   notificationTopicsForStudent,
+  notificationRecipientMismatchReason,
   recipientNotificationId,
   unreadCountDeltaForTransition,
   type NormalizedNotificationTarget,
@@ -97,14 +98,25 @@ async function getActiveRecipients(
     .limit(PAGE_SIZE);
   if (cursor) query = query.startAfter(cursor) as typeof query;
   const snapshot = await query.get();
-  const recipients = snapshot.docs.filter((doc) => {
+  const recipients: FirebaseFirestore.QueryDocumentSnapshot[] = [];
+  const rejectionReasons: Record<string, number> = {};
+  for (const doc of snapshot.docs) {
     const profile = doc.data();
-    const eligibleMillis = timestampMillis(profile.notificationEligibleFrom);
-    const currentTarget = profileTarget(profile);
-    return profileIsEligible(profile, doc.id) && !!eligibleMillis && createdAt.toMillis() >= eligibleMillis &&
-      currentTarget?.branch === target.branch && currentTarget.collegeCode === target.collegeCode &&
-      currentTarget.educationCategory === target.educationCategory && currentTarget.semester === target.semester;
-  });
+    const rejectionReason = notificationRecipientMismatchReason(
+      profile,
+      doc.id,
+      target,
+      createdAt.toMillis(),
+      timestampMillis(profile.notificationEligibleFrom),
+    );
+    if (rejectionReason) rejectionReasons[rejectionReason] = (rejectionReasons[rejectionReason] || 0) + 1;
+    else recipients.push(doc);
+  }
+  if (Object.keys(rejectionReasons).length > 0) {
+    logger.warn("Notification recipient candidates failed exact profile revalidation", {
+      mismatchReasonCounts: rejectionReasons,
+    });
+  }
   return { docs: snapshot.docs, recipients };
 }
 

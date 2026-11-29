@@ -128,6 +128,11 @@ export async function registerCurrentPushDevice(uid: string) {
   return (result.data as { registered?: boolean }).registered === true;
 }
 
+export async function ensureStudentNotificationEligibility() {
+  if (!functions) throw new Error("Notification services are unavailable.");
+  return httpsCallable<void, { eligibleFromMillis: number }>(functions, "ensureNotificationEligibility")();
+}
+
 export async function unregisterCurrentPushDevice() {
   if (!functions) return;
   const token = await getCurrentPushToken();
