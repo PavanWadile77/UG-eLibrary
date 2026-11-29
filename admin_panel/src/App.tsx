@@ -2,8 +2,9 @@ import React, { useState, useEffect, createContext } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
+import { httpsCallable } from 'firebase/functions';
 import { Loader2 } from 'lucide-react';
-import { auth, db, isFirebaseDemo } from './firebase';
+import { auth, db, functions, isFirebaseDemo } from './firebase';
 
 import Sidebar from './components/Sidebar';
 import Login from './pages/Login';
@@ -64,24 +65,37 @@ function ProtectedLayout({ children, requireRole }: ProtectedLayoutProps & { req
     }
 
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      setCurrentUser(user);
+      setUserProfile(null);
+      setCheckingAuth(true);
       if (user) {
-        setCurrentUser(user);
         try {
-          const userDoc = await getDoc(doc(db, 'users', user.uid));
+          let userDoc = await getDoc(doc(db, 'users', user.uid));
           if (userDoc.exists()) {
-            setUserProfile(userDoc.data());
+            let profile = userDoc.data();
+            if (profile.role === 'student' && functions) {
+              try {
+                await httpsCallable(functions, 'ensureNotificationEligibility')();
+                userDoc = await getDoc(doc(db, 'users', user.uid));
+                if (userDoc.exists()) profile = userDoc.data();
+              } catch (error) {
+                // Inbox access fails closed until the server initializes eligibility.
+                console.warn('Notification eligibility could not be initialized.', error);
+              }
+            }
+            if (auth.currentUser?.uid === user.uid) setUserProfile(profile);
           } else {
-            setUserProfile(null); // No profile exists yet, needs onboarding
+            if (auth.currentUser?.uid === user.uid) setUserProfile(null);
           }
         } catch (e) {
           console.error("Authentication verify error:", e);
-          setUserProfile(null);
+          if (auth.currentUser?.uid === user.uid) setUserProfile(null);
         }
       } else {
         setCurrentUser(null);
         setUserProfile(null);
       }
-      setCheckingAuth(false);
+      if (!user || auth.currentUser?.uid === user.uid) setCheckingAuth(false);
     });
 
     return unsubscribe;
@@ -105,6 +119,24 @@ function ProtectedLayout({ children, requireRole }: ProtectedLayoutProps & { req
 
   if (!currentUser) {
     return <Navigate to="/login" replace />;
+  }
+
+  if (userProfile?.status === 'suspended' || userProfile?.approved === false && userProfile?.role === 'student') {
+    return <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6 text-center">
+      <div className="max-w-md rounded-2xl border border-rose-100 bg-white p-8 shadow-sm">
+        <h1 className="text-xl font-extrabold text-slate-900">Account access is unavailable</h1>
+        <p className="mt-2 text-sm text-slate-600">Please contact your UG eLibrary administrator for help.</p>
+      </div>
+    </div>;
+  }
+
+  if (userProfile?.role === 'teacher' && userProfile?.status !== 'active') {
+    return <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6 text-center">
+      <div className="max-w-md rounded-2xl border border-blue-100 bg-white p-8 shadow-sm">
+        <h1 className="text-xl font-extrabold text-slate-900">Teacher access is pending approval</h1>
+        <p className="mt-2 text-sm text-slate-600">Your verified teaching profile will be available after an administrator approves it.</p>
+      </div>
+    </div>;
   }
 
   // If user is logged in but has no profile, force them to onboarding

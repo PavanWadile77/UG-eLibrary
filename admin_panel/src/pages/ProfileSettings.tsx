@@ -6,6 +6,7 @@ import { User, School, Target, Save, CheckCircle2, AlertCircle, Moon, Bell, Sett
 import SearchableCollegeDropdown, { College } from '../components/SearchableCollegeDropdown';
 import { DEFAULT_BRANCHES, processBranches, getCollegeBranches, getPharmacyBranches, getPolytechnicBranches, getBCABranches } from '../utils/branchUtils';
 import { POLYTECHNIC_SEMESTERS } from '../constants';
+import { registerCurrentPushDevice } from '../services/notifications';
 
 export default function ProfileSettings() {
   const [loading, setLoading] = useState(false);
@@ -26,6 +27,27 @@ export default function ProfileSettings() {
   // UI toggles
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('theme') === 'dark');
   const [emailNotifs, setEmailNotifs] = useState(true);
+  const [pushLoading, setPushLoading] = useState(false);
+  const [pushMessage, setPushMessage] = useState('');
+
+  const handleEnablePush = async () => {
+    const uid = auth?.currentUser?.uid;
+    if (!uid) return;
+    setPushLoading(true);
+    setPushMessage('');
+    try {
+      if (!('Notification' in window)) throw new Error('This browser does not support push notifications.');
+      const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+      if (permission !== 'granted') throw new Error('Notification permission was not granted.');
+      const registered = await registerCurrentPushDevice(uid);
+      if (!registered) throw new Error('Push setup is unavailable. Check the Firebase web push configuration.');
+      setPushMessage('Push alerts are enabled for your current verified study group.');
+    } catch (error: any) {
+      setPushMessage(error?.message || 'Could not enable push alerts.');
+    } finally {
+      setPushLoading(false);
+    }
+  };
 
   const handleThemeToggle = () => {
     const newMode = !darkMode;
@@ -85,12 +107,14 @@ export default function ProfileSettings() {
     try {
       const updatedData = {
         name: name.trim(),
-        collegeName: selectedCollege ? selectedCollege.name : profile.collegeName,
-        dteCode: selectedCollege ? selectedCollege.dteCode : profile.dteCode,
-        branch,
-        semester,
-        educationCategory,
-        notificationsEnabled: emailNotifs
+        notificationsEnabled: emailNotifs,
+        ...(profile.role === 'student' ? {
+          collegeName: selectedCollege ? selectedCollege.name : profile.collegeName,
+          dteCode: selectedCollege ? selectedCollege.dteCode : profile.dteCode,
+          branch,
+          semester,
+          educationCategory
+        } : {})
       };
 
       const nameChanged = name.trim() !== profile.name;
@@ -261,6 +285,7 @@ export default function ProfileSettings() {
                 <label className="block text-[15px] font-medium text-[#6B7280] dark:text-slate-400 mb-2">Education Category</label>
                 <select
                   value={educationCategory}
+                  disabled={profile.role !== 'student'}
                   onChange={(e) => {
                     setEducationCategory(e.target.value as any);
                     setSelectedCollege(null);
@@ -283,6 +308,7 @@ export default function ProfileSettings() {
                 <label className="block text-[15px] font-medium text-[#6B7280] dark:text-slate-400 mb-2">College / Institute</label>
                 <div className="dark:text-slate-800 font-medium">
                   <SearchableCollegeDropdown
+                    disabled={profile.role !== 'student'}
                     value={selectedCollege ? selectedCollege.dteCode : ''}
                     educationCategory={educationCategory}
                     onChange={(c) => {
@@ -308,6 +334,7 @@ export default function ProfileSettings() {
                 <label className="block text-[15px] font-medium text-[#6B7280] dark:text-slate-400 mb-2">Branch / Department</label>
                 <select
                   value={branch}
+                  disabled={profile.role !== 'student'}
                   onChange={e => setBranch(e.target.value)}
                   className="w-full h-[56px] border border-[#E5E7EB] dark:border-slate-600 bg-white dark:bg-slate-800 dark:text-white rounded-[16px] px-4 text-[16px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-medium hover:border-slate-300 dark:hover:border-slate-500 shadow-sm appearance-none cursor-pointer"
                 >
@@ -329,6 +356,7 @@ export default function ProfileSettings() {
                 <label className="block text-[15px] font-medium text-[#6B7280] dark:text-slate-400 mb-2">Current Semester</label>
                 <select
                   value={semester}
+                  disabled={profile.role !== 'student'}
                   onChange={e => setSemester(e.target.value)}
                   className="w-full h-[56px] border border-[#E5E7EB] dark:border-slate-600 bg-white dark:bg-slate-800 dark:text-white rounded-[16px] px-4 text-[16px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-medium hover:border-slate-300 dark:hover:border-slate-500 shadow-sm appearance-none cursor-pointer"
                 >
@@ -401,6 +429,19 @@ export default function ProfileSettings() {
                 <div className={`absolute top-1 w-6 h-6 rounded-full bg-white transition-all shadow-sm ${darkMode ? 'left-8' : 'left-1'}`} />
               </button>
             </div>
+
+            {profile.role === 'student' && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2 border-t border-slate-100 dark:border-slate-700 pt-5">
+                <div>
+                  <p className="font-semibold text-slate-900 dark:text-slate-200 text-[16px]">Push Notifications</p>
+                  <p className="text-[14px] font-medium text-[#6B7280] dark:text-slate-400 mt-0.5">Receive alerts for your college, course, branch, and semester.</p>
+                  {pushMessage && <p role="status" className="mt-2 text-[13px] font-semibold text-blue-600 dark:text-blue-400">{pushMessage}</p>}
+                </div>
+                <button type="button" disabled={pushLoading} onClick={() => void handleEnablePush()} className="rounded-full bg-blue-600 px-5 py-2.5 text-[13px] font-extrabold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60">
+                  {pushLoading ? 'Enabling…' : 'Enable Push Alerts'}
+                </button>
+              </div>
+            )}
 
             <div className="flex items-center justify-between py-2">
               <div className="flex items-center gap-5">

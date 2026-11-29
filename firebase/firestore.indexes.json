@@ -1,6 +1,40 @@
 {
   "indexes": [
     {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "role", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "educationCategoryNormalized", "order": "ASCENDING" },
+        { "fieldPath": "collegeCodeNormalized", "order": "ASCENDING" },
+        { "fieldPath": "branchNormalized", "order": "ASCENDING" },
+        { "fieldPath": "semesterNormalized", "order": "ASCENDING" },
+        { "fieldPath": "notificationEligibleFrom", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "notifications",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "recipientUserId", "order": "ASCENDING" },
+        { "fieldPath": "isRead", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "notifications",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "recipientUserId", "order": "ASCENDING" },
+        { "fieldPath": "isRead", "order": "ASCENDING" },
+        { "fieldPath": "educationCategoryNormalized", "order": "ASCENDING" },
+        { "fieldPath": "collegeCodeNormalized", "order": "ASCENDING" },
+        { "fieldPath": "branchNormalized", "order": "ASCENDING" },
+        { "fieldPath": "semesterNormalized", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "folders",
       "queryScope": "COLLECTION",
       "fields": [

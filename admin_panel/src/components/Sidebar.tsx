@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { LayoutDashboard, Users, School, FolderOpen, Bell, LogOut, BookOpen, FileText, Settings, X, Trophy } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { auth, isFirebaseDemo } from '../firebase';
+import { unregisterCurrentPushDevice } from '../services/notifications';
 import { MobileMenuContext } from '../App';
 
 export default function Sidebar({ userProfile }: { userProfile?: any }) {
@@ -51,6 +52,9 @@ export default function Sidebar({ userProfile }: { userProfile?: any }) {
         navigate('/login');
         return;
       }
+      await unregisterCurrentPushDevice().catch((error) => {
+        console.warn('Push device could not be unregistered before logout.', error);
+      });
       await signOut(auth);
       navigate('/login');
     } catch (error) {

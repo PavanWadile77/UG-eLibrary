@@ -1,104 +1,252 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Helper functions
+    // Assumed data models for notification-related paths:
+    // users/{uid}: userId, role, status, approved, name, email, dteCode, branch,
+    // educationCategory, semester, notificationEligibleFrom and server-normalized
+    // target fields. User profile documents can also contain existing app fields.
+    // notifications/{id}: one recipient per document; immutable target fields,
+    // message/body, source IDs, createdAt, isRead, readAt, and nullable resource IDs.
+    // notificationDevices/{tokenHash}: Admin SDK only; never readable by clients.
+    // notificationCampaigns/{campaignId}: Admin SDK writes; admin-only client reads.
+
     function isAuthenticated() {
       return request.auth != null;
     }
-    
-    function getUserData() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-    }
-    
-    function getUserRole() {
-      return getUserData().role;
-    }
-    
-    function isAdmin() {
-      return isAuthenticated() && (getUserRole() == 'admin');
-    }
-    
+
     function isOwner(userId) {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
-    // --- COLLECTION RULES ---
+    function isDocOwner() {
+      return isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
 
-    // Users collection (Students and Admins)
+    function uidUnchanged() {
+      return isAuthenticated() && request.resource.data.userId == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return request.resource.data.userId == resource.data.userId &&
+        request.resource.data.userId == request.auth.uid;
+    }
+
+    function userData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        userData().role == 'admin' && userData().status != 'suspended';
+    }
+
+    function isVerifiedTeacher() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        userData().userId == request.auth.uid && userData().role == 'teacher' &&
+        userData().status == 'active' && userData().approved != false;
+    }
+
+    function validName(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 100;
+    }
+
+    // The self-service validator is used on both profile create and update.
+    function isValidUser(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        validName(data) && data.role in ['student', 'teacher', 'admin'] &&
+        (!('email' in data) || data.email == null || (data.email is string && data.email.size() <= 320)) &&
+        (!('dteCode' in data) || data.dteCode == null || (data.dteCode is string && data.dteCode.size() <= 24)) &&
+        (!('branch' in data) || data.branch == null || (data.branch is string && data.branch.size() <= 120)) &&
+        (!('semester' in data) || data.semester == null || (data.semester is string && data.semester.size() <= 20)) &&
+        (!('educationCategory' in data) || data.educationCategory == null ||
+          data.educationCategory in ['Engineering', 'Pharmacy', 'Polytechnic', 'B.Sc. Nursing', 'BCA']) &&
+        (!('competitiveInterests' in data) || (data.competitiveInterests is list && data.competitiveInterests.size() <= 20 &&
+          data.competitiveInterests.hasOnly(['UPSC', 'MPSC', 'SSC', 'Banking', 'Railway', 'Defence']))) &&
+        (!('notificationsEnabled' in data) || data.notificationsEnabled is bool);
+    }
+
+    function validSelfProfileCreate(userId) {
+      return isValidUser(request.resource.data, userId) && uidUnchanged() &&
+        !request.resource.data.keys().hasAny([
+          'notificationEligibleFrom', 'educationCategoryNormalized', 'collegeCodeNormalized',
+          'branchNormalized', 'semesterNormalized'
+        ]) &&
+        ((request.resource.data.role == 'student' && request.resource.data.status == 'active' &&
+          request.resource.data.approved == true) ||
+         (request.resource.data.role == 'teacher' && request.resource.data.status == 'pending_approval' &&
+          request.resource.data.approved == false));
+    }
+
+    function selfProfileFieldsOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'name', 'collegeName', 'dteCode', 'branch', 'semester', 'educationCategory',
+        'competitiveInterests', 'notificationsEnabled', 'photoUrl', 'photoURL'
+      ]);
+    }
+
+    function selfProfileUpdateAllowed(userId) {
+      return isOwner(userId) && isDocOwner() && uidNotModified() &&
+        isValidUser(request.resource.data, userId) &&
+        resource.data.role == request.resource.data.role &&
+        resource.data.status == request.resource.data.status &&
+        resource.data.approved == request.resource.data.approved &&
+        selfProfileFieldsOnly() &&
+        (resource.data.role == 'student' || request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'notificationsEnabled', 'photoUrl', 'photoURL'
+        ]));
+    }
+
+    function hasTeacherResourceScope(data) {
+      return isVerifiedTeacher() && data.uploadedBy == request.auth.uid &&
+        data.targetCollegeDte == userData().dteCode &&
+        data.targetBranch == userData().branch &&
+        data.educationCategory == userData().educationCategory;
+    }
+
+    function validResource(data) {
+      return data.uploadedBy is string && data.uploadedBy.size() > 0 && data.uploadedBy.size() <= 128 &&
+        (('title' in data && data.title is string && data.title.size() > 0 && data.title.size() <= 200) ||
+         ('name' in data && data.name is string && data.name.size() > 0 && data.name.size() <= 200)) &&
+        data.createdAt is timestamp && (!('description' in data) || (data.description is string && data.description.size() <= 4000)) &&
+        (!('url' in data) || data.url == null || (data.url is string && data.url.size() <= 2048));
+    }
+
+    function immutableResourceFields() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+        'uploadedBy', 'createdAt', 'targetCollegeDte', 'targetBranch', 'educationCategory', 'collegeCode', 'semester'
+      ]);
+    }
+
+    function validNotification(data) {
+      return data.keys().hasOnly([
+          'notificationId', 'sourceId', 'idempotencyKey', 'recipientUserId', 'title', 'body', 'type', 'targetType',
+          'educationCategory', 'educationCategoryNormalized', 'collegeCode', 'collegeCodeNormalized', 'branch',
+          'branchNormalized', 'semester', 'semesterNormalized', 'createdAt', 'isRead', 'readAt', 'relatedFileId',
+          'folderId', 'url', 'sourceUploaderUid', 'unreadCountApplied'
+        ]) &&
+        data.keys().hasAll([
+          'notificationId', 'sourceId', 'idempotencyKey', 'recipientUserId', 'title', 'body', 'type', 'targetType',
+          'educationCategory', 'educationCategoryNormalized', 'collegeCode', 'collegeCodeNormalized', 'branch',
+          'branchNormalized', 'semester', 'semesterNormalized', 'createdAt', 'isRead', 'readAt', 'relatedFileId',
+          'folderId', 'url'
+        ]) &&
+        data.notificationId is string && data.notificationId.size() <= 200 &&
+        data.sourceId is string && data.sourceId.size() <= 200 &&
+        data.idempotencyKey is string && data.idempotencyKey.size() <= 300 &&
+        data.recipientUserId is string && data.recipientUserId.size() <= 128 &&
+        data.title is string && data.title.size() > 0 && data.title.size() <= 120 &&
+        data.body is string && data.body.size() <= 500 && data.type is string && data.type.size() <= 40 &&
+        data.targetType in ['academic', 'general'] &&
+        data.educationCategory is string && data.educationCategory.size() <= 40 &&
+        data.educationCategoryNormalized is string && data.educationCategoryNormalized.size() <= 40 &&
+        data.collegeCode is string && data.collegeCode.size() <= 24 &&
+        data.collegeCodeNormalized is string && data.collegeCodeNormalized.size() <= 24 &&
+        data.branch is string && data.branch.size() <= 120 && data.branchNormalized is string && data.branchNormalized.size() <= 100 &&
+        data.semester is string && data.semester.size() <= 20 && data.semesterNormalized is string && data.semesterNormalized.size() <= 20 &&
+        data.createdAt is timestamp && data.isRead is bool && (data.readAt == null || data.readAt is timestamp) &&
+        (data.relatedFileId == null || (data.relatedFileId is string && data.relatedFileId.size() <= 200)) &&
+        (data.folderId == null || (data.folderId is string && data.folderId.size() <= 200)) &&
+        (data.url == null || (data.url is string && data.url.size() <= 2048 && data.url.matches('^https?://.*'))) &&
+        (!('sourceUploaderUid' in data) || data.sourceUploaderUid == null ||
+          (data.sourceUploaderUid is string && data.sourceUploaderUid.size() <= 128)) &&
+        (!('unreadCountApplied' in data) || data.unreadCountApplied is bool) &&
+        ((data.targetType == 'general' && data.educationCategoryNormalized == 'general' &&
+          data.collegeCodeNormalized == '*' && data.branchNormalized == '*' && data.semesterNormalized == '*') ||
+         (data.targetType == 'academic' && data.educationCategoryNormalized != 'general' &&
+          data.collegeCodeNormalized != '*' && data.branchNormalized != '*' && data.semesterNormalized != '*'));
+    }
+
     match /users/{userId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated() && isOwner(userId);
-      allow update: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      // User profiles can contain contact details, so other students cannot read them.
+      allow read: if isOwner(userId) || isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if (isOwner(userId) && validSelfProfileCreate(userId)) ||
+        (isAdmin() && isValidUser(request.resource.data, userId));
+      allow update: if (isAdmin() && isValidUser(request.resource.data, userId) && uidNotModified()) ||
+        selfProfileUpdateAllowed(userId);
       allow delete: if isAdmin();
     }
 
-    // Colleges (DTE Codes)
+    match /notifications/{notificationId} {
+      // Legacy shared documents remain available to admins only. New records are UID-scoped.
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.recipientUserId == request.auth.uid);
+      // Only trusted Admin SDK functions create or remove notification records.
+      allow create, delete: if false;
+      allow update: if isAuthenticated() && resource.data.recipientUserId == request.auth.uid &&
+        resource.data.isRead == false && validNotification(request.resource.data) &&
+        request.resource.data.isRead == true && request.resource.data.readAt == request.time &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead', 'readAt']);
+    }
+
+    // Tokens and campaign metadata are managed by trusted Functions only.
+    match /notificationDevices/{deviceId} {
+      allow read, write: if false;
+    }
+    match /notificationCounts/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow write: if false;
+    }
+    match /notificationCampaigns/{campaignId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
     match /colleges/{collegeId} {
       allow read: if isAuthenticated();
       allow write: if isAdmin();
     }
-
-    // Branches
     match /branches/{branchId} {
       allow read: if isAuthenticated();
       allow write: if isAdmin();
     }
-
-    // Years
     match /years/{yearId} {
       allow read: if isAuthenticated();
       allow write: if isAdmin();
     }
-
-    // Subjects
     match /subjects/{subjectId} {
       allow read: if isAuthenticated();
-      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+      allow create: if isAdmin() || (isVerifiedTeacher() && request.resource.data.collegeDte == userData().dteCode &&
+        request.resource.data.branch == userData().branch && request.resource.data.name is string &&
+        request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100 &&
+        request.resource.data.semester is string && request.resource.data.semester.size() <= 20);
+      allow update, delete: if isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == request.auth.uid);
     }
-
-    // Resources
     match /resources/{resourceId} {
       allow read: if isAuthenticated();
-      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+      allow create: if isAdmin() || (validResource(request.resource.data) &&
+        ((request.resource.data.isCompetitive == true && isVerifiedTeacher() && request.resource.data.uploadedBy == request.auth.uid) ||
+         (hasTeacherResourceScope(request.resource.data) && validResource(request.resource.data))));
+      allow update: if isAdmin() || (isVerifiedTeacher() && resource.data.uploadedBy == request.auth.uid &&
+        validResource(request.resource.data) && immutableResourceFields());
+      allow delete: if isAdmin() || (isVerifiedTeacher() && resource.data.uploadedBy == request.auth.uid);
     }
-
-    // Folders (Unlimited nesting system)
     match /folders/{folderId} {
       allow read: if isAuthenticated();
-      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+      allow create: if isAdmin() || (isVerifiedTeacher() && request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.dteCode == userData().dteCode && request.resource.data.branch == userData().branch);
+      allow update: if isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == request.auth.uid &&
+        request.resource.data.dteCode == userData().dteCode && request.resource.data.branch == userData().branch);
+      allow delete: if isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == request.auth.uid);
     }
-
-    // Files (Notes, Books, PDFs, Videos, Audio)
     match /files/{fileId} {
       allow read: if isAuthenticated();
-      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+      allow write: if isAdmin() || (isVerifiedTeacher() && request.resource.data.uploadedBy == request.auth.uid &&
+        request.resource.data.dteCode == userData().dteCode && request.resource.data.branch == userData().branch);
     }
 
-    // History System (Automatically stored student logs)
     match /history/{historyId} {
-      allow read, write: if isAuthenticated() && (request.resource.data.userId == request.auth.uid || resource.data.userId == request.auth.uid || isAdmin());
+      allow read, write: if isAuthenticated() &&
+        (request.resource.data.userId == request.auth.uid || resource.data.userId == request.auth.uid || isAdmin());
     }
-
-    // Bookmarks System
     match /bookmarks/{bookmarkId} {
-      allow read, write: if isAuthenticated() && (request.resource.data.userId == request.auth.uid || resource.data.userId == request.auth.uid || isAdmin());
+      allow read, write: if isAuthenticated() &&
+        (request.resource.data.userId == request.auth.uid || resource.data.userId == request.auth.uid || isAdmin());
     }
-
-    // Downloads Log System
     match /downloads/{downloadId} {
-      allow read, write: if isAuthenticated() && (request.resource.data.userId == request.auth.uid || resource.data.userId == request.auth.uid || isAdmin());
+      allow read, write: if isAuthenticated() &&
+        (request.resource.data.userId == request.auth.uid || resource.data.userId == request.auth.uid || isAdmin());
     }
-
-    // Notifications
-    match /notifications/{notificationId} {
-      allow read: if isAuthenticated();
-      allow create, delete: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
-      allow update: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher') || 
-                   (isAuthenticated() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deletedBy', 'isRead', 'readAt']));
-    }
-
-    // Analytics
     match /analytics/{analyticsId} {
       allow read: if isAdmin();
       allow write: if isAuthenticated();

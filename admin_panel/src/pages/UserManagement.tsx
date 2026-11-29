@@ -84,7 +84,11 @@ export default function UserManagement() {
         localStorage.setItem('demo_users', JSON.stringify(list));
         setUsers(list);
       } else {
-        await updateDoc(doc(db, 'users', userId), { status: newStatus });
+        const target = users.find((user) => user.id === userId);
+        await updateDoc(doc(db, 'users', userId), {
+          status: newStatus,
+          ...(target?.role === 'teacher' ? { approved: newStatus === 'active' } : {})
+        });
         setUsers(users.map(u => u.id === userId ? { ...u, status: newStatus } : u));
       }
       setSuccess(`User status updated to ${newStatus}.`);
@@ -104,7 +108,12 @@ export default function UserManagement() {
         localStorage.setItem('demo_users', JSON.stringify(list));
         setUsers(list);
       } else {
-        await updateDoc(doc(db, 'users', userId), { role: newRole });
+        const target = users.find((user) => user.id === userId);
+        await updateDoc(doc(db, 'users', userId), {
+          role: newRole,
+          ...(newRole === 'teacher' && target?.role !== 'teacher' ? { status: 'pending_approval', approved: false } : {}),
+          ...(newRole === 'student' && target?.role !== 'student' ? { status: 'active', approved: true } : {})
+        });
         setUsers(users.map(u => u.id === userId ? { ...u, role: newRole } : u));
       }
       setSuccess(`User role changed to ${newRole}.`);

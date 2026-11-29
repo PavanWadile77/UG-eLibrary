@@ -82,7 +82,7 @@ export default function Onboarding() {
 
       const uid = isFirebaseDemo ? 'demo_user' : user!.uid;
       const email = isFirebaseDemo ? 'user@demo.com' : user!.email;
-      const name = isFirebaseDemo ? 'Demo User' : user!.displayName;
+      const name = isFirebaseDemo ? 'Demo User' : (user!.displayName || user!.email?.split('@')[0] || 'UG eLibrary User');
 
       const profileData = {
         userId: uid,
@@ -95,6 +95,8 @@ export default function Onboarding() {
         semester: goal === 'higher_ed' ? (semester || 'Sem 1') : null,
         educationCategory: goal === 'higher_ed' ? educationCategory : null,
         competitiveInterests: examInterests,
+        status: role === 'teacher' ? 'pending_approval' : 'active',
+        approved: role === 'teacher' ? false : true,
         createdAt: new Date().toISOString()
       };
 
@@ -108,7 +110,7 @@ export default function Onboarding() {
         window.location.reload();
         console.log('after navigate');
       } else {
-        await setDoc(doc(db, 'users', uid), profileData);
+        await setDoc(doc(db, 'users', uid), profileData, { merge: true });
         console.log('after Firestore save');
         console.log('before navigate');
         navigate('/');

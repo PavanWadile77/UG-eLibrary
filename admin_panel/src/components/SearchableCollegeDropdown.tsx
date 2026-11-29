@@ -22,10 +22,11 @@ interface SearchableCollegeDropdownProps {
   value: string; // The dteCode of the selected college
   onChange: (college: College | null) => void;
   error?: string;
+  disabled?: boolean;
   educationCategory?: 'Engineering' | 'Pharmacy' | 'Polytechnic' | 'B.Sc. Nursing' | 'BCA';
 }
 
-export default function SearchableCollegeDropdown({ value, onChange, error, educationCategory = 'Engineering' }: SearchableCollegeDropdownProps) {
+export default function SearchableCollegeDropdown({ value, onChange, error, disabled = false, educationCategory = 'Engineering' }: SearchableCollegeDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [results, setResults] = useState<College[]>([]);
@@ -195,8 +196,9 @@ export default function SearchableCollegeDropdown({ value, onChange, error, educ
   return (
     <div className="relative w-full" ref={dropdownRef}>
       <div 
-        className={`w-full flex items-center justify-between rounded-[16px] border-[1.5px] ${error ? 'border-red-300 bg-red-50' : 'border-[#E2E8F0] bg-white'} px-4 lg:px-5 py-3.5 lg:py-4 text-[15px] lg:text-[16px] shadow-sm cursor-pointer hover:border-[#2563EB]/40 focus-within:border-[#2563EB] focus-within:ring-4 focus-within:ring-[#2563EB]/10 transition-all duration-200`}
-        onClick={() => setIsOpen(!isOpen)}
+        className={`w-full flex items-center justify-between rounded-[16px] border-[1.5px] ${error ? 'border-red-300 bg-red-50' : 'border-[#E2E8F0] bg-white'} px-4 lg:px-5 py-3.5 lg:py-4 text-[15px] lg:text-[16px] shadow-sm ${disabled ? 'cursor-not-allowed opacity-70' : 'cursor-pointer hover:border-[#2563EB]/40'} focus-within:border-[#2563EB] focus-within:ring-4 focus-within:ring-[#2563EB]/10 transition-all duration-200`}
+        aria-disabled={disabled}
+        onClick={() => { if (!disabled) setIsOpen(!isOpen); }}
       >
         <span className={selectedCollege ? 'text-slate-900 font-bold truncate' : 'text-slate-500 font-medium'}>
           {selectedCollege ? `${selectedCollege.name} (${selectedCollege.dteCode})` : 'Search or select a college...'}

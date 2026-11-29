@@ -113,6 +113,7 @@ export default function TeacherUpload() {
         size: 0,
         uploadedBy: userProfile.userId,
         uploadedByName: userProfile.name,
+        educationCategory: userProfile.educationCategory,
         downloads: 0,
         views: 0,
         createdAt: isFirebaseDemo ? new Date().toISOString() : serverTimestamp()
@@ -120,6 +121,7 @@ export default function TeacherUpload() {
 
       if (materialGroup === 'College Material') {
         newResource.targetCollegeDte = userProfile.dteCode;
+        newResource.collegeCode = userProfile.dteCode;
         newResource.targetBranch = userProfile.branch;
         newResource.semester = semester;
         newResource.subject = subject;
@@ -136,52 +138,10 @@ export default function TeacherUpload() {
         list.push({ id: Date.now().toString(), ...newResource });
         localStorage.setItem('demo_resources', JSON.stringify(list));
 
-        // Create Demo Notification
-        const notifStored = localStorage.getItem('demo_notifications') || '[]';
-        const notifList = JSON.parse(notifStored);
-        const newNotif = {
-          id: `notif_${Date.now()}`,
-          title: `New ${resourceType} Uploaded`,
-          description: title.trim(),
-          resourceId: `demo_${Date.now()}`,
-          branch: newResource.targetBranch || 'All Branches',
-          semester: newResource.semester || 'All Semesters',
-          collegeCode: userProfile.dteCode || '',
-          subject: newResource.subject || '',
-          category: resourceType,
-          type: resourceType,
-          materialType: materialGroup,
-          uploadedBy: userProfile.userId,
-          uploadedByName: userProfile.name,
-          createdAt: new Date().toISOString(),
-          isRead: false
-        };
-        notifList.unshift(newNotif);
-        localStorage.setItem('demo_notifications', JSON.stringify(notifList));
-
       } else {
-        const docRef = await addDoc(collection(db, 'resources'), newResource);
-
-        // Create Firestore Notification
-        const newNotif = {
-          title: `New ${resourceType} Uploaded`,
-          description: title.trim(),
-          resourceId: docRef.id,
-          branch: newResource.targetBranch || 'All Branches',
-          semester: newResource.semester || 'All Semesters',
-          collegeCode: userProfile.dteCode || '',
-          subject: newResource.subject || '',
-          category: resourceType,
-          type: resourceType,
-          materialType: materialGroup,
-          uploadedBy: userProfile.userId,
-          uploadedByName: userProfile.name,
-          createdAt: serverTimestamp(),
-          isRead: false
-        };
-        const notifDocRef = await addDoc(collection(db, 'notifications'), newNotif);
-        console.log("Notification written:", newNotif);
-        console.log("Firestore document ID:", notifDocRef.id);
+        // The Firestore create trigger fans out recipient records after this
+        // resource has been saved. Retrying the trigger uses deterministic IDs.
+        await addDoc(collection(db, 'resources'), newResource);
       }
 
       setSuccess('Material uploaded successfully.');

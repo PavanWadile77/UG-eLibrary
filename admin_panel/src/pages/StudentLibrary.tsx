@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { collection, query, where, getDocs, updateDoc, doc, increment } from 'firebase/firestore';
 import { db, isFirebaseDemo, auth } from '../firebase';
 import Header from '../components/Header';
@@ -6,6 +7,11 @@ import { RESOURCE_CATEGORIES, POLYTECHNIC_SEMESTERS } from '../constants';
 import { Search, BookOpen, Download, Bookmark, Eye, Filter, PlayCircle, FileText, ChevronDown, User, Clock, Library } from 'lucide-react';
 
 export default function StudentLibrary() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const notificationTarget = location.state as { fileId?: string | null; folderId?: string | null } | null;
+  const notificationFileId = notificationTarget?.fileId || null;
+  const notificationFolderId = notificationTarget?.folderId || null;
   const [loading, setLoading] = useState(true);
   const [resources, setResources] = useState<any[]>([]);
   const [userProfile, setUserProfile] = useState<any>(null);
@@ -115,6 +121,8 @@ export default function StudentLibrary() {
   };
 
   const filteredResources = resources.filter(r => {
+    if (notificationFileId) return r.id === notificationFileId;
+    if (notificationFolderId) return r.folderId === notificationFolderId;
     if (searchQuery && !r.title.toLowerCase().includes(searchQuery.toLowerCase()) && !r.subject.toLowerCase().includes(searchQuery.toLowerCase())) return false;
     if (semesterFilter !== 'All' && r.semester !== semesterFilter) return false;
     if (subjectFilter !== 'All' && r.subject !== subjectFilter) return false;
@@ -134,6 +142,12 @@ export default function StudentLibrary() {
       <Header title="My Library" />
 
       <main className="p-6 lg:p-10 max-w-7xl mx-auto space-y-8 relative z-10">
+        {(notificationFileId || notificationFolderId) && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-blue-50 px-5 py-3 text-sm font-semibold text-blue-800">
+            <span>{notificationFileId ? 'Showing the resource from your notification.' : 'Showing resources in the notified folder.'}</span>
+            <button type="button" onClick={() => navigate('/library', { replace: true, state: null })} className="font-extrabold underline underline-offset-2">Return to full library</button>
+          </div>
+        )}
         {/* Search and Filters */}
         <div className="bg-white/70 backdrop-blur-2xl rounded-[24px] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white flex flex-col md:flex-row gap-5 relative z-20">
           <div className="flex-1 relative group">

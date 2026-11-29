@@ -1,526 +1,257 @@
-import React, { useContext, useEffect, useState, useRef, useMemo } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
+import { doc, getDoc, type Timestamp } from 'firebase/firestore';
+import { Bell, ChevronRight, FileText, Library, Menu, PlayCircle, User } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { auth, db, isFirebaseDemo } from '../firebase';
-import { doc, getDoc, collection, onSnapshot, updateDoc, arrayUnion } from 'firebase/firestore';
-import { User, Bell, Menu, FileText, ChevronRight, PlayCircle, Library } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
 import { MobileMenuContext } from '../App';
 import { useIsMobile } from '../hooks/useIsMobile';
+import {
+  InboxNotification,
+  listenForUnreadCount,
+  listenForUnreadNotifications,
+  markNotificationRead,
+  registerCurrentPushDevice,
+} from '../services/notifications';
+import { markThenHideNotification } from '../../../shared/notificationRead';
 
 interface HeaderProps {
   title: React.ReactNode;
 }
 
 export default function Header({ title }: HeaderProps) {
-  const user = auth?.currentUser;
   const navigate = useNavigate();
   const location = useLocation();
-  const { setIsMobileMenuOpen } = useContext(MobileMenuContext);
   const isMobile = useIsMobile();
+  const { setIsMobileMenuOpen } = useContext(MobileMenuContext);
+  const [user, setUser] = useState<any>(auth?.currentUser ?? null);
   const [userProfile, setUserProfile] = useState<any>(null);
-  
-  const [notifications, setNotifications] = useState<any[]>([]);
+  const [notifications, setNotifications] = useState<InboxNotification[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [notificationError, setNotificationError] = useState('');
+  const [readError, setReadError] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Derive unreadCount from notifications — single source of truth
-  const uid = userProfile?.userId || user?.uid;
-  const unreadCount = useMemo(
-    () => notifications.filter((n: any) => !n.readBy?.includes(uid)).length,
-    [notifications, uid]
-  );
+  const pendingReads = useRef(new Map<string, InboxNotification>());
+  const uid = user?.uid as string | undefined;
 
   useEffect(() => {
-    async function fetchProfile() {
-      if (isFirebaseDemo) {
-        const stored = localStorage.getItem('demo_user_profile');
-        if (stored) setUserProfile(JSON.parse(stored));
-      } else if (user) {
-        try {
-          const userDoc = await getDoc(doc(db, 'users', user.uid));
-          if (userDoc.exists()) {
-            setUserProfile(userDoc.data());
-          }
-        } catch (e) {
-          console.error("Error fetching user profile in Header:", e);
-        }
-      }
-    }
-    fetchProfile();
-  }, [user]);
-
-  useEffect(() => {
-    if (!userProfile) return;
-
     if (isFirebaseDemo) {
-      const stored = localStorage.getItem('demo_notifications');
-      if (stored) {
-        let list = JSON.parse(stored);
-        if (userProfile.role === 'student') {
-          list = list.filter((n: any) => 
-            (!n.targetRole || n.targetRole === 'student' || n.targetRole === 'all') &&
-            (!n.targetBranch || n.targetBranch === 'All Branches' || n.targetBranch === userProfile.branch) &&
-            (!n.semester || n.semester === 'All Semesters' || n.semester === (userProfile.semester || 'Sem 1'))
-          );
-        } else if (userProfile.role === 'teacher') {
-          list = list.filter((n: any) => 
-            (!n.targetRole || n.targetRole === 'teacher' || n.targetRole === 'all') &&
-            (!n.targetBranch || n.targetBranch === 'All Branches' || n.targetBranch === userProfile.branch)
-          );
-        }
-        
-        list = list.filter((n: any) => !n.deletedBy?.includes(userProfile.userId || user?.uid));
-        list.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-        setNotifications(list);
-      }
-    } else {
-      const q = collection(db, 'notifications');
-      const unsubscribe = onSnapshot(q, (snap) => {
-        let list = snap.docs.map(d => ({ id: d.id, ...d.data() } as any));
-        
-        if (userProfile.role === 'student') {
-          list = list.filter((n: any) => 
-            (!n.targetRole || n.targetRole === 'student' || n.targetRole === 'all') &&
-            (!n.targetBranch || n.targetBranch === 'All Branches' || n.targetBranch === userProfile.branch) &&
-            (!n.semester || n.semester === 'All Semesters' || n.semester === (userProfile.semester || 'Sem 1'))
-          );
-        } else if (userProfile.role === 'teacher') {
-          list = list.filter((n: any) => 
-            (!n.targetRole || n.targetRole === 'teacher' || n.targetRole === 'all') &&
-            (!n.targetBranch || n.targetBranch === 'All Branches' || n.targetBranch === userProfile.branch)
-          );
-        }
-
-        // Filter out notifications deleted by this user
-        const uidLocal = userProfile.userId || user?.uid;
-        list = list.filter((n: any) => !n.deletedBy?.includes(uidLocal));
-
-        list.sort((a, b) => {
-          const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : new Date(a.createdAt || 0).getTime();
-          const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : new Date(b.createdAt || 0).getTime();
-          return tB - tA;
-        });
-
-        setNotifications(list);
-      });
-      return () => unsubscribe();
+      const stored = localStorage.getItem('demo_user_profile');
+      const profile = stored ? JSON.parse(stored) : null;
+      setUserProfile(profile);
+      setUser(profile?.userId ? { uid: profile.userId } : null);
+      setNotifications([]);
+      setUnreadCount(0);
+      return;
     }
-  }, [userProfile, user]);
+    if (!auth) return;
+    return onAuthStateChanged(auth, (nextUser) => {
+      pendingReads.current.clear();
+      setNotifications([]);
+      setUnreadCount(0);
+      setNotificationError('');
+      setReadError('');
+      setShowNotifications(false);
+      setUserProfile(null);
+      setUser(nextUser);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!uid) {
+      setUserProfile(null);
+      setNotifications([]);
+      setUnreadCount(0);
+      return;
+    }
+    let cancelled = false;
+    let unsubscribe: () => void = () => {};
+    let unsubscribeCount: () => void = () => {};
+    setNotifications([]);
+    setUnreadCount(0);
+    setNotificationError('');
+    setReadError('');
+    if (isFirebaseDemo) return () => { cancelled = true; };
+
+    const loadProfileAndInbox = async () => {
+      try {
+        const profileSnap = await getDoc(doc(db, 'users', uid));
+        if (cancelled || !profileSnap.exists()) return;
+        const profile = profileSnap.data();
+        setUserProfile(profile);
+        if (profile.role !== 'student') return;
+        unsubscribeCount = listenForUnreadCount(uid, setUnreadCount, (error) => {
+          setNotificationError('Could not load unread count. Please try again.');
+          console.error('Notification count listener failed:', error);
+        });
+        unsubscribe = listenForUnreadNotifications(
+          uid,
+          (profile.notificationEligibleFrom as Timestamp | undefined) ?? null,
+          profile,
+          (items) => {
+            setNotifications(() => {
+              const combined = [...items];
+              pendingReads.current.forEach((item) => {
+                if (!combined.some((candidate) => candidate.id === item.id)) combined.push(item);
+              });
+              return combined.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
+            });
+            setNotificationError('');
+          },
+          (error) => {
+            setNotificationError('Could not load notifications. Please try again.');
+            console.error('Notification inbox listener failed:', error);
+          },
+        );
+      } catch (error) {
+        if (!cancelled) setNotificationError('Could not load notifications. Please try again.');
+        console.error('Could not load notification profile:', error);
+      }
+    };
+    void loadProfileAndInbox();
+    return () => {
+      cancelled = true;
+      unsubscribe();
+      unsubscribeCount();
+    };
+  }, [uid, userProfile?.educationCategory, userProfile?.dteCode, userProfile?.branch, userProfile?.semester]);
+
+  useEffect(() => {
+    if (!uid || !userProfile || isFirebaseDemo) return;
+    void registerCurrentPushDevice(uid).catch((error) => {
+      console.warn('Push registration was not completed.', error);
+    });
+  }, [uid, userProfile?.role, userProfile?.status, userProfile?.approved, userProfile?.notificationEligibleFrom,
+    userProfile?.educationCategory, userProfile?.dteCode, userProfile?.branch, userProfile?.semester]);
+
+  useEffect(() => {
+    const handleProfileUpdate = (event: Event) => {
+      const detail = (event as CustomEvent).detail;
+      if (detail) setUserProfile((previous: any) => ({ ...previous, ...detail }));
+    };
+    window.addEventListener('profileUpdated', handleProfileUpdate);
+    return () => window.removeEventListener('profileUpdated', handleProfileUpdate);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setShowNotifications(false);
-      }
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) setShowNotifications(false);
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleNotificationClick = async (notif: any) => {
-    const clickUid = userProfile?.userId || user?.uid;
-    if (!notif.readBy?.includes(clickUid)) {
-      if (isFirebaseDemo) {
-        const stored = localStorage.getItem('demo_notifications');
-        if (stored) {
-          const list = JSON.parse(stored);
-          const idx = list.findIndex((n: any) => n.id === notif.id);
-          if (idx !== -1) {
-            list[idx].readBy = [...(list[idx].readBy || []), clickUid || 'demo_user'];
-            localStorage.setItem('demo_notifications', JSON.stringify(list));
-            setNotifications(prev => prev.map(n => n.id === notif.id ? { ...n, readBy: list[idx].readBy } : n));
-          }
+  const handleNotificationClick = async (notification: InboxNotification) => {
+    if (!uid || pendingReads.current.has(notification.id)) return;
+    setReadError('');
+    const openedWindow = notification.url ? window.open(notification.url, '_blank') : null;
+    if (openedWindow) openedWindow.opener = null;
+    pendingReads.current.set(notification.id, notification);
+    await markThenHideNotification(
+      notification.id,
+      () => markNotificationRead(notification, uid),
+      (notificationId) => {
+        pendingReads.current.delete(notificationId);
+        setNotifications((previous) => previous.filter((item) => item.id !== notificationId));
+        setUnreadCount((previous) => Math.max(0, previous - 1));
+        setShowNotifications(false);
+        if (notification.url) {
+          if (!openedWindow) window.open(notification.url, '_blank', 'noopener,noreferrer');
+        } else if (notification.relatedFileId || notification.folderId) {
+          navigate('/library', { state: { fileId: notification.relatedFileId, folderId: notification.folderId } });
         }
-      } else {
-        // Optimistic update: immediately mark as read in local state → unreadCount auto-updates via useMemo
-        setNotifications(prev => prev.map(n =>
-          n.id === notif.id ? { ...n, readBy: [...(n.readBy || []), clickUid] } : n
-        ));
-        try {
-          await updateDoc(doc(db, 'notifications', notif.id), {
-            readBy: arrayUnion(clickUid)
-          });
-        } catch (e) {
-          console.error("Error updating notification read status:", e);
-          // Revert on failure
-          setNotifications(prev => prev.map(n =>
-            n.id === notif.id ? { ...n, readBy: (n.readBy || []).filter((id: string) => id !== clickUid) } : n
-          ));
-        }
-      }
-    }
-    setShowNotifications(false);
-    if (notif.url) {
-      window.open(notif.url, '_blank');
-    }
+      },
+      (error) => {
+        pendingReads.current.delete(notification.id);
+        setNotifications((previous) => previous.some((item) => item.id === notification.id)
+          ? previous
+          : [notification, ...previous]);
+        setReadError('Could not mark this notification as read. It is still in your inbox.');
+        console.error('Error marking notification read:', error);
+      },
+    );
   };
 
-  const markAllAsRead = async () => {
-    if (unreadCount === 0) return;
-    
-    if (isFirebaseDemo) {
-      const stored = localStorage.getItem('demo_notifications');
-      if (stored) {
-        const list = JSON.parse(stored);
-        const demoUid = userProfile?.userId || 'demo_user';
-        list.forEach((n: any) => {
-          if (notifications.some(existing => existing.id === n.id) && !n.readBy?.includes(demoUid)) {
-            n.readBy = [...(n.readBy || []), demoUid];
-          }
-        });
-        localStorage.setItem('demo_notifications', JSON.stringify(list));
-        setNotifications(prev => prev.map(n => ({ ...n, readBy: [...(n.readBy || []), demoUid] })));
-      }
-    } else {
-      try {
-        const uid = userProfile?.userId || user?.uid;
-        for (const notif of notifications) {
-          if (!notif.readBy?.includes(uid)) {
-            await updateDoc(doc(db, 'notifications', notif.id), {
-              readBy: arrayUnion(uid)
-            });
-          }
-        }
-      } catch (e) {
-        console.error("Error marking all as read:", e);
-      }
-    }
-  };
-
-  const handleDeleteAll = async () => {
-    if (notifications.length === 0) return;
-    if (!window.confirm('Are you sure you want to delete all notifications?')) return;
-
-    if (isFirebaseDemo) {
-      const stored = localStorage.getItem('demo_notifications');
-      if (stored) {
-        const list = JSON.parse(stored);
-        const uid = userProfile?.userId || 'demo_user';
-        list.forEach((n: any) => {
-          n.deletedBy = [...(n.deletedBy || []), uid];
-        });
-        localStorage.setItem('demo_notifications', JSON.stringify(list));
-        setNotifications([]);
-      }
-    } else {
-      try {
-        const uid = userProfile?.userId || user?.uid;
-        for (const notif of notifications) {
-          if (!notif.deletedBy?.includes(uid)) {
-            await updateDoc(doc(db, 'notifications', notif.id), {
-              deletedBy: arrayUnion(uid)
-            });
-          }
-        }
-      } catch (e) {
-        console.error('Error deleting notifications:', e);
-      }
-    }
-  };
-
-  const isStudent = userProfile?.role === 'student';
-  
-  // Format relative time
-  const getRelativeTime = (timestamp: any) => {
+  const relativeTime = (timestamp: any) => {
     if (!timestamp) return 'Just now';
     const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
-    const diff = Date.now() - date.getTime();
-    const minutes = Math.floor(diff / 60000);
+    const minutes = Math.floor((Date.now() - date.getTime()) / 60000);
     if (minutes < 1) return 'Just now';
     if (minutes < 60) return `${minutes}m ago`;
-    const hours = Math.floor(minutes / 60);
-    if (hours < 24) return `${hours}h ago`;
-    const days = Math.floor(hours / 24);
-    if (days < 30) return `${days}d ago`;
+    if (minutes < 1440) return `${Math.floor(minutes / 60)}h ago`;
     return date.toLocaleDateString();
   };
 
-  if (isMobile) {
-    return (
-      <header className="flex flex-col w-full min-h-[5rem] py-3 border-b border-slate-200/50 bg-white/70 backdrop-blur-xl px-4 sticky top-0 z-30 shadow-[0_2px_20px_rgba(0,0,0,0.02)] gap-4">
-        {/* Top Row: Menu, Profile, Bell */}
-        <div className="flex items-center justify-between w-full">
-          <button 
-            onClick={() => setIsMobileMenuOpen(true)}
-            className="text-slate-400 hover:text-slate-800 hover:bg-slate-50 p-2.5 rounded-2xl transition-colors shrink-0 -ml-2"
-          >
-            <Menu className="h-6 w-6" />
-          </button>
-          
-          <div className="flex items-center gap-3 shrink-0">
-            {/* Notification Bell Dropdown */}
-            <div className="relative" ref={dropdownRef}>
-              <button 
-                onClick={() => setShowNotifications(!showNotifications)} 
-                className="relative p-3 text-slate-500 hover:text-[#2563EB] bg-slate-50/50 border border-slate-200/60 hover:bg-white hover:shadow-[0_4px_12px_rgba(37,99,235,0.1)] hover:border-[#2563EB]/20 rounded-full transition-all group duration-300"
-              >
-                <Bell className="h-5 w-5 transition-transform group-hover:rotate-12 group-active:-rotate-12" />
-                {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-bold border-2 border-white shadow-[0_0_8px_rgba(244,63,94,0.6)]">
-                    {unreadCount > 99 ? '99+' : unreadCount}
-                  </span>
-                )}
-              </button>
-
-              {/* Dropdown Panel */}
-              {showNotifications && (
-                <div className="absolute right-[-60px] sm:right-0 mt-3 w-[300px] sm:w-[420px] bg-white rounded-[24px] shadow-[0_16px_40px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden z-50 flex flex-col origin-top-right animate-in zoom-in-95 duration-200">
-                  <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                    <div>
-                      <h3 className="font-extrabold text-slate-800 text-[16px]">Notifications</h3>
-                      <p className="text-[13px] text-slate-500 font-medium">You have {unreadCount} unread message{unreadCount !== 1 ? 's' : ''}</p>
-                    </div>
-                    <button onClick={handleDeleteAll} className="text-[13px] font-bold text-rose-600 hover:text-rose-700 bg-rose-50 px-3 py-1.5 rounded-full transition-colors flex items-center gap-1.5">
-                      🗑 Delete All
-                    </button>
-                  </div>
-
-                  <div className="max-h-[400px] overflow-y-auto custom-scrollbar">
-                    {notifications.length === 0 ? (
-                      <div className="p-8 text-center flex flex-col items-center">
-                        <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4">
-                          <Bell className="w-8 h-8 text-slate-300" />
-                        </div>
-                        <p className="font-bold text-slate-600 text-[15px]">You're all caught up!</p>
-                        <p className="text-[13px] text-slate-400 font-medium mt-1">No new notifications right now.</p>
-                      </div>
-                    ) : (
-                      <div className="divide-y divide-slate-50">
-                        {notifications.map(notif => {
-                          const isRead = notif.readBy?.includes(userProfile?.userId || user?.uid);
-                          const isBroadcast = notif.targetBranch === 'All Branches' && !notif.type;
-                          
-                          return (
-                            <div 
-                              key={notif.id} 
-                              onClick={() => handleNotificationClick(notif)}
-                              className={`p-4 hover:bg-slate-50 transition-colors cursor-pointer flex gap-4 ${isRead ? 'opacity-70' : 'bg-blue-50/30'}`}
-                            >
-                              <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm ${
-                                isBroadcast ? 'bg-amber-100 text-amber-600' :
-                                notif.type === 'Video Links' ? 'bg-red-100 text-red-600' :
-                                notif.type === 'Books' ? 'bg-indigo-100 text-indigo-600' :
-                                'bg-blue-100 text-blue-600'
-                              }`}>
-                                {isBroadcast ? <Bell className="w-5 h-5" /> :
-                                 notif.type === 'Video Links' ? <PlayCircle className="w-5 h-5" /> :
-                                 notif.type === 'Books' ? <Library className="w-5 h-5" /> :
-                                 <FileText className="w-5 h-5" />}
-                              </div>
-                              
-                              <div className="flex-1 min-w-0">
-                                <div className="flex items-start justify-between gap-2 mb-1">
-                                  <h4 className={`text-[14px] leading-tight truncate pr-2 ${isRead ? 'font-bold text-slate-700' : 'font-extrabold text-slate-900'}`}>
-                                    {notif.title}
-                                  </h4>
-                                  <span className="text-[11px] font-bold text-slate-400 whitespace-nowrap shrink-0 mt-0.5">
-                                    {getRelativeTime(notif.createdAt)}
-                                  </span>
-                                </div>
-                                
-                                <p className="text-[13px] font-medium text-slate-500 line-clamp-2 leading-relaxed">
-                                  {notif.body || notif.message}
-                                </p>
-                                
-                                {/* Tags */}
-                                <div className="flex flex-wrap gap-2 mt-2">
-                                  {!isBroadcast && notif.type && (
-                                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">
-                                      {notif.type}
-                                    </span>
-                                  )}
-                                  {!isRead && (
-                                    <span className="w-2 h-2 rounded-full bg-blue-600 self-center ml-auto"></span>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                  
-                  <div className="p-3 border-t border-slate-100 bg-slate-50 text-center">
-                    <button 
-                      onClick={() => { setShowNotifications(false); navigate('/notifications'); }}
-                      className="text-[13px] font-extrabold text-blue-600 hover:text-blue-800 transition-colors flex items-center justify-center gap-1 w-full p-2"
-                    >
-                      View all notifications <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-            
-            <div 
-              onClick={() => location.pathname !== '/profile-settings' && navigate('/profile-settings')}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#3B82F6] text-white shadow-[0_4px_12px_rgba(37,99,235,0.25)] ring-2 ring-white cursor-pointer"
-            >
-              <User className="h-5 w-5" />
-            </div>
+  const notificationPanel = (
+    <div className={`absolute right-0 mt-3 w-[min(420px,calc(100vw-24px))] overflow-hidden rounded-[24px] border border-slate-100 bg-white shadow-[0_16px_40px_rgba(0,0,0,0.12)] z-50 flex flex-col origin-top-right animate-in zoom-in-95 duration-200 ${isMobile ? 'right-[-48px]' : ''}`}>
+      <div className="p-5 border-b border-slate-100 bg-slate-50/50">
+        <h3 className="font-extrabold text-slate-800 text-[16px]">Notifications</h3>
+        <p className="text-[13px] text-slate-500 font-medium">{unreadCount} unread notification{unreadCount === 1 ? '' : 's'}</p>
+        {notificationError && <p role="alert" className="mt-2 text-[12px] font-bold text-rose-600">{notificationError}</p>}
+        {readError && <p role="alert" className="mt-2 text-[12px] font-bold text-rose-600">{readError}</p>}
+      </div>
+      <div className="max-h-[400px] overflow-y-auto custom-scrollbar">
+        {notifications.length === 0 ? (
+          <div className="p-8 text-center flex flex-col items-center">
+            <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4"><Bell className="w-8 h-8 text-slate-300" /></div>
+            <p className="font-bold text-slate-600 text-[15px]">You're all caught up!</p>
+            <p className="text-[13px] text-slate-400 font-medium mt-1">No new notifications right now.</p>
           </div>
-        </div>
-
-        {/* Bottom Row: Title takes full width! */}
-        <div className="text-[24px] font-extrabold text-slate-800 tracking-tight w-full whitespace-normal break-normal leading-tight px-1 pb-1">
-          {title}
-        </div>
-      </header>
-    );
-  }
+        ) : (
+          <div className="divide-y divide-slate-50">
+            {notifications.map((notification) => {
+              const isBroadcast = notification.targetType === 'general';
+              return (
+                <button key={notification.id} type="button" onClick={() => void handleNotificationClick(notification)} className="w-full text-left p-4 hover:bg-slate-50 transition-colors cursor-pointer flex gap-4 bg-blue-50/30">
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm ${isBroadcast ? 'bg-amber-100 text-amber-600' : notification.type === 'Video Links' ? 'bg-red-100 text-red-600' : notification.type === 'Books' ? 'bg-indigo-100 text-indigo-600' : 'bg-blue-100 text-blue-600'}`}>
+                    {isBroadcast ? <Bell className="w-5 h-5" /> : notification.type === 'Video Links' ? <PlayCircle className="w-5 h-5" /> : notification.type === 'Books' ? <Library className="w-5 h-5" /> : <FileText className="w-5 h-5" />}
+                  </div>
+                  <span className="flex-1 min-w-0">
+                    <span className="flex items-start justify-between gap-2 mb-1">
+                      <span className="text-[14px] leading-tight truncate pr-2 font-extrabold text-slate-900">{notification.title}</span>
+                      <span className="text-[11px] font-bold text-slate-400 whitespace-nowrap shrink-0 mt-0.5">{relativeTime(notification.createdAt)}</span>
+                    </span>
+                    <span className="block text-[13px] font-medium text-slate-500 line-clamp-2 leading-relaxed">{notification.body}</span>
+                    {!isBroadcast && <span className="mt-2 inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">{notification.type}</span>}
+                  </span>
+                  <span className="w-2 h-2 rounded-full bg-blue-600 self-center shrink-0" />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+      <div className="p-3 border-t border-slate-100 bg-slate-50 text-center">
+        <button type="button" onClick={() => { setShowNotifications(false); navigate(userProfile?.role === 'admin' ? '/notifications' : '/library'); }} className="text-[13px] font-extrabold text-blue-600 hover:text-blue-800 transition-colors flex items-center justify-center gap-1 w-full p-2">
+          {userProfile?.role === 'admin' ? 'Open notification management' : 'Browse library'} <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
 
   return (
-    <header className="flex min-h-[6rem] py-4 items-center justify-between border-b border-slate-200/50 bg-white/70 backdrop-blur-xl px-4 md:px-12 shrink-0 sticky top-0 z-30 shadow-[0_2px_20px_rgba(0,0,0,0.02)]">
-      <div className="flex items-center flex-1 min-w-0 mr-4">
-        <button 
-          onClick={() => setIsMobileMenuOpen(true)}
-          className="mr-4 text-slate-400 hover:text-slate-800 hover:bg-slate-50 p-2.5 rounded-2xl transition-colors md:hidden shrink-0"
-        >
+    <header className={`flex ${isMobile ? 'flex-col min-h-[5rem] py-3 gap-4' : 'min-h-[6rem] py-4 items-center justify-between'} w-full border-b border-slate-200/50 bg-white/70 backdrop-blur-xl px-4 md:px-12 shrink-0 sticky top-0 z-30 shadow-[0_2px_20px_rgba(0,0,0,0.02)]`}>
+      <div className={`flex ${isMobile ? 'items-center justify-between w-full' : 'items-center flex-1 min-w-0 mr-4'}`}>
+        <button type="button" onClick={() => setIsMobileMenuOpen(true)} className={`text-slate-400 hover:text-slate-800 hover:bg-slate-50 p-2.5 rounded-2xl transition-colors shrink-0 ${isMobile ? '-ml-2' : 'mr-4 md:hidden'}`}>
           <Menu className="h-6 w-6" />
         </button>
-        <div className="text-[24px] md:text-[28px] font-extrabold text-slate-800 tracking-tight min-w-0 flex-1">
-          {title}
-        </div>
-      </div>
-      
-      <div className="flex items-center gap-6 md:gap-10">
-        
-        {/* Notification Bell Dropdown */}
-        <div className="relative" ref={dropdownRef}>
-          <button 
-            onClick={() => setShowNotifications(!showNotifications)} 
-            className="relative p-3 text-slate-500 hover:text-[#2563EB] bg-slate-50/50 border border-slate-200/60 hover:bg-white hover:shadow-[0_4px_12px_rgba(37,99,235,0.1)] hover:border-[#2563EB]/20 rounded-full transition-all group duration-300"
-          >
-            <Bell className="h-5 w-5 transition-transform group-hover:rotate-12 group-active:-rotate-12" />
-            {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-bold border-2 border-white shadow-[0_0_8px_rgba(244,63,94,0.6)]">
-                {unreadCount > 99 ? '99+' : unreadCount}
-              </span>
-            )}
-          </button>
-
-          {/* Dropdown Panel */}
-          {showNotifications && (
-            <div className="absolute right-[-100px] sm:right-0 mt-3 w-[360px] sm:w-[420px] bg-white rounded-[24px] shadow-[0_16px_40px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden z-50 flex flex-col origin-top-right animate-in zoom-in-95 duration-200">
-              <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                <div>
-                  <h3 className="font-extrabold text-slate-800 text-[16px]">Notifications</h3>
-                  <p className="text-[13px] text-slate-500 font-medium">You have {unreadCount} unread message{unreadCount !== 1 ? 's' : ''}</p>
-                </div>
-                <button onClick={handleDeleteAll} className="text-[13px] font-bold text-rose-600 hover:text-rose-700 bg-rose-50 px-3 py-1.5 rounded-full transition-colors flex items-center gap-1.5">
-                  🗑 Delete All
-                </button>
-              </div>
-
-              <div className="max-h-[400px] overflow-y-auto custom-scrollbar">
-                {notifications.length === 0 ? (
-                  <div className="p-8 text-center flex flex-col items-center">
-                    <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4">
-                      <Bell className="w-8 h-8 text-slate-300" />
-                    </div>
-                    <p className="font-bold text-slate-600 text-[15px]">You're all caught up!</p>
-                    <p className="text-[13px] text-slate-400 font-medium mt-1">No new notifications right now.</p>
-                  </div>
-                ) : (
-                  <div className="divide-y divide-slate-50">
-                    {notifications.map(notif => {
-                      const isRead = notif.readBy?.includes(userProfile?.userId || user?.uid);
-                      const isBroadcast = notif.targetBranch === 'All Branches' && !notif.type;
-                      
-                      return (
-                        <div 
-                          key={notif.id} 
-                          onClick={() => handleNotificationClick(notif)}
-                          className={`p-4 hover:bg-slate-50 transition-colors cursor-pointer flex gap-4 ${isRead ? 'opacity-70' : 'bg-blue-50/30'}`}
-                        >
-                          <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm ${
-                            isBroadcast ? 'bg-amber-100 text-amber-600' :
-                            notif.type === 'Video Links' ? 'bg-red-100 text-red-600' :
-                            notif.type === 'Books' ? 'bg-indigo-100 text-indigo-600' :
-                            'bg-blue-100 text-blue-600'
-                          }`}>
-                            {isBroadcast ? <Bell className="w-5 h-5" /> :
-                             notif.type === 'Video Links' ? <PlayCircle className="w-5 h-5" /> :
-                             notif.type === 'Books' ? <Library className="w-5 h-5" /> :
-                             <FileText className="w-5 h-5" />}
-                          </div>
-                          
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-start justify-between gap-2 mb-1">
-                              <h4 className={`text-[14px] leading-tight truncate pr-2 ${isRead ? 'font-bold text-slate-700' : 'font-extrabold text-slate-900'}`}>
-                                {notif.title}
-                              </h4>
-                              <span className="text-[11px] font-bold text-slate-400 whitespace-nowrap shrink-0 mt-0.5">
-                                {getRelativeTime(notif.createdAt)}
-                              </span>
-                            </div>
-                            
-                            <p className="text-[13px] font-medium text-slate-500 line-clamp-2 leading-relaxed">
-                              {notif.body || notif.message}
-                            </p>
-                            
-                            {/* Tags */}
-                            <div className="flex flex-wrap gap-2 mt-2">
-                              {!isBroadcast && notif.type && (
-                                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">
-                                  {notif.type}
-                                </span>
-                              )}
-                              {!isRead && (
-                                <span className="w-2 h-2 rounded-full bg-blue-600 self-center ml-auto"></span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-              
-              <div className="p-3 border-t border-slate-100 bg-slate-50 text-center">
-                <button 
-                  onClick={() => { setShowNotifications(false); navigate('/notifications'); }}
-                  className="text-[13px] font-extrabold text-blue-600 hover:text-blue-800 transition-colors flex items-center justify-center gap-1 w-full p-2"
-                >
-                  View all notifications <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-        
-        <div className="h-10 w-[1px] bg-slate-200/70 hidden md:block"></div>
-        
-        <div className="flex items-center gap-6">
-          <span className="hidden sm:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-50 to-[#2563EB]/5 border border-blue-100/80 px-4 py-2 text-[13px] font-extrabold text-[#2563EB] tracking-wide shadow-sm">
-            {isStudent ? (
-              '🎓 Student'
-            ) : (
-              <>
-                <div className="h-2 w-2 rounded-full bg-[#2563EB] shadow-[0_0_8px_rgba(37,99,235,0.5)] animate-pulse"></div>
-                Platform Admin
-              </>
-            )}
-          </span>
-          <div 
-            onClick={() => location.pathname !== '/profile-settings' && navigate('/profile-settings')}
-            className="flex items-center gap-4 cursor-pointer group p-1.5 pr-4 rounded-full hover:bg-white transition-all border border-transparent hover:border-slate-100 hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]"
-          >
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#3B82F6] text-white shadow-[0_4px_12px_rgba(37,99,235,0.25)] group-hover:shadow-[0_4px_16px_rgba(37,99,235,0.35)] transition-all shrink-0 ring-2 ring-white">
-              <User className="h-5 w-5" />
-            </div>
-            <div className="hidden lg:flex flex-col text-left">
-              <p className="text-[15px] font-extrabold text-slate-800 leading-tight group-hover:text-[#2563EB] transition-colors">
-                {isStudent ? (user?.displayName || userProfile?.name || 'Student') : 'Administrator'}
-              </p>
-              <p className="text-[13px] font-medium text-slate-500 mt-0.5">
-                {user?.email || (isStudent ? 'student@ug-elibrary.com' : 'admin@ug-elibrary.com')}
-              </p>
-            </div>
+        {!isMobile && <div className="text-[24px] md:text-[28px] font-extrabold text-slate-800 tracking-tight min-w-0 flex-1">{title}</div>}
+        <div className={`flex items-center gap-3 ${isMobile ? 'shrink-0' : 'gap-6 md:gap-10'}`}>
+          <div className="relative" ref={dropdownRef}>
+            <button type="button" aria-label="Open notifications" onClick={() => setShowNotifications(!showNotifications)} className="relative p-3 text-slate-500 hover:text-[#2563EB] bg-slate-50/50 border border-slate-200/60 hover:bg-white hover:shadow-[0_4px_12px_rgba(37,99,235,0.1)] hover:border-[#2563EB]/20 rounded-full transition-all group duration-300">
+              <Bell className="h-5 w-5 transition-transform group-hover:rotate-12 group-active:-rotate-12" />
+              {unreadCount > 0 && <span className="absolute -top-1 -right-1 h-5 min-w-5 px-1 flex items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-bold border-2 border-white shadow-[0_0_8px_rgba(244,63,94,0.6)]">{unreadCount > 99 ? '99+' : unreadCount}</span>}
+            </button>
+            {showNotifications && notificationPanel}
           </div>
+          {!isMobile && <div className="h-10 w-[1px] bg-slate-200/70 hidden md:block" />}
+          <button type="button" aria-label="Open profile settings" onClick={() => location.pathname !== '/profile-settings' && navigate('/profile-settings')} className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#3B82F6] text-white shadow-[0_4px_12px_rgba(37,99,235,0.25)] ring-2 ring-white">
+            <User className="h-5 w-5" />
+          </button>
         </div>
       </div>
+      <div className={`text-[24px] ${isMobile ? 'font-extrabold px-1 pb-1' : 'hidden'} text-slate-800 tracking-tight w-full whitespace-normal break-normal leading-tight`}>{title}</div>
     </header>
   );
 }
