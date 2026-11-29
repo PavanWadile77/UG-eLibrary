@@ -474,7 +474,7 @@ export default function TeacherSubjects() {
                     onChange={(e) => setFormData({...formData, semester: e.target.value})}
                     className="w-full border border-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-[16px] px-5 py-3.5 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all bg-white font-medium"
                   >
-                    {[1, 2, 3, 4, 5, 6, 7, 8].map(s => (
+                    {(userProfile?.educationCategory === 'Polytechnic' ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5, 6, 7, 8]).map(s => (
                       <option key={s} value={s.toString()}>{s}</option>
                     ))}
                   </select>

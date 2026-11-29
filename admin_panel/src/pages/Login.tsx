@@ -1,28 +1,58 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../firebase';
-import { 
-  School, FileText, BookOpen, MonitorPlay, 
-  FileQuestion, PlayCircle, Loader2 
-} from 'lucide-react';
+import { Eye, EyeOff, Loader2, School } from 'lucide-react';
 
 export default function Login() {
+  const [isSignup, setIsSignup] = useState(false);
+  
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
+  
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleGoogleSignIn = async () => {
     setError('');
-    setLoading(true);
+    setGoogleLoading(true);
 
     try {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
       await signInWithPopup(auth, provider);
-      
-      // We let App.tsx handle the routing logic based on whether they have a profile or not.
       navigate('/');
+    } catch (err: any) {
+      console.error("Authentication failed:", err);
+      setError(err.message || 'Authentication failed. Please try again.');
+    } finally {
+      setGoogleLoading(false);
+    }
+  };
+
+  const handleEmailAuth = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+
+    try {
+      if (isSignup) {
+        if (password !== confirmPassword) {
+          throw new Error("Passwords do not match");
+        }
+        await createUserWithEmailAndPassword(auth, email, password);
+        navigate('/');
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+        navigate('/');
+      }
     } catch (err: any) {
       console.error("Authentication failed:", err);
       setError(err.message || 'Authentication failed. Please try again.');
@@ -31,131 +61,187 @@ export default function Login() {
     }
   };
 
-  const features = [
-    { text: 'Notes', icon: <FileText className="w-3.5 h-3.5" /> },
-    { text: 'Books', icon: <BookOpen className="w-3.5 h-3.5" /> },
-    { text: 'PPTs', icon: <MonitorPlay className="w-3.5 h-3.5" /> },
-    { text: 'Previous Papers', icon: <FileQuestion className="w-3.5 h-3.5" /> },
-    { text: 'Video Lectures', icon: <PlayCircle className="w-3.5 h-3.5" /> },
-  ];
-
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#2563EB] font-sans selection:bg-cyan-500/30">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#2563EB] font-sans selection:bg-cyan-500/30 py-8 px-4">
       
       {/* Background Animated Particles/Circles */}
       <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-blue-500/20 rounded-full blur-[100px] animate-pulse pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/20 rounded-full blur-[100px] animate-pulse pointer-events-none" style={{ animationDelay: '2s' }}></div>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/10 rounded-full blur-[120px] animate-pulse pointer-events-none" style={{ animationDelay: '1s' }}></div>
-      
-      {/* Light Particles Texture */}
       <div className="absolute inset-0 z-0 opacity-20 pointer-events-none mix-blend-overlay" style={{ backgroundImage: 'radial-gradient(circle at center, white 1.5px, transparent 1.5px)', backgroundSize: '32px 32px' }}></div>
       
-      {/* Login Card */}
+      {/* Centered White Card */}
       <div 
-        className="relative z-10 w-[95%] md:w-[90%] lg:w-[450px] p-[40px] rounded-[24px] flex flex-col items-center"
-        style={{
-          background: 'rgba(255,255,255,0.12)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          border: '1px solid rgba(255,255,255,0.2)',
-          boxShadow: '0 30px 60px rgba(0,0,0,0.3)',
-          animation: 'slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards'
-        }}
+        className="relative z-10 w-full max-w-[420px] rounded-[24px] bg-white p-[32px] sm:p-[40px] shadow-[0_30px_60px_rgba(0,0,0,0.4)] flex flex-col items-center border border-slate-100"
+        style={{ animation: 'slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards' }}
       >
         
         {/* Floating Logo */}
-        <div className="relative mb-6" style={{ animation: 'float 3.5s ease-in-out infinite' }}>
-          <div className="absolute inset-0 bg-blue-400/40 rounded-full blur-[16px]"></div>
-          <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white text-blue-600 shadow-[0_0_24px_rgba(59,130,246,0.6)]">
-            <School className="h-10 w-10" />
+        <div className="relative mb-4" style={{ animation: 'float 3.5s ease-in-out infinite' }}>
+          <div className="absolute inset-0 bg-blue-100 rounded-full blur-[16px]"></div>
+          <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#2563EB] shadow-md border border-slate-100">
+            <School className="h-8 w-8" />
           </div>
         </div>
 
-        {/* Title & Subtitle */}
-        <h1 className="text-[28px] lg:text-[36px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-cyan-300 mb-2 text-center tracking-tight leading-tight">
-          UG eLibrary
+        <h1 className="text-[26px] font-bold text-[#1E3A8A] tracking-tight mb-1 text-center">
+          {isSignup ? 'Create an Account' : 'Welcome Back'}
         </h1>
-        <p className="text-white/85 text-sm font-medium text-center mb-8 tracking-wide">
-          India's Smart Digital Learning Platform
+        <p className="text-[14px] text-slate-500 font-medium text-center mb-6">
+          {isSignup ? 'Sign up to start learning' : 'Sign in to continue studying'}
         </p>
 
-        {/* Feature Section */}
-        <div className="w-full flex flex-wrap justify-center gap-2.5 mb-10">
-          {features.map((f, idx) => (
-            <div 
-              key={idx} 
-              className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full border border-white/10 text-white/90 text-xs font-semibold backdrop-blur-sm shadow-sm" 
-              style={{ animation: `fadeInUp 0.5s ease-out ${0.2 + idx * 0.1}s both` }}
-            >
-              <div className="text-cyan-300 bg-white/10 p-0.5 rounded-full">{f.icon}</div>
-              {f.text}
-            </div>
-          ))}
-        </div>
-
         {error && (
-          <div className="w-full mb-6 rounded-[14px] bg-rose-500/20 border border-rose-500/50 p-3.5 text-sm font-semibold text-rose-200 text-center backdrop-blur-sm shadow-lg animate-in fade-in slide-in-from-top-2">
+          <div className="w-full mb-5 rounded-[12px] bg-red-50 p-3 text-[13px] font-medium text-red-600 text-center border border-red-100">
             {error}
           </div>
         )}
 
-        {/* Google Button */}
+        <form onSubmit={handleEmailAuth} className="w-full flex flex-col gap-4">
+          
+          {isSignup && (
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[13px] font-bold text-slate-700">Name</label>
+              <input
+                type="text"
+                placeholder="John Doe"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                className="h-[48px] w-full rounded-[12px] bg-slate-50 border border-slate-200 px-4 text-[15px] outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition-all placeholder:text-slate-400 font-medium text-slate-800"
+              />
+            </div>
+          )}
+
+          <div className="flex flex-col gap-1.5">
+            <label className="text-[13px] font-bold text-slate-700">Email</label>
+            <input
+              type="email"
+              placeholder="john@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="h-[48px] w-full rounded-[12px] bg-slate-50 border border-slate-200 px-4 text-[15px] outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition-all placeholder:text-slate-400 font-medium text-slate-800"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label className="text-[13px] font-bold text-slate-700">Password</label>
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="h-[48px] w-full rounded-[12px] bg-slate-50 border border-slate-200 pl-4 pr-11 text-[15px] outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition-all placeholder:text-slate-400 font-medium text-slate-800"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors focus:outline-none"
+              >
+                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+              </button>
+            </div>
+          </div>
+
+          {isSignup && (
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[13px] font-bold text-slate-700">Confirm Password</label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Confirm your password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  required
+                  className="h-[48px] w-full rounded-[12px] bg-slate-50 border border-slate-200 pl-4 pr-11 text-[15px] outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition-all placeholder:text-slate-400 font-medium text-slate-800"
+                />
+              </div>
+            </div>
+          )}
+
+          {!isSignup && (
+            <div className="flex items-center justify-between mt-1">
+              <label className="flex items-center gap-2 cursor-pointer group">
+                <div className="relative flex items-center justify-center">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="peer appearance-none h-4 w-4 rounded-[4px] border border-slate-300 bg-white checked:bg-[#2563EB] checked:border-[#2563EB] transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                  />
+                  <svg className="absolute w-3 h-3 text-white opacity-0 peer-checked:opacity-100 pointer-events-none" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 5L4.5 8.5L13 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <span className="text-[13px] font-medium text-slate-600 group-hover:text-slate-800 transition-colors">Remember me</span>
+              </label>
+              <a href="#" className="text-[13px] font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors focus:outline-none focus:underline">
+                Forgot Password?
+              </a>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-2 flex h-[50px] w-full items-center justify-center rounded-[14px] bg-[#2563EB] text-[15px] font-bold text-white shadow-sm hover:bg-[#1D4ED8] active:scale-[0.98] transition-all disabled:opacity-70 disabled:cursor-not-allowed focus:outline-none focus:ring-4 focus:ring-[#2563EB]/30"
+          >
+            {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : (isSignup ? 'Sign Up' : 'Login')}
+          </button>
+        </form>
+
+        <div className="my-5 flex w-full items-center gap-3">
+          <div className="flex-1 h-[1px] bg-slate-200"></div>
+          <span className="text-[12px] font-bold text-slate-400 tracking-wider">OR</span>
+          <div className="flex-1 h-[1px] bg-slate-200"></div>
+        </div>
+
         <button
           onClick={handleGoogleSignIn}
-          disabled={loading}
-          aria-label="Continue with Google"
-          className="group relative flex w-full h-[56px] items-center justify-center gap-3 rounded-[16px] bg-white text-[16px] font-bold text-slate-800 shadow-[0_8px_20px_rgba(0,0,0,0.15)] hover:shadow-[0_12px_25px_rgba(0,0,0,0.25)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-blue-400/50 disabled:opacity-80 disabled:hover:translate-y-0 disabled:hover:scale-100 disabled:cursor-not-allowed transition-all duration-300 overflow-hidden"
-          style={{ animation: 'fadeInUp 0.5s ease-out 0.8s both' }}
+          disabled={googleLoading}
+          className="flex h-[50px] w-full items-center justify-center gap-3 rounded-[14px] bg-white border border-slate-200 text-[15px] font-bold text-slate-700 shadow-sm hover:bg-slate-50 active:scale-[0.98] transition-all disabled:opacity-70 disabled:cursor-not-allowed focus:outline-none focus:ring-4 focus:ring-slate-100"
         >
-          {/* Ripple effect overlay */}
-          <div className="absolute inset-0 bg-slate-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-          
-          <div className="relative flex items-center justify-center gap-3 w-full h-full">
-            {loading ? (
-              <Loader2 className="w-6 h-6 animate-spin text-blue-600" />
-            ) : (
-              <>
-                <svg className="h-[22px] w-[22px]" viewBox="0 0 24 24">
-                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
-                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                </svg>
-                <span>Continue with Google</span>
-              </>
-            )}
-          </div>
+          {googleLoading ? (
+            <Loader2 className="h-5 w-5 animate-spin text-slate-400" />
+          ) : (
+            <>
+              <svg className="h-[20px] w-[20px]" viewBox="0 0 24 24">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              Continue with Google
+            </>
+          )}
         </button>
 
-        {/* Footer */}
-        <div 
-          className="mt-8 flex items-center justify-center gap-4 text-[12px] font-medium text-white/50"
-          style={{ animation: 'fadeIn 0.5s ease-out 1s both' }}
-        >
-          <a href="#" className="hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white/30 rounded px-1 py-0.5">Privacy Policy</a>
-          <span>•</span>
-          <a href="#" className="hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white/30 rounded px-1 py-0.5">Terms</a>
-          <span>•</span>
-          <a href="#" className="hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white/30 rounded px-1 py-0.5">Help Center</a>
+        <div className="mt-6 text-center text-[14px] font-medium text-slate-500">
+          {isSignup ? "Already have an account? " : "Don't have an account? "}
+          <button 
+            type="button"
+            onClick={() => {
+              setIsSignup(!isSignup);
+              setError('');
+            }} 
+            className="font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors focus:outline-none focus:underline"
+          >
+            {isSignup ? 'Login' : 'Sign Up'}
+          </button>
         </div>
       </div>
 
       <style dangerouslySetInnerHTML={{__html: `
         @keyframes float {
           0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-12px); }
+          50% { transform: translateY(-8px); }
         }
         @keyframes slideUpFade {
-          from { opacity: 0; transform: translateY(40px); }
+          from { opacity: 0; transform: translateY(30px); }
           to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(15px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
         }
       `}} />
     </div>

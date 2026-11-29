@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Users, School, FolderOpen, Bell, LogOut, BookOpen, FileText, Settings, X } from 'lucide-react';
+import { LayoutDashboard, Users, School, FolderOpen, Bell, LogOut, BookOpen, FileText, Settings, X, Trophy } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { auth, isFirebaseDemo } from '../firebase';
 import { MobileMenuContext } from '../App';
@@ -19,15 +19,17 @@ export default function Sidebar({ userProfile }: { userProfile?: any }) {
         { text: 'Content Approval Queue', icon: FileText, path: '/content' },
         { text: 'User Management', icon: Users, path: '/users' },
         { text: 'Colleges & Syllabus', icon: School, path: '/colleges' },
-        { text: 'System Settings', icon: Settings, path: '/profile' },
+        { text: 'System Settings', icon: Settings, path: '/profile-settings' },
       ];
     } else if (userProfile.role === 'teacher') {
       return [
         { text: 'Teacher Dashboard', icon: LayoutDashboard, path: '/' },
+        { text: 'My Library', icon: BookOpen, path: '/teacher-library' },
+        { text: 'Competitive Exams', icon: Trophy, path: '/teacher-competitive' },
         { text: 'Upload Materials', icon: FileText, path: '/upload' },
         { text: 'My Uploads', icon: FolderOpen, path: '/my-uploads' },
         { text: 'Manage Subjects', icon: BookOpen, path: '/subjects' },
-        { text: 'Profile Settings', icon: Settings, path: '/profile' },
+        { text: 'Profile Settings', icon: Settings, path: '/profile-settings' },
       ];
     } else {
       // student
@@ -35,7 +37,7 @@ export default function Sidebar({ userProfile }: { userProfile?: any }) {
         { text: 'Student Dashboard', icon: LayoutDashboard, path: '/' },
         { text: 'My Library', icon: BookOpen, path: '/library' },
         { text: 'Competitive Exams', icon: FileText, path: '/competitive' },
-        { text: 'Profile Settings', icon: Settings, path: '/profile' },
+        { text: 'Profile Settings', icon: Settings, path: '/profile-settings' },
       ];
     }
   };

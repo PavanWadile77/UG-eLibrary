@@ -14,6 +14,8 @@ import CompetitiveExams from './pages/CompetitiveExams';
 import TeacherUpload from './pages/TeacherUpload';
 import TeacherMyUploads from './pages/TeacherMyUploads';
 import TeacherSubjects from './pages/TeacherSubjects';
+import TeacherLibrary from './pages/TeacherLibrary';
+import TeacherCompetitive from './pages/TeacherCompetitive';
 import ProfileSettings from './pages/ProfileSettings';
 import CollegeManagement from './pages/CollegeManagement';
 import ContentManagement from './pages/ContentManagement';
@@ -85,6 +87,14 @@ function ProtectedLayout({ children, requireRole }: ProtectedLayoutProps & { req
     return unsubscribe;
   }, []);
 
+  useEffect(() => {
+    const handleProfileUpdate = (e: any) => {
+      setUserProfile((prev: any) => ({ ...prev, ...e.detail }));
+    };
+    window.addEventListener('profileUpdated', handleProfileUpdate);
+    return () => window.removeEventListener('profileUpdated', handleProfileUpdate);
+  }, []);
+
   if (checkingAuth) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50">
@@ -109,7 +119,7 @@ function ProtectedLayout({ children, requireRole }: ProtectedLayoutProps & { req
 
   return (
     <MobileMenuContext.Provider value={{ isMobileMenuOpen, setIsMobileMenuOpen }}>
-      <div className="flex min-h-screen bg-slate-50 md:pl-72 relative">
+      <div className={`flex min-h-screen bg-slate-50 ${window.location.pathname !== '/onboarding' ? 'md:pl-72' : ''} relative`}>
         {window.location.pathname !== '/onboarding' && <Sidebar userProfile={userProfile} />}
         <div className="flex flex-1 flex-col overflow-hidden w-full">
           {children}
@@ -176,6 +186,22 @@ export default function App() {
           } 
         />
         <Route 
+          path="/teacher-library" 
+          element={
+            <ProtectedLayout requireRole={['teacher']}>
+              <TeacherLibrary />
+            </ProtectedLayout>
+          } 
+        />
+        <Route 
+          path="/teacher-competitive" 
+          element={
+            <ProtectedLayout requireRole={['teacher']}>
+              <TeacherCompetitive />
+            </ProtectedLayout>
+          } 
+        />
+        <Route 
           path="/my-uploads" 
           element={
             <ProtectedLayout requireRole={['teacher']}>
@@ -192,7 +218,7 @@ export default function App() {
           } 
         />
         <Route 
-          path="/profile" 
+          path="/profile-settings" 
           element={
             <ProtectedLayout requireRole={['student', 'teacher', 'admin']}>
               <ProfileSettings />

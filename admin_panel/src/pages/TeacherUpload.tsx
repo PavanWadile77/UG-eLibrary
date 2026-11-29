@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { collection, addDoc, serverTimestamp, query, where, getDocs, onSnapshot } from 'firebase/firestore';
 import { db, isFirebaseDemo, auth } from '../firebase';
 import Header from '../components/Header';
-import { RESOURCE_CATEGORIES } from '../constants';
+import { RESOURCE_CATEGORIES, POLYTECHNIC_SEMESTERS } from '../constants';
 import { UploadCloud, FileText, CheckCircle2, AlertCircle, Link as LinkIcon, Plus, X, Settings } from 'lucide-react';
 
 export default function TeacherUpload() {
@@ -141,38 +141,50 @@ export default function TeacherUpload() {
         const notifList = JSON.parse(notifStored);
         const newNotif = {
           id: `notif_${Date.now()}`,
-          title: `New ${resourceType} uploaded`,
-          message: `${title} - ${newResource.subject} By: ${userProfile.name}`,
-          type: resourceType,
-          targetBranch: newResource.targetBranch || 'All Branches',
+          title: `New ${resourceType} Uploaded`,
+          description: title.trim(),
+          resourceId: `demo_${Date.now()}`,
+          branch: newResource.targetBranch || 'All Branches',
           semester: newResource.semester || 'All Semesters',
-          targetRole: 'student',
-          url: fileUrl.trim(),
+          collegeCode: userProfile.dteCode || '',
+          subject: newResource.subject || '',
+          category: resourceType,
+          type: resourceType,
+          materialType: materialGroup,
+          uploadedBy: userProfile.userId,
+          uploadedByName: userProfile.name,
           createdAt: new Date().toISOString(),
-          readBy: []
+          isRead: false
         };
         notifList.unshift(newNotif);
         localStorage.setItem('demo_notifications', JSON.stringify(notifList));
 
       } else {
-        await addDoc(collection(db, 'resources'), newResource);
+        const docRef = await addDoc(collection(db, 'resources'), newResource);
 
         // Create Firestore Notification
         const newNotif = {
-          title: `New ${resourceType} uploaded`,
-          message: `${title}\n${newResource.subject}\n${newResource.semester || 'All Semesters'}\n${newResource.targetBranch || 'All Branches'}\nBy: ${userProfile.name}`,
-          type: resourceType,
-          targetBranch: newResource.targetBranch || 'All Branches',
+          title: `New ${resourceType} Uploaded`,
+          description: title.trim(),
+          resourceId: docRef.id,
+          branch: newResource.targetBranch || 'All Branches',
           semester: newResource.semester || 'All Semesters',
-          targetRole: 'student',
-          url: fileUrl.trim(),
+          collegeCode: userProfile.dteCode || '',
+          subject: newResource.subject || '',
+          category: resourceType,
+          type: resourceType,
+          materialType: materialGroup,
+          uploadedBy: userProfile.userId,
+          uploadedByName: userProfile.name,
           createdAt: serverTimestamp(),
-          readBy: []
+          isRead: false
         };
-        await addDoc(collection(db, 'notifications'), newNotif);
+        const notifDocRef = await addDoc(collection(db, 'notifications'), newNotif);
+        console.log("Notification written:", newNotif);
+        console.log("Firestore document ID:", notifDocRef.id);
       }
 
-      setSuccess('Material saved and published successfully!');
+      setSuccess('Material uploaded successfully.');
       setTitle('');
       setDescription('');
       setFileUrl('');
@@ -305,9 +317,13 @@ export default function TeacherUpload() {
                       onChange={e => setSemester(e.target.value)}
                       className="w-full border border-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-[16px] px-5 py-3.5 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium hover:border-blue-300 bg-white"
                     >
-                      {[1, 2, 3, 4, 5, 6, 7, 8].map(s => (
-                        <option key={s} value={`Sem ${s}`}>Semester {s}</option>
-                      ))}
+                      {userProfile?.educationCategory === 'Polytechnic' ? (
+                        POLYTECHNIC_SEMESTERS.map((s, i) => <option key={i+1} value={`Sem ${i+1}`}>{s}</option>)
+                      ) : (
+                        [1, 2, 3, 4, 5, 6, 7, 8].map(s => (
+                          <option key={s} value={`Sem ${s}`}>Semester {s}</option>
+                        ))
+                      )}
                     </select>
                   </div>
 
@@ -348,7 +364,15 @@ export default function TeacherUpload() {
                     onChange={e => setCompetitiveExam(e.target.value)}
                     className="w-full border border-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-[16px] px-5 py-3.5 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium hover:border-blue-300 bg-white"
                   >
-                    {['UPSC', 'MPSC', 'SSC', 'Banking', 'Railway', 'Defence'].map(ex => (
+                    {[
+                      'UPSC', 'MPSC', 'SSC', 'Banking', 'Railway', 'Defence',
+                      'Police Bharti', 'Talathi', 'Forest', 'ZP Bharti', 'Teaching Exams',
+                      'CET', 'JEE', 'NEET', 'GATE', 'CAT', 'CLAT', 'CA / CS / CMA',
+                      'NDA', 'CDS', 'AFCAT', 'Agniveer', 'RRB ALP', 'RRB NTPC',
+                      'Group C', 'Group D', 'Gram Sevak', 'Panchayat Raj', 'Excise',
+                      'Customs', 'Income Tax', 'LIC', 'ESIC', 'EPFO', 'IBPS', 'SBI', 'RBI',
+                      'Maharashtra Government Exams', 'Central Government Exams', 'State PSC', 'Other'
+                    ].map(ex => (
                       <option key={ex} value={ex}>{ex}</option>
                     ))}
                   </select>

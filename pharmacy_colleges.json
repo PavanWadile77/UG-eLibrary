@@ -1,0 +1,2636 @@
+{
+    "03016": {
+        "name": "Bombay College of Pharmacy, Santacruz(E), Mumbai",
+        "courses": {
+            "Pharmacy": "0301682310"
+        }
+    },
+    "03036": {
+        "name": "Institute of Chemical Technology, Matunga, Mumbai",
+        "courses": {
+            "Pharmacy": "0303682310"
+        }
+    },
+    "03237": {
+        "name": "Vivekanand Education Society's College of Pharmacy, Chembur, Mumbai",
+        "courses": {
+            "Pharmacy": "0323782310"
+        }
+    },
+    "03240": {
+        "name": "Aldel Education Trust's St. John Institute of Pharmacy and Research, Vevoor, Palghar",
+        "courses": {
+            "Pharmacy": "0324082310"
+        }
+    },
+    "04265": {
+        "name": "Lokmanya Tilak Jankalyan Shikshan Sanstha's Priyadarshini J. L. college of pharmacy, Nagpur",
+        "courses": {
+            "Pharmacy": "0426582310"
+        }
+    },
+    "05186": {
+        "name": "R. C. Patel Institute of Pharmaceutical Education and Research, Shirpur",
+        "courses": {
+            "Pharmacy": "0518682310",
+            "Pharm D ( Doctor of Pharmacy)": "0518610010"
+        }
+    },
+    "05195": {
+        "name": "Sanjivani Rural Education Society's Sanjivani College of Pharmaceutical & Research, Kopargaon",
+        "courses": {
+            "Pharmacy": "0519582310"
+        }
+    },
+    "06360": {
+        "name": "Chanakya Education. Soceity's, Indira College of Pharmacy, Tathawade, Pune",
+        "courses": {
+            "Pharmacy": "0636082310",
+            "Pharm D ( Doctor of Pharmacy)": "0636010010"
+        }
+    },
+    "06652": {
+        "name": "Poona College Of Pharmacy, Erandwane, Pune",
+        "courses": {
+            "Pharmacy": "0665282310"
+        }
+    },
+    "02009": {
+        "name": "Government College of Pharmacy, Aurangabad",
+        "courses": {
+            "Pharmacy": "0200982310",
+            "Pharm D ( Doctor of Pharmacy)": "0200910010"
+        }
+    },
+    "02148": {
+        "name": "Maulana Azad Education Trust's Y.B.Chavan College of Pharmacy, Aurangabad",
+        "courses": {
+            "Pharmacy": "0214882310"
+        }
+    },
+    "02151": {
+        "name": "Adarsha Shikshan Prasarak Mandal's K.T. Patil College of Pharmacy, Osmanabad",
+        "courses": {
+            "Pharmacy": "0215182310",
+            "Pharm D ( Doctor of Pharmacy)": "0215110010"
+        }
+    },
+    "02153": {
+        "name": "Yash Institute of Pharmacy, Aurangabad",
+        "courses": {
+            "Pharmacy": "0215382310"
+        }
+    },
+    "02158": {
+        "name": "Ramchandra Sanskritik Krida Mandal's R.D. Bhakt College of Pharmacy, Jalna",
+        "courses": {
+            "Pharmacy": "0215882310"
+        }
+    },
+    "02251": {
+        "name": "Shri Balaji Shikshan Prasarak Mamdal's , B.Pharmacy College, Ambajogai",
+        "courses": {
+            "Pharmacy": "0225182310"
+        }
+    },
+    "02542": {
+        "name": "Aditya Diploma Institute of Pharmacy, Beed",
+        "courses": {
+            "Pharmacy": "0254282310"
+        }
+    },
+    "02560": {
+        "name": "Anand Charitable Sanstha's College of Pharmaceutical Science & Research, Ashti",
+        "courses": {
+            "Pharmacy": "0256082310"
+        }
+    },
+    "02561": {
+        "name": "Rajesh Bhaiyya Tope College of B Pharmacy, Nipani, Aurangbad",
+        "courses": {
+            "Pharmacy": "0256182310"
+        }
+    },
+    "02586": {
+        "name": "Shri. Goraksha College of Pharmacy & Research Centre, Khamgaon, Aurangabad",
+        "courses": {
+            "Pharmacy": "0258682310"
+        }
+    },
+    "02608": {
+        "name": "Shri Sai Institute Of Pharmacy And Research, Aurangabad",
+        "courses": {
+            "Pharmacy": "0260882310"
+        }
+    },
+    "01157": {
+        "name": "Shri Chhatrapati Shahumaharaj Shikshan Santha's Institute Of Pharmacy, Maregaon",
+        "courses": {
+            "Pharmacy": "0115782310"
+        }
+    },
+    "01159": {
+        "name": "Navsanjivan Shikshan Mandal's College of Pharmacy, Dharwa",
+        "courses": {
+            "Pharmacy": "0115982310"
+        }
+    },
+    "01161": {
+        "name": "Matoshri Education Society's Satyajeet College of Pharmacy, Khandala, Akola Road Mehkar, Tq. Mehkar, Dist. Buldhana",
+        "courses": {
+            "Pharmacy": "0116182310"
+        }
+    },
+    "01164": {
+        "name": "Shree, Swami Samarth Institute of Pharmacy, at parsodi, Dhamangaon Rly, Dist.Amravati",
+        "courses": {
+            "Pharmacy": "0116482310"
+        }
+    },
+    "01171": {
+        "name": "Pataldhamal Wadhwani College of Pharmacy, Yavatmal",
+        "courses": {
+            "Pharmacy": "0117182310"
+        }
+    },
+    "01264": {
+        "name": "Vidarbha Institute of Pharmacy, Washim",
+        "courses": {
+            "Pharmacy": "0126482310"
+        }
+    },
+    "01281": {
+        "name": "Kamalprakash Pharmacy College & Research Centre, Kherda",
+        "courses": {
+            "Pharmacy": "0128182310"
+        }
+    },
+    "01290": {
+        "name": "Jagadambha Institute Of Pharmacy And Research, Kalamb",
+        "courses": {
+            "Pharmacy": "0129082310"
+        }
+    },
+    "01296": {
+        "name": "Dr. Rajendra Gode College Of Pharmacy, Amravati",
+        "courses": {
+            "Pharmacy": "0129682310"
+        }
+    },
+    "01297": {
+        "name": "Vidyaniketan College Of Pharmacy, Anjangaon Surji",
+        "courses": {
+            "Pharmacy": "0129782310"
+        }
+    },
+    "01301": {
+        "name": "Mauli Institute of Pharmacy & Research Centre, Washim",
+        "courses": {
+            "Pharmacy": "0130182310"
+        }
+    },
+    "01307": {
+        "name": "Sushganga College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0130782310"
+        }
+    },
+    "01343": {
+        "name": "Savitridevi College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0134382310"
+        }
+    },
+    "02118": {
+        "name": "Shree Bhairavnath Nisarg Mandal.'S Diploma In Pharmacy Institute, Hatta, Tal.Basmat",
+        "courses": {
+            "Pharmacy": "0211882310"
+        }
+    },
+    "02130": {
+        "name": "Terna Public Charitable Trust's College of Engineering, Osmanabad",
+        "courses": {
+            "Pharmacy": "0213082310"
+        }
+    },
+    "02154": {
+        "name": "Shri. Dhaneshwari Manav Vikas Mandal's Dr. Vedprakash Patil Pharmacy, College, Gevrai, Aurangabad.",
+        "courses": {
+            "Pharmacy": "0215482310"
+        }
+    },
+    "02201": {
+        "name": "Umer Bin Khattab Welfare Trust Vastanvi College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0220182310"
+        }
+    },
+    "02202": {
+        "name": "Sayli Charitable Trust's College Of Pharmacy, Mitmita, Aurangabad.",
+        "courses": {
+            "Pharmacy": "0220282310"
+        }
+    },
+    "02223": {
+        "name": "Vivekvardhini Sevabhavi Sanstha's Diploma Pharmacy College, Pingali",
+        "courses": {
+            "Pharmacy": "0222382310"
+        }
+    },
+    "02254": {
+        "name": "Vilasrao Deshmukh Foundation Group of Institutions, Latur",
+        "courses": {
+            "Pharmacy": "0225482310"
+        }
+    },
+    "02514": {
+        "name": "Oyster Institute of Pharmacy, Aurangabad.",
+        "courses": {
+            "Pharmacy": "0251482310",
+            "Pharm D ( Doctor of Pharmacy)": "0251410010"
+        }
+    },
+    "02545": {
+        "name": "Shriganesh Ramchandra Katruwar College of Pharmacy, Manwath",
+        "courses": {
+            "Pharmacy": "0254582310"
+        }
+    },
+    "02547": {
+        "name": "Late Bhagirathi Yashwantrao Pathrikar College of D.Pharmacy, Pathri",
+        "courses": {
+            "Pharmacy": "0254782310"
+        }
+    },
+    "02554": {
+        "name": "Mauli College of Pharmacy(B.Pharm), Tondar, Udgir",
+        "courses": {
+            "Pharmacy": "0255482310"
+        }
+    },
+    "02563": {
+        "name": "Shri Sai Janvikas Pratisthan's R.P. College of Pharmacy, Osmanabad",
+        "courses": {
+            "Pharmacy": "0256382310"
+        }
+    },
+    "02564": {
+        "name": "Shri. Dhaneshwari Manav Vikas Mandal's S.V.P. College of Pharmacy, Hingoli",
+        "courses": {
+            "Pharmacy": "0256482310"
+        }
+    },
+    "02565": {
+        "name": "Usha Dwarkadas Pathrikar Institute of Pharmacy, Dongargaon Kawad",
+        "courses": {
+            "Pharmacy": "0256582310"
+        }
+    },
+    "02572": {
+        "name": "Shreeyash Institute of Pharmaceutical Education & Research, Aurangabad",
+        "courses": {
+            "Pharmacy": "0257282310"
+        }
+    },
+    "02575": {
+        "name": "Gurukrupa Sevabhavi Sanstha's Gurukrupa Institute of Pharmacy(B.Pharm), Majalegaon, Beed",
+        "courses": {
+            "Pharmacy": "0257582310"
+        }
+    },
+    "02576": {
+        "name": "VSS Institute of Pharmacy, Badnapur",
+        "courses": {
+            "Pharmacy": "0257682310"
+        }
+    },
+    "02578": {
+        "name": "Godavari Institute of Pharmacy, Kolpa, Tal. & Dist. Latur",
+        "courses": {
+            "Pharmacy": "0257882310"
+        }
+    },
+    "02580": {
+        "name": "Shri.Ramkrishna Paramhans college of Pharmacy, (D.Pharm), Hasnapur, Parbhani",
+        "courses": {
+            "Pharmacy": "0258082310"
+        }
+    },
+    "02581": {
+        "name": "Radheya Charitable Trusts Dinesh Bembade College of Pharmacy, Mahalangra, Taluka Chakur",
+        "courses": {
+            "Pharmacy": "0258182310"
+        }
+    },
+    "02584": {
+        "name": "Srinath College of Pharmacy, Aurangabad",
+        "courses": {
+            "Pharmacy": "0258482310"
+        }
+    },
+    "02587": {
+        "name": "Nandkumar Shinde College of Pharmacy, Vaijapur",
+        "courses": {
+            "Pharmacy": "0258782310"
+        }
+    },
+    "02590": {
+        "name": "DJP's College of Pharmacy, Pohetakli",
+        "courses": {
+            "Pharmacy": "0259082310"
+        }
+    },
+    "02591": {
+        "name": "DNYANSADHANA COLLEGE OF PHARMACY, DHARMAPURI PATI, PARBHANI",
+        "courses": {
+            "Pharmacy": "0259182310"
+        }
+    },
+    "02592": {
+        "name": "GAJANAN MAHARAJ COLLEGE OF PHARMACY, NIPANI, AURANGABAD",
+        "courses": {
+            "Pharmacy": "0259282310"
+        }
+    },
+    "02597": {
+        "name": "MDA School of Pharmacy, Kolpa",
+        "courses": {
+            "Pharmacy": "0259782310"
+        }
+    },
+    "02598": {
+        "name": "Shivai Charitable Trust's College of Pharmacy, Koregaonwadi, Umerga",
+        "courses": {
+            "Pharmacy": "0259882310"
+        }
+    },
+    "02603": {
+        "name": "Mangaldeep Institute Of Pharmacy, Aurangabad",
+        "courses": {
+            "Pharmacy": "0260382310"
+        }
+    },
+    "02604": {
+        "name": "Nbs Institute Of Pharmacy, Ausa",
+        "courses": {
+            "Pharmacy": "0260482310"
+        }
+    },
+    "02605": {
+        "name": "JGVVS's Suyash College Of Pharmacy, Warud, Jafrabad",
+        "courses": {
+            "Pharmacy": "0260582310"
+        }
+    },
+    "02609": {
+        "name": "Vasant Pharmacy College Kaij",
+        "courses": {
+            "Pharmacy": "0260982310"
+        }
+    },
+    "02613": {
+        "name": "Valmik Naik College Of Pharmacy, Telwadi, Kannad",
+        "courses": {
+            "Pharmacy": "0261382310"
+        }
+    },
+    "02614": {
+        "name": "Aurangabad Pharmacy College, Mitmita",
+        "courses": {
+            "Pharmacy": "0261482310"
+        }
+    },
+    "02615": {
+        "name": "Kohinoor Education Society's Kohinoor Institute Of D Pharmacy, Khuldabad",
+        "courses": {
+            "Pharmacy": "0261582310"
+        }
+    },
+    "02616": {
+        "name": "Shri Amolak Jain Vidya Prasarak Mandal's College Of Pharmaceutical Science & Research Center, At Post Kada, Ashti",
+        "courses": {
+            "Pharmacy": "0261682310"
+        }
+    },
+    "02617": {
+        "name": "Ismail Mehta College Of Pharmacy, Ambad",
+        "courses": {
+            "Pharmacy": "0261782310"
+        }
+    },
+    "02627": {
+        "name": "Madhavrao Patil College of Pharmacy, Murum",
+        "courses": {
+            "Pharmacy": "0262782310"
+        }
+    },
+    "02647": {
+        "name": "Bordikar College of Pharmacy, Mathala, Jintur, Dist.Parbhani",
+        "courses": {
+            "Pharmacy": "0264782310"
+        }
+    },
+    "02655": {
+        "name": "Shri. Chhatrapati Shivaji College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0265582310"
+        }
+    },
+    "03163": {
+        "name": "Shri Angarsiddha Shikshan Prasarak Mandal's Diploma In Pharmacy Institute,Sangulwadi,Tal-Vaibhavwadi",
+        "courses": {
+            "Pharmacy": "0316382310"
+        }
+    },
+    "03186": {
+        "name": "Indrayani Shikshan Prasarak Mandal Shri Pushpasen Sawant College of Pharmacy, Kudal",
+        "courses": {
+            "Pharmacy": "0318682310"
+        }
+    },
+    "03298": {
+        "name": "Bhartiya Education Soc.'s Institute of Pharmacy, Velshet, Tal. Roha, Dist. Raigad",
+        "courses": {
+            "Pharmacy": "0329882310"
+        }
+    },
+    "03486": {
+        "name": "Shree Saraswati Institute of Pharmacy, At Post Tondavali, Kankavali",
+        "courses": {
+            "Pharmacy": "0348682310"
+        }
+    },
+    "03490": {
+        "name": "VP College of Pharmacy, Madkhol, Sawantwadi",
+        "courses": {
+            "Pharmacy": "0349082310"
+        }
+    },
+    "03492": {
+        "name": "SBNM College of Pharmacy(D.Pharmacy), Mahad",
+        "courses": {
+            "Pharmacy": "0349282310"
+        }
+    },
+    "03500": {
+        "name": "Vijayrao Naik College Of Pharmacy, Shirval",
+        "courses": {
+            "Pharmacy": "0350082310"
+        }
+    },
+    "03501": {
+        "name": "Siddhis Institute Of Pharmacy, Nandgaon",
+        "courses": {
+            "Pharmacy": "0350182310"
+        }
+    },
+    "03504": {
+        "name": "Raigad College Of Pharmacy, Mohopre",
+        "courses": {
+            "Pharmacy": "0350482310"
+        }
+    },
+    "03510": {
+        "name": "Lokmanya Tilak Institute of Pharmacy, Kharghar, Navi Mumbai",
+        "courses": {
+            "Pharmacy": "0351082310"
+        }
+    },
+    "03533": {
+        "name": "Y.N.P. College of Pharmacy, At Post Asangaon, Dahanu",
+        "courses": {
+            "Pharmacy": "0353382310"
+        }
+    },
+    "03536": {
+        "name": "Yashodeep College of Pharmacy, At Post Saralgaon, Taluka Murbad",
+        "courses": {
+            "Pharmacy": "0353682310"
+        }
+    },
+    "03712": {
+        "name": "Shree Ramraje College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0371282310"
+        }
+    },
+    "04020": {
+        "name": "Shikshan Prasarak Mandal's Smt. Kusumtai Wankhede Institute of Pharmacy, Katol",
+        "courses": {
+            "Pharmacy": "0402082370"
+        }
+    },
+    "04261": {
+        "name": "Shri Bhawabhuti Shikshan Sanstha's Shri Laxmanrao Mankar Institute Of Pharmacy, Amgoan",
+        "courses": {
+            "Pharmacy": "0426182310"
+        }
+    },
+    "04263": {
+        "name": "S.K.B.College of Pharmacy, Gada, Kamptee",
+        "courses": {
+            "Pharmacy": "0426382310"
+        }
+    },
+    "04270": {
+        "name": "Backward Class Youth Relief Committee's KDK College of Pharmacy & Research Institute, Nagpur",
+        "courses": {
+            "Pharmacy": "0427082310"
+        }
+    },
+    "04271": {
+        "name": "Jai Mahakali Shikshan Sanstha's Agnihotri Institute of Diploma in Pharmacy, Wardha",
+        "courses": {
+            "Pharmacy": "0427182310"
+        }
+    },
+    "04272": {
+        "name": "Bhausaheb Mulak Charitable Trust 'S Bhausaheb Mulak College Of D. Pharmacy, Umred, Nagpur",
+        "courses": {
+            "Pharmacy": "0427282310"
+        }
+    },
+    "04274": {
+        "name": "Abhinav Bahuuddeshiya's Siddhivinayak College Of Pharmacy, Warora, Dist. Chandrapur",
+        "courses": {
+            "Pharmacy": "0427482310"
+        }
+    },
+    "04278": {
+        "name": "Young Engineers Education Society's Maharashtra Institute Of Pharmacy, Betada, Bramhapuri, Chandrapur",
+        "courses": {
+            "Pharmacy": "0427882310"
+        }
+    },
+    "04279": {
+        "name": "Sanmarg Shikshan Sanstha's K.R.Pandav Institute Of Pharmacy, Nagpur",
+        "courses": {
+            "Pharmacy": "0427982310"
+        }
+    },
+    "04280": {
+        "name": "Krushna Sahyogi Tantra Shikshan Sanstha's Chatrapati Shivaji College Of Pharmacy, Devari, Tal. Devari, Dist.Gondiya",
+        "courses": {
+            "Pharmacy": "0428082310"
+        }
+    },
+    "04283": {
+        "name": "Swa. Madhukarrao Deshmukh Education Society, Shree Sadguru Datta Institute of Pharmacy, Bhajapur",
+        "courses": {
+            "Pharmacy": "0428382310"
+        }
+    },
+    "04643": {
+        "name": "Maharashtra Institute of Pharmacy (Betada), Brambhapuri",
+        "courses": {
+            "Pharmacy": "0464382310"
+        }
+    },
+    "04651": {
+        "name": "Central India College of Pharmacy, Nagpur",
+        "courses": {
+            "Pharmacy": "0465182310"
+        }
+    },
+    "04652": {
+        "name": "Mouda College of Pharmacy, Mauda Nagpur",
+        "courses": {
+            "Pharmacy": "0465282310"
+        }
+    },
+    "04656": {
+        "name": "Nagpur College Of Pharmacy, Hingana",
+        "courses": {
+            "Pharmacy": "0465682310"
+        }
+    },
+    "04658": {
+        "name": "Dr Arun Motghare College Of Pharmacy, Pauni",
+        "courses": {
+            "Pharmacy": "0465882310"
+        }
+    },
+    "04659": {
+        "name": "Shri Sai College Of Pharmacy, Mouda",
+        "courses": {
+            "Pharmacy": "0465982310"
+        }
+    },
+    "04660": {
+        "name": "Gondia College Of Pharmacy, Chulod",
+        "courses": {
+            "Pharmacy": "0466082310"
+        }
+    },
+    "04664": {
+        "name": "Maharashtra College of Pharmacy, At Khamari, Gondia",
+        "courses": {
+            "Pharmacy": "0466482310"
+        }
+    },
+    "04665": {
+        "name": "Adarsh Institute of Pharmacy, Nagpur",
+        "courses": {
+            "Pharmacy": "0466582310"
+        }
+    },
+    "04666": {
+        "name": "G.H. Raisoni Institute of Life Sciences, Nagpur",
+        "courses": {
+            "Pharmacy": "0466682310"
+        }
+    },
+    "04669": {
+        "name": "J.V.Institute of Pharmacy, Khamona",
+        "courses": {
+            "Pharmacy": "0466982310"
+        }
+    },
+    "04673": {
+        "name": "Abha Gaikwad-Patil College of Pharmacy, Mohagaon, Nagpur",
+        "courses": {
+            "Pharmacy": "0467382310"
+        }
+    },
+    "04680": {
+        "name": "The Royal Gondwana College of Pharmacy, Nagpur",
+        "courses": {
+            "Pharmacy": "0468082310"
+        }
+    },
+    "04685": {
+        "name": "Dr. K.R. College of Pharmacy & Research",
+        "courses": {
+            "Pharmacy": "0468582310"
+        }
+    },
+    "04692": {
+        "name": "Shri. Gurudev Institute of Pharmaceutical Education & Research, Temni Road, Chulod, District Gondia",
+        "courses": {
+            "Pharmacy": "0469282310"
+        }
+    },
+    "04693": {
+        "name": "K.C. Bajaj College of Pharmacy & Research, Jaripatka, Nagpur",
+        "courses": {
+            "Pharmacy": "0469382310"
+        }
+    },
+    "04694": {
+        "name": "National College of Pharmacy, Nagpur",
+        "courses": {
+            "Pharmacy": "0469482310"
+        }
+    },
+    "04695": {
+        "name": "Chandrapur College of Pharmacy, Chandrapur",
+        "courses": {
+            "Pharmacy": "0469582310"
+        }
+    },
+    "04698": {
+        "name": "Prabhat Institute of Pharmacy, Rui, Bramhapuri, Chandrapur",
+        "courses": {
+            "Pharmacy": "0469882310"
+        }
+    },
+    "04751": {
+        "name": "Tulaskar College of Pharmacy, Hinganghat, Wardha",
+        "courses": {
+            "Pharmacy": "0475182310"
+        }
+    },
+    "04753": {
+        "name": "Pearl College of D & B Pharmacy",
+        "courses": {
+            "Pharmacy": "0475382310"
+        }
+    },
+    "05264": {
+        "name": "Adivasi Seva Samiti's Institute of Industrial & Pharmaceutical Technology, Nashik",
+        "courses": {
+            "Pharmacy": "0526482310"
+        }
+    },
+    "05267": {
+        "name": "Kisan Vidya Prasarak Sanstha's Maharani Ahilyabai Holkar College of Pharmacy, Shingave Shivar, Shirpur",
+        "courses": {
+            "Pharmacy": "0526782310"
+        }
+    },
+    "05274": {
+        "name": "Nashik District Maratha Vidya Prasarak Samaj's Institute Of Pharmaceutical Sciences, Adgaon, Nashik",
+        "courses": {
+            "Pharmacy": "0527482310"
+        }
+    },
+    "05276": {
+        "name": "Khandesh Education Society’s Late Shri Pandharinath Chhagansheth Bhandarkar College of D. Pharmacy and Late Prof R .K. Kele College of B.",
+        "courses": {
+            "Pharmacy": "0527682310"
+        }
+    },
+    "05279": {
+        "name": "Jagdamba Education Society's S.N.D. Institute of Pharmacy,Yeola",
+        "courses": {
+            "Pharmacy": "0527982310"
+        }
+    },
+    "05281": {
+        "name": "Mahavir Institute Of Pharmacy, Nashik",
+        "courses": {
+            "Pharmacy": "0528182310"
+        }
+    },
+    "05283": {
+        "name": "Jijamata Foundation's Shree. P.E. (Tatya) Patil Institute of Pharmacy, Jalgaon",
+        "courses": {
+            "Pharmacy": "0528382310"
+        }
+    },
+    "05286": {
+        "name": "Swami Vivekanand Sanstha's Insttitute Of Pharmacy, Malegaon",
+        "courses": {
+            "Pharmacy": "0528682310"
+        }
+    },
+    "05287": {
+        "name": "Amrutvahini Sheti & Shikshan Vikas Sanstha`S Amrutwahini Institute Of Pharmacy, Sangamner",
+        "courses": {
+            "Pharmacy": "0528782310"
+        }
+    },
+    "05292": {
+        "name": "Matoshri Education Society's M. A. B. D. Institute of Pharmaceutical Education and Research, Babhulgaon, Tal. Yeola, Dist. Nashik",
+        "courses": {
+            "Pharmacy": "0529282310"
+        }
+    },
+    "05293": {
+        "name": "Nagaon Education Soc., Gangamai Institute of Pharmacy, Nagaon, Dist. Dhule",
+        "courses": {
+            "Pharmacy": "0529382310"
+        }
+    },
+    "05294": {
+        "name": "Godavari Shikshan Mandal's Asian Institute of Pharmacy, Nashik.",
+        "courses": {
+            "Pharmacy": "0529482310"
+        }
+    },
+    "05295": {
+        "name": "Sanjay Education Society's Institute of Pharmacy, Navalnagar, Dhule",
+        "courses": {
+            "Pharmacy": "0529582310"
+        }
+    },
+    "05300": {
+        "name": "Shraddha Rural Medical Social Welfare & Education's Sahakar Maharshi Kisanrao Varal Patil College Of Pharmacy, Nighoj, Tal.Parner, Dist.",
+        "courses": {
+            "Pharmacy": "0530082310"
+        }
+    },
+    "05421": {
+        "name": "Pravara Rural Education Society's College of PHarmacy (D.Pharm), Chincholi",
+        "courses": {
+            "Pharmacy": "0542182310"
+        }
+    },
+    "05424": {
+        "name": "Pratibhatai Pawer College of Pharmacy, Shrirampur",
+        "courses": {
+            "Pharmacy": "0542482310"
+        }
+    },
+    "05425": {
+        "name": "Pravara Rural Education Society's Institute of Pharmacy, Loni Kd",
+        "courses": {
+            "Pharmacy": "0542582310"
+        }
+    },
+    "05427": {
+        "name": "R.G.Sapkal Institute of Pharmacy, Anjaneri",
+        "courses": {
+            "Pharmacy": "0542782310"
+        }
+    },
+    "05428": {
+        "name": "Ahinsa Institute of Pharmacy, Dondaicha",
+        "courses": {
+            "Pharmacy": "0542882310"
+        }
+    },
+    "05429": {
+        "name": "Nimgaon Gramin Shikshan Prasarak Mandal's Institute of Pharmacy D.Pharmacy",
+        "courses": {
+            "Pharmacy": "0542982310"
+        }
+    },
+    "05430": {
+        "name": "Swami Institute of Pharmacy, Abhona",
+        "courses": {
+            "Pharmacy": "0543082310"
+        }
+    },
+    "05439": {
+        "name": "Dr Naikwadi College of D Pharmacy, Jamgaon Sinnar",
+        "courses": {
+            "Pharmacy": "0543982310"
+        }
+    },
+    "05442": {
+        "name": "MET's Institute of D. Pharmacy, Adgaon, Nashik",
+        "courses": {
+            "Pharmacy": "0544282310"
+        }
+    },
+    "05446": {
+        "name": "Matoshri Miratai Aher College of Pharmacy, Karjule Harya Taluka Parner",
+        "courses": {
+            "Pharmacy": "0544682310"
+        }
+    },
+    "05448": {
+        "name": "Shri Vile Parle Kelavani Mandal's Institute of Pharmacy, Dhule",
+        "courses": {
+            "Pharmacy": "0544882310"
+        }
+    },
+    "05450": {
+        "name": "K. K. Wagh College of Pharmacy, Nashik",
+        "courses": {
+            "Pharmacy": "0545082310"
+        }
+    },
+    "05452": {
+        "name": "Rupesh Badhan Institute of Pharmacy, Pimpalner",
+        "courses": {
+            "Pharmacy": "0545282310"
+        }
+    },
+    "05454": {
+        "name": "Shantiniketan College of Pharmacy, Ahmednagar",
+        "courses": {
+            "Pharmacy": "0545482310"
+        }
+    },
+    "05458": {
+        "name": "Shri. Prakashchand Jain College of Pharmacy & Research, Palaskheda",
+        "courses": {
+            "Pharmacy": "0545882310"
+        }
+    },
+    "05459": {
+        "name": "SHRI GULABRAO DEOKAR COLLEGE OF PHARMACY,SHIRSOLY ROAD, JALGAON",
+        "courses": {
+            "Pharmacy": "0545982310"
+        }
+    },
+    "05460": {
+        "name": "Dr. Kolpe Institute of Pharmacy, Kolpewadi",
+        "courses": {
+            "Pharmacy": "0546082310"
+        }
+    },
+    "05461": {
+        "name": "Arihant College of Pharmacy, Ahmednagar",
+        "courses": {
+            "Pharmacy": "0546182310"
+        }
+    },
+    "05464": {
+        "name": "Vidya Niketan Institute of Pharmacy & Research Center, Bota",
+        "courses": {
+            "Pharmacy": "0546482310"
+        }
+    },
+    "05467": {
+        "name": "Shastry Institute of Pharmacy, Erandol",
+        "courses": {
+            "Pharmacy": "0546782310"
+        }
+    },
+    "05468": {
+        "name": "Matoshri Education Society's Matoshri Institute of Pharmacy, Dhanore",
+        "courses": {
+            "Pharmacy": "0546882310"
+        }
+    },
+    "05469": {
+        "name": "P. G. College Of Pharmaceutical Science And Research, Chaupale",
+        "courses": {
+            "Pharmacy": "0546982310"
+        }
+    },
+    "05471": {
+        "name": "Saikrupa Institute Of Pharmacy, Ghargaon, Tal.Shrigonda",
+        "courses": {
+            "Pharmacy": "0547182310"
+        }
+    },
+    "05472": {
+        "name": "Sumantai Institute Of Pharmacy, Bamrud(Kh)",
+        "courses": {
+            "Pharmacy": "0547282310"
+        }
+    },
+    "05474": {
+        "name": "Kvn Naik S P Santha's Institute Of Pharmaceutical Education And Research Nashik",
+        "courses": {
+            "Pharmacy": "0547482310"
+        }
+    },
+    "05477": {
+        "name": "Rashtrasant Janardhan Swami College Of Pharmacy, Kokamthan",
+        "courses": {
+            "Pharmacy": "0547782310"
+        }
+    },
+    "05478": {
+        "name": "Rashtriya Shikshan Mandal N N Sattha College Of Pharmacy, Ahmednagar",
+        "courses": {
+            "Pharmacy": "0547882310"
+        }
+    },
+    "05479": {
+        "name": "Ashvin College of Pharmacy, Manchi Hill",
+        "courses": {
+            "Pharmacy": "0547982310"
+        }
+    },
+    "05480": {
+        "name": "Matoshri Radha College Of D.Pharmacy, Virgaon",
+        "courses": {
+            "Pharmacy": "0548082310"
+        }
+    },
+    "05481": {
+        "name": "Mrs. Saraswati Wani College Of D. Pharmacy, At Ganegaon",
+        "courses": {
+            "Pharmacy": "0548182310"
+        }
+    },
+    "05482": {
+        "name": "Dr Ithape Institute Of D Pharmacy Sangamner",
+        "courses": {
+            "Pharmacy": "0548282310"
+        }
+    },
+    "05484": {
+        "name": "Shri Swami Samarth Institute Of Pharmacy, Malwadi, Bota",
+        "courses": {
+            "Pharmacy": "0548482310"
+        }
+    },
+    "05486": {
+        "name": "Aditya Institute of Pharmacy, Chalisgaon",
+        "courses": {
+            "Pharmacy": "0548682310"
+        }
+    },
+    "05491": {
+        "name": "Shatabdi Institute of Pharmacy, Bamdod, Nandurbar",
+        "courses": {
+            "Pharmacy": "0549182310"
+        }
+    },
+    "05492": {
+        "name": "DK Auti College Of Pharmacy, A/P Taluka Parner, District Ahmednagar",
+        "courses": {
+            "Pharmacy": "0549282310"
+        }
+    },
+    "05493": {
+        "name": "Varad College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0549382310"
+        }
+    },
+    "05494": {
+        "name": "Shiva Trust Godavari College of Pharmacy, Manori, Nashik",
+        "courses": {
+            "Pharmacy": "0549482310"
+        }
+    },
+    "05496": {
+        "name": "Aaisaheb Shakuntalaji Jain College of Pharmacy and Research, Palaskhede (BK)",
+        "courses": {
+            "Pharmacy": "0549682310"
+        }
+    },
+    "05501": {
+        "name": "Sai Care College of Pharmacy, Nashik",
+        "courses": {
+            "Pharmacy": "0550182310"
+        }
+    },
+    "05503": {
+        "name": "Indubai Bhadane Pratishthan's College of Pharmacy, Borkund, Dhule",
+        "courses": {
+            "Pharmacy": "0550382310"
+        }
+    },
+    "05505": {
+        "name": "Brahma Valley Institute of Pharmacy, Anjaneri, Nashik",
+        "courses": {
+            "Pharmacy": "0550582310"
+        }
+    },
+    "05506": {
+        "name": "Vishwabharati Academys, College of Pharmacy, Saroda baddi, Ahmednagar",
+        "courses": {
+            "Pharmacy": "0550682310"
+        }
+    },
+    "05514": {
+        "name": "Hon. Tukaramsheth S. Baviskar Institute of Pharmaceutical Education & Research, Dahiwad, Shirpur",
+        "courses": {
+            "Pharmacy": "0551482310"
+        }
+    },
+    "05515": {
+        "name": "Wani College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0551582310"
+        }
+    },
+    "05517": {
+        "name": "Sakeshwar College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0551782310"
+        }
+    },
+    "05518": {
+        "name": "Shri. Sai Samarth Pharmacy College & Research Centre",
+        "courses": {
+            "Pharmacy": "0551882310"
+        }
+    },
+    "05519": {
+        "name": "Ashok College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0551982310"
+        }
+    },
+    "05522": {
+        "name": "Adsul College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0552282310"
+        }
+    },
+    "05523": {
+        "name": "Loknete Appasaheb Rajale College of Pharmacy, Adinathnagar",
+        "courses": {
+            "Pharmacy": "0552382310"
+        }
+    },
+    "05528": {
+        "name": "Santoshimata College of Pharmacy, Panhalsathe",
+        "courses": {
+            "Pharmacy": "0552882310"
+        }
+    },
+    "05531": {
+        "name": "MKD College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0553182310"
+        }
+    },
+    "05534": {
+        "name": "Aarogya Sampada College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0553482310"
+        }
+    },
+    "05538": {
+        "name": "Hon. Shri Shankarrao Takekar Institute of Pharmaceutical Sciences and Research",
+        "courses": {
+            "Pharmacy": "0553882310"
+        }
+    },
+    "05540": {
+        "name": "Shri. Laxmanrao Tryambakrao Nakade Pharmacy College, Dhorjalgaon-NE",
+        "courses": {
+            "Pharmacy": "0554082310"
+        }
+    },
+    "05541": {
+        "name": "Trimurti Gramin Pharmacy College, Khadke",
+        "courses": {
+            "Pharmacy": "0554182310"
+        }
+    },
+    "05651": {
+        "name": "SDSKGVP Saikrupa Institute of Pharmacy",
+        "courses": {
+            "Pharmacy": "0565182310"
+        }
+    },
+    "05653": {
+        "name": "Matoshri College of Pharmacy, Mhasrul",
+        "courses": {
+            "Pharmacy": "0565382310"
+        }
+    },
+    "05654": {
+        "name": "J.M. Kolpe College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0565482310"
+        }
+    },
+    "06381": {
+        "name": "Abhinav Education Society, College of Pharmacy, Haveli, Pune",
+        "courses": {
+            "Pharmacy": "0638182310",
+            "Pharm D ( Doctor of Pharmacy)": "0638110010"
+        }
+    },
+    "06390": {
+        "name": "Meruling Shikshan Sansthas College of Pharmacy, Jawalwadi",
+        "courses": {
+            "Pharmacy": "0639082310"
+        }
+    },
+    "06391": {
+        "name": "Gaurishankar Educational and Charitable Trust's Gourishankar Institute of Pharmaceutical & Education Research, Limb, Satara",
+        "courses": {
+            "Pharmacy": "0639182310"
+        }
+    },
+    "06392": {
+        "name": "Late Narayandas Bhawandas Chhabada Institute of Pharmacy, Satara",
+        "courses": {
+            "Pharmacy": "0639282310"
+        }
+    },
+    "06395": {
+        "name": "Gourishankar Education Society's Satara College of Pharmacy, Satara",
+        "courses": {
+            "Pharmacy": "0639582310"
+        }
+    },
+    "06398": {
+        "name": "Shikshan & Krishi Vikas Pratishtan's Sahyadri College of Pharmacy, Methavade, Ta.:Sangola, Dist.: Solapur",
+        "courses": {
+            "Pharmacy": "0639882310"
+        }
+    },
+    "06483": {
+        "name": "Dr. J. J. Magdum Charitable Trust's Dr. J.J. Magdum Pharmacy College",
+        "courses": {
+            "Pharmacy": "0648382310"
+        }
+    },
+    "06488": {
+        "name": "Mayani Bhag Shikshan Prasark Mandal's College Of Pharmacy (D.Pharm.) Mayani Tal-Khatav Dist-Satara",
+        "courses": {
+            "Pharmacy": "0648882310"
+        }
+    },
+    "06501": {
+        "name": "Shri Dhanlaxmi Foundation, Karad's Late Adv. Dadasaheb Chavan Memorial Institute of Pharmacy, Malwadi-Masur",
+        "courses": {
+            "Pharmacy": "0650182310"
+        }
+    },
+    "06503": {
+        "name": "Shree Ambabai Talim Sanstha's Diploma In Pharmacy ,Wanlesswadi, Miraj, Sangli",
+        "courses": {
+            "Pharmacy": "0650382310"
+        }
+    },
+    "06504": {
+        "name": "Yashoda Shikshan Prasarak mandal's Sojar College of Pharmacy, Khandvi, Barshi, Solapur",
+        "courses": {
+            "Pharmacy": "0650482310"
+        }
+    },
+    "06509": {
+        "name": "Walwa Taluka Education Societys S D Patil Institute of Pharmacy Urun Islampur",
+        "courses": {
+            "Pharmacy": "0650982310"
+        }
+    },
+    "06510": {
+        "name": "Shriram Shikshan Sanstha's College of Pharmacy, Paniv, Malshiras, Dist. Solapur",
+        "courses": {
+            "Pharmacy": "0651082310"
+        }
+    },
+    "06516": {
+        "name": "Krishna Charitable Trust's Krishna College of Pharmacy, Malkapur, Karad.",
+        "courses": {
+            "Pharmacy": "0651682310"
+        }
+    },
+    "06757": {
+        "name": "Yashoda Technical Campus, Wadhe, Satara.",
+        "courses": {
+            "Pharmacy": "0675782310",
+            "Pharm D ( Doctor of Pharmacy)": "0675710010"
+        }
+    },
+    "06820": {
+        "name": "Adarsh College of Pharmacy, Vita Dist. Sangli",
+        "courses": {
+            "Pharmacy": "0682082310"
+        }
+    },
+    "06827": {
+        "name": "Mahadevrao Wandre Institute of Technology, Turkewadi",
+        "courses": {
+            "Pharmacy": "0682782310"
+        }
+    },
+    "06829": {
+        "name": "Womens College of Pharmacy,Peth Vadgaon, Tq - Hatkanangale",
+        "courses": {
+            "Pharmacy": "0682982350F"
+        }
+    },
+    "06835": {
+        "name": "Gandhi Natha Rangji College of Diploma Pharmacy, Solapur",
+        "courses": {
+            "Pharmacy": "0683582310"
+        }
+    },
+    "06886": {
+        "name": "Nootan College of Pharmacy, Kavathe-mahankal, Sangli",
+        "courses": {
+            "Pharmacy": "0688682310"
+        }
+    },
+    "06891": {
+        "name": "Eklavya College of Pharmacy, Tasgaon , Sangli",
+        "courses": {
+            "Pharmacy": "0689182310"
+        }
+    },
+    "06902": {
+        "name": "Indrayani Vidya Mandir's Krishnarao Bhegade Institute of Pharamaceutical Education & Research",
+        "courses": {
+            "Pharmacy": "0690282310"
+        }
+    },
+    "06905": {
+        "name": "Navsahyadri Institute of Pharmacy, Naigaon( Nasarapur), Pune",
+        "courses": {
+            "Pharmacy": "0690582310"
+        }
+    },
+    "06906": {
+        "name": "Delight College of Pharmacy, Koregaon Bhima",
+        "courses": {
+            "Pharmacy": "0690682310"
+        }
+    },
+    "06909": {
+        "name": "Y.D. Mane Institute of Pharmacy, Kagal, Kolhapur",
+        "courses": {
+            "Pharmacy": "0690982310"
+        }
+    },
+    "06914": {
+        "name": "Institute of Pharmaceutical Science & Research for Girls, (Bhigwan), Daund",
+        "courses": {
+            "Pharmacy": "0691482350F"
+        }
+    },
+    "06915": {
+        "name": "DNYANVILAS COLLEGE OF PHARMACY, DUDULGAON TAl HAVELI DIST PUNE",
+        "courses": {
+            "Pharmacy": "0691582310"
+        }
+    },
+    "06923": {
+        "name": "Padmini College of Pharmacy, Atpadi, Sangli",
+        "courses": {
+            "Pharmacy": "0692382310"
+        }
+    },
+    "06927": {
+        "name": "S.S.P Shikshan Sansthas Siddhi College Of Pharmacy",
+        "courses": {
+            "Pharmacy": "0692782310"
+        }
+    },
+    "06930": {
+        "name": "Delonix Society's Baramati College Of Pharmacy, Barhanpur",
+        "courses": {
+            "Pharmacy": "0693082310"
+        }
+    },
+    "06931": {
+        "name": "Samarth College Of Pharmacy, A/P Belhe, Bangarwadi",
+        "courses": {
+            "Pharmacy": "0693182310"
+        }
+    },
+    "06932": {
+        "name": "Dr Bapuji Salunkhe Institute Of Pharmacy Miraj",
+        "courses": {
+            "Pharmacy": "0693282310"
+        }
+    },
+    "06934": {
+        "name": "Pune District Education Associations College Of Pharmacy Hadapsar Pune",
+        "courses": {
+            "Pharmacy": "0693482310"
+        }
+    },
+    "06935": {
+        "name": "Lokmangal College Of Pharmacy, Wadala",
+        "courses": {
+            "Pharmacy": "0693582310"
+        }
+    },
+    "06936": {
+        "name": "Krishna Foundations Jaywant Institute Of Pharmacy Wathar Tal Karad.",
+        "courses": {
+            "Pharmacy": "0693682310"
+        }
+    },
+    "06937": {
+        "name": "Fabtech College Of Pharmacy, Sangola",
+        "courses": {
+            "Pharmacy": "0693782310"
+        }
+    },
+    "06942": {
+        "name": "School of Pharmacy and Research Centre, Baramati",
+        "courses": {
+            "Pharmacy": "0694282310"
+        }
+    },
+    "06943": {
+        "name": "Vidya Niketan College Of Pharmacy, Lakhewadi",
+        "courses": {
+            "Pharmacy": "0694382310"
+        }
+    },
+    "06952": {
+        "name": "Mahadev Kanchan College Of Pharmaceutical Education And Research",
+        "courses": {
+            "Pharmacy": "0695282310"
+        }
+    },
+    "06953": {
+        "name": "Varvand Gram Shikshan Sansthas Eknath Sitaram Divekar College Of Pharmacy Varvand",
+        "courses": {
+            "Pharmacy": "0695382310"
+        }
+    },
+    "06954": {
+        "name": "Shri Ganpati Institute of Pharmaceutical Sciences and Research, Tembhurni",
+        "courses": {
+            "Pharmacy": "0695482310"
+        }
+    },
+    "06956": {
+        "name": "Trinity College Of Pharmacy Pune",
+        "courses": {
+            "Pharmacy": "0695682310"
+        }
+    },
+    "06957": {
+        "name": "Ashokrao Mane Institute Of Pharmacy Ambap, Hatkanangle",
+        "courses": {
+            "Pharmacy": "0695782310"
+        }
+    },
+    "06958": {
+        "name": "Genesis Institute Of Pharmacy, Radhanagari",
+        "courses": {
+            "Pharmacy": "0695882310"
+        }
+    },
+    "06961": {
+        "name": "Lokmanya Tilak Institute of Pharmaceutical Sciences, Pune",
+        "courses": {
+            "Pharmacy": "0696182310"
+        }
+    },
+    "06962": {
+        "name": "Late Laxmibai Phadtare College of Pharmacy, Kalamb",
+        "courses": {
+            "Pharmacy": "0696282310"
+        }
+    },
+    "06964": {
+        "name": "Amepurva Forum's Nirant Institute of Pharmacy. Boramani, Solapur",
+        "courses": {
+            "Pharmacy": "0696482310"
+        }
+    },
+    "06965": {
+        "name": "Shivraj College of Pharmacy, Gadhinglaj",
+        "courses": {
+            "Pharmacy": "0696582310"
+        }
+    },
+    "06980": {
+        "name": "Jaihind College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0698082310"
+        }
+    },
+    "06981": {
+        "name": "Vitthal Pratishthan College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0698182310"
+        }
+    },
+    "06982": {
+        "name": "New College of Pharmacy, Kolhapur",
+        "courses": {
+            "Pharmacy": "0698282310"
+        }
+    },
+    "06988": {
+        "name": "Radhabai Shinde College of Pharmacy, Bhadgaon, Kolhapur",
+        "courses": {
+            "Pharmacy": "0698882310"
+        }
+    },
+    "06989": {
+        "name": "SEF’s Suryadatta College of Pharmacy, Healthcare, & Research (SCPHR), Bavdhan, Pune",
+        "courses": {
+            "Pharmacy": "0698982310"
+        }
+    },
+    "16103": {
+        "name": "Chetana College of Pharmacy",
+        "courses": {
+            "Pharmacy": "1610382310"
+        }
+    },
+    "16104": {
+        "name": "Bharati Vidyapeeth College of Pharmacy, Palus",
+        "courses": {
+            "Pharmacy": "1610482310"
+        }
+    },
+    "16107": {
+        "name": "YSPM's Yashoda College of Pharmacy, Satara",
+        "courses": {
+            "Pharmacy": "1610782310"
+        }
+    },
+    "16109": {
+        "name": "Dalit Mitra Kadam Guruji College of Pharmacy",
+        "courses": {
+            "Pharmacy": "1610982310"
+        }
+    },
+    "16110": {
+        "name": "S.B. Patil College of Pharmacy, Indapur",
+        "courses": {
+            "Pharmacy": "1611082310"
+        }
+    },
+    "16111": {
+        "name": "Rajmata Ahilyadevi Charitable Foundation, SVS College of Pharmaceutical Education & Research, Tembhurni, Tal.Mandha District Solapur",
+        "courses": {
+            "Pharmacy": "1611182310"
+        }
+    },
+    "16112": {
+        "name": "Dr. Ashok Gujar Institute of Pharmacy, Vidyanagar Extn. Banawadi, Tal-Karad Dist-Satata",
+        "courses": {
+            "Pharmacy": "1611282310"
+        }
+    },
+    "16117": {
+        "name": "Balasaheb Desai College of Pharmacy",
+        "courses": {
+            "Pharmacy": "1611782310"
+        }
+    },
+    "16335": {
+        "name": "Dr.B.B.Khaladkar College of Pharmacy",
+        "courses": {
+            "Pharmacy": "1633582310"
+        }
+    },
+    "16336": {
+        "name": "Chandrabhaga College of Pharmacy",
+        "courses": {
+            "Pharmacy": "1633682310"
+        }
+    },
+    "16337": {
+        "name": "Anekant Education Society's College of Pharmacy, Baramati",
+        "courses": {
+            "Pharmacy": "1633782310"
+        }
+    },
+    "16338": {
+        "name": "Priyadarshani Institute of Pharmaceutical Science & Research",
+        "courses": {
+            "Pharmacy": "1633882310"
+        }
+    },
+    "16339": {
+        "name": "Jayawant Institute of Pharmaceutical Sciences & Research",
+        "courses": {
+            "Pharmacy": "1633982310"
+        }
+    },
+    "16340": {
+        "name": "Phaltan Education Soc.,Pharmacy College & Research Centre, Phaltan",
+        "courses": {
+            "Pharmacy": "1634082310"
+        }
+    },
+    "16341": {
+        "name": "SNBP College of Pharmacy, Chikhali, Pune",
+        "courses": {
+            "Pharmacy": "1634182310"
+        }
+    },
+    "16343": {
+        "name": "Shri Dhanaji Shelke College of Pharmacy",
+        "courses": {
+            "Pharmacy": "1634382310"
+        }
+    },
+    "04210": {
+        "name": "Shree Tuljabhavani Sevabhavi Saikshanik & Samajik Sanstha, Hi-Tech College of Pharmacy, Morwa, Chandrapur",
+        "courses": {
+            "Pharmacy": "0421082310"
+        }
+    },
+    "05155": {
+        "name": "Dhulia Charitable Society's Annasaheb Ramesh Ajmera College of Pharmacy, Nagaon",
+        "courses": {
+            "Pharmacy": "0515582310"
+        }
+    },
+    "05187": {
+        "name": "MGSM's Smt. Sharadchandrika Suresh Patil College of Pharmacy, Chopda",
+        "courses": {
+            "Pharmacy": "0518782310"
+        }
+    },
+    "05190": {
+        "name": "Tapi Valley Education Society's Hon'ble Loksevak Madhukarrao Chaudhari College of Pharmacy, Faizpur",
+        "courses": {
+            "Pharmacy": "0519082310"
+        }
+    },
+    "05196": {
+        "name": "H. R. Patel Institute of Phamaceutical Educatiion & Research ,Shirpur, Dhule",
+        "courses": {
+            "Pharmacy": "0519682310"
+        }
+    },
+    "05199": {
+        "name": "Shri Sureshdada Jain Institute Of Pharmaceutical Education and Research,Jamner Dist- Jalgaon",
+        "courses": {
+            "Pharmacy": "0519982310"
+        }
+    },
+    "05200": {
+        "name": "Shellino Education Society's Arunamai College of Pharmacy, Mamurabad, Jalgaon.",
+        "courses": {
+            "Pharmacy": "0520082310"
+        }
+    },
+    "05204": {
+        "name": "Nagaon Education Society Gangamai College of Pharmacy, Nagaon,Dhule",
+        "courses": {
+            "Pharmacy": "0520482310"
+        }
+    },
+    "05206": {
+        "name": "Kisan Vidya Prasarak's K.V.P.S. Institute of Pharmaceutical Education, Boradi, Shirpur, Dhule",
+        "courses": {
+            "Pharmacy": "0520682310"
+        }
+    },
+    "05278": {
+        "name": "The Shirpur Education Society's R.C.Patel Institute Of Pharmacy, Shirpur",
+        "courses": {
+            "Pharmacy": "0527882310"
+        }
+    },
+    "05282": {
+        "name": "Jamia Isalamia Isha-atul Uloom's Ali-Allana College of Pharmacy, Akkalkuwa",
+        "courses": {
+            "Pharmacy": "0528282310"
+        }
+    },
+    "05407": {
+        "name": "J.E.S.S. College of Pharmacy, Nandurbar",
+        "courses": {
+            "Pharmacy": "0540782310"
+        }
+    },
+    "05437": {
+        "name": "Trimurti Institute of Pharmacy, Paldhi (BK), Jalgaon",
+        "courses": {
+            "Pharmacy": "0543782310"
+        }
+    },
+    "03005": {
+        "name": "Government College of Pharmacy, Ratnagiri",
+        "courses": {
+            "Pharmacy": "0300582310"
+        }
+    },
+    "03015": {
+        "name": "Prin. K.M. Kundnani College of Pharmacy, Mumbai",
+        "courses": {
+            "Pharmacy": "0301582310"
+        }
+    },
+    "03205": {
+        "name": "Bharati Vidyapeeth College of Pharmacy, Belapur, Navi Mumbai",
+        "courses": {
+            "Pharmacy": "0320582310"
+        }
+    },
+    "03225": {
+        "name": "Saraswathi Vidya Bhavan's College of Pharmacy, Dombivli",
+        "courses": {
+            "Pharmacy": "0322582310"
+        }
+    },
+    "03226": {
+        "name": "Mumbai Educational Trust's Institute of Pharmacy, Mumbai",
+        "courses": {
+            "Pharmacy": "0322682310"
+        }
+    },
+    "03228": {
+        "name": "Shri Vile Parle Kelavani Mandal's Dr. Bhanuben Nanavati College of Pharmacy, Mumbai",
+        "courses": {
+            "Pharmacy": "0322882310"
+        }
+    },
+    "03229": {
+        "name": "Dr. L. H. Hiranandani College of Pharmacy ,Ulhasnagar",
+        "courses": {
+            "Pharmacy": "0322982310"
+        }
+    },
+    "03230": {
+        "name": "NCRD's Sterling Institute of Pharmacy, Navi Mumbai",
+        "courses": {
+            "Pharmacy": "0323082310"
+        }
+    },
+    "03231": {
+        "name": "Oriental College of Pharmacy , Navi Mumbai",
+        "courses": {
+            "Pharmacy": "0323182310"
+        }
+    },
+    "03232": {
+        "name": "Yadavrao Tasgaonkar Institute of Pharmacy,Chandhai, Bhiv-puri Road Station, Tal-Karjat",
+        "courses": {
+            "Pharmacy": "0323282310"
+        }
+    },
+    "03233": {
+        "name": "Govindrao Nikam College Of Pharmacy, Sawarde",
+        "courses": {
+            "Pharmacy": "0323382310"
+        }
+    },
+    "03234": {
+        "name": "Maharashtra Education Society's H.K. College of Pharmacy, Jogeshwari, Mumbai",
+        "courses": {
+            "Pharmacy": "0323482310"
+        }
+    },
+    "03235": {
+        "name": "Gahlot Institute of Pharmacy, Koparkhairane, Navi Mumbai",
+        "courses": {
+            "Pharmacy": "0323582310"
+        }
+    },
+    "03236": {
+        "name": "Konkan Gyanpeeth Rahul Dharkar College of Pharmacy & Research Institute, Karjat, Dahivali, Karjat Dist. Raigad",
+        "courses": {
+            "Pharmacy": "0323682310"
+        }
+    },
+    "03238": {
+        "name": "Adarsh Shikshan Mandal's Ideal College of Pharmacy & Research, Ambernath",
+        "courses": {
+            "Pharmacy": "0323882310"
+        }
+    },
+    "03239": {
+        "name": "Prabhodhan Shikshan Prasarak Sanshta's Indira Institute of Pharmacy, Sadavali",
+        "courses": {
+            "Pharmacy": "0323982310"
+        }
+    },
+    "03241": {
+        "name": "Vighnarta Trust, Shivajirao Jondhale College of Pharmacy, Shahapur",
+        "courses": {
+            "Pharmacy": "0324182310"
+        }
+    },
+    "03242": {
+        "name": "Shri Rishikesh Shikshan Prasarak Mandal, D.D.Vispute College of Pharmacy & Research Center, (Devad),New Panvel",
+        "courses": {
+            "Pharmacy": "0324282310"
+        }
+    },
+    "03439": {
+        "name": "Anjuman-I-Islam's Kalsekar Technical Campus, Panvel",
+        "courses": {
+            "Pharmacy": "0343982310"
+        }
+    },
+    "03464": {
+        "name": "Viva Institute of Pharmacy, Virar(E)",
+        "courses": {
+            "Pharmacy": "0346482310"
+        }
+    },
+    "03480": {
+        "name": "Yashwantrao Bhonsale College of Pharmacy, A/P Charathe, Sawantwadi",
+        "courses": {
+            "Pharmacy": "0348082310"
+        }
+    },
+    "03487": {
+        "name": "Ideal Institute of Pharmacy, Wada",
+        "courses": {
+            "Pharmacy": "0348782310"
+        }
+    },
+    "03499": {
+        "name": "M.S. College Of Pharmacy, Devghar",
+        "courses": {
+            "Pharmacy": "0349982310"
+        }
+    },
+    "03508": {
+        "name": "B.K. Patil Institute of Pharmacy, Taloja, Panvel",
+        "courses": {
+            "Pharmacy": "0350882310"
+        }
+    },
+    "03509": {
+        "name": "Indala Institute of Pharmacy, Bapsai, Kalyan",
+        "courses": {
+            "Pharmacy": "0350982310"
+        }
+    },
+    "03531": {
+        "name": "B.R. Harne College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0353182310"
+        }
+    },
+    "03532": {
+        "name": "Dnyandeep Shikshan Prasarak Mandal's Dnyandeep College of Pharmacy, At, Boraj, Khed",
+        "courses": {
+            "Pharmacy": "0353282310"
+        }
+    },
+    "03542": {
+        "name": "Bombay Institute of Pharmacy & Research",
+        "courses": {
+            "Pharmacy": "0354282310"
+        }
+    },
+    "03710": {
+        "name": "SIES School of Pharmaceutical Science",
+        "courses": {
+            "Pharmacy": "0371082310"
+        }
+    },
+    "03711": {
+        "name": "Devi Mahalaxmi College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0371182310"
+        }
+    },
+    "06397": {
+        "name": "Shri. Vitthal Edu. & Research's College of Pharmacy, Gopalpur, Pandharpur",
+        "courses": {
+            "Pharmacy": "0639782310"
+        }
+    },
+    "06399": {
+        "name": "Shikshan Prasarak Mandal's College of Pharmacy, Akluj",
+        "courses": {
+            "Pharmacy": "0639982310"
+        }
+    },
+    "06400": {
+        "name": "D.S.T.S.Mandal's College of Pharmacy, Solapur",
+        "courses": {
+            "Pharmacy": "0640082310"
+        }
+    },
+    "04006": {
+        "name": "Department of Pharmacutical Sciences, R. T. M. Nagpur University, Nagpur",
+        "courses": {
+            "Pharmacy": "0400682310"
+        }
+    },
+    "04160": {
+        "name": "Institute of Pharmaceutical Education and Research, Borgaon (Meghe), Wardha",
+        "courses": {
+            "Pharmacy": "0416082310"
+        }
+    },
+    "04161": {
+        "name": "Jay Mahakali Shikshan Sanstha's Agnihotri College of Pharmacy, Wardha",
+        "courses": {
+            "Pharmacy": "0416182310"
+        }
+    },
+    "04199": {
+        "name": "S.Patil Shikshan Sanstha's Smt. Kishoritai Bhoyar College of Pharmacy,Kamptee",
+        "courses": {
+            "Pharmacy": "0419982310"
+        }
+    },
+    "04201": {
+        "name": "Gondia Education Society Manohar Bhai Patel Institute of Pharmacy, Gondia",
+        "courses": {
+            "Pharmacy": "0420182310"
+        }
+    },
+    "04204": {
+        "name": "Bajiraoji Karanjakar College of Pharmacy, Sakoli , Bhandara",
+        "courses": {
+            "Pharmacy": "0420482310"
+        }
+    },
+    "04205": {
+        "name": "Ravi bahu Uddeshiya Shaikshanik Sanstha's Sonekar College of Pharmacy, Nagpur",
+        "courses": {
+            "Pharmacy": "0420582310"
+        }
+    },
+    "04206": {
+        "name": "Amar Seva Mandal's, Kamla Nehru College of Pharmacy, Butibori, Nagpur",
+        "courses": {
+            "Pharmacy": "0420682310"
+        }
+    },
+    "04207": {
+        "name": "DADASAHEB BALPANDE COLLEGE OF PHARMACY",
+        "courses": {
+            "Pharmacy": "0420782310"
+        }
+    },
+    "04208": {
+        "name": "Shri Sachhidanand Shikshan Sanstha Taivade College of Pharmacy, Nagpur",
+        "courses": {
+            "Pharmacy": "0420882310"
+        }
+    },
+    "04209": {
+        "name": "Late Meghraj Ojha Smriti Shikshan Sanstha's, Shree Sainath College of Pharmacy,Nagpur",
+        "courses": {
+            "Pharmacy": "0420982310"
+        }
+    },
+    "04213": {
+        "name": "Mahila Vikas Sanstha, Dr. R.G. Bhoyar Institute of Pharmaceutical Education & Research, Wardha",
+        "courses": {
+            "Pharmacy": "0421382310"
+        }
+    },
+    "04269": {
+        "name": "Shri.Sadashivrao Patil Shikshan Sanstha's Anurag College Of Pharmacy , Warathi, Bhandara",
+        "courses": {
+            "Pharmacy": "0426982310"
+        }
+    },
+    "04650": {
+        "name": "P.R.Patil Institute of Pharmacy, Talegaon(SP),Wardha",
+        "courses": {
+            "Pharmacy": "0465082310"
+        }
+    },
+    "04654": {
+        "name": "NEW MONTFORT INSTITUTE OF PHARMACY, ASHTI",
+        "courses": {
+            "Pharmacy": "0465482310"
+        }
+    },
+    "01003": {
+        "name": "Government College of Pharmacy, Amravati",
+        "courses": {
+            "Pharmacy": "0100382310",
+            "Pharm D ( Doctor of Pharmacy)": "0100310010"
+        }
+    },
+    "01115": {
+        "name": "J.S.P Mandal's Sudhakarrao Naik Institute of Pharmacy, Pusad Dist. Yavatmal",
+        "courses": {
+            "Pharmacy": "0111582310"
+        }
+    },
+    "01131": {
+        "name": "Vidya Bharati College of Pharmacy, Amravati",
+        "courses": {
+            "Pharmacy": "0113182310"
+        }
+    },
+    "01133": {
+        "name": "Anuradha College Of Pharmacy, Chikhli",
+        "courses": {
+            "Pharmacy": "0113382310"
+        }
+    },
+    "01134": {
+        "name": "Yavatmal Zilla Vikas Samitee's Pataldhamal Wadhwani College of Pharmacy, Yavatmal",
+        "courses": {
+            "Pharmacy": "0113482310"
+        }
+    },
+    "01135": {
+        "name": "Shri Gurudatta Shikshan Prasarak Sanstha's Institute of Pharmacy, Kaulkhad, Akola",
+        "courses": {
+            "Pharmacy": "0113582310"
+        }
+    },
+    "01136": {
+        "name": "Dr. Rajendra Gode College of Pharmacy,Malkapur",
+        "courses": {
+            "Pharmacy": "0113682310"
+        }
+    },
+    "01158": {
+        "name": "Paramhansa Ramkrishna Maunibaba Shikshan Santha's Anuradha College of Pharmacy, Chikhali",
+        "courses": {
+            "Pharmacy": "0115882310"
+        }
+    },
+    "01160": {
+        "name": "Shri.Durgamata Bahuudeshiya Krida and Shaikshanik Sanstha,Ishwar Deshmukh Institute Of Pharmacy, Digras",
+        "courses": {
+            "Pharmacy": "0116082310"
+        }
+    },
+    "01270": {
+        "name": "MUP's College of Pharmacy (B. Pharm), Degaon Tq. Risod Dist. Washim",
+        "courses": {
+            "Pharmacy": "0127082310"
+        }
+    },
+    "01271": {
+        "name": "Rajarshi Shahu College of Pharmacy, Buldhana",
+        "courses": {
+            "Pharmacy": "0127182310"
+        }
+    },
+    "01280": {
+        "name": "Gawande College of Pharmacy, Sakharkherda",
+        "courses": {
+            "Pharmacy": "0128082310"
+        }
+    },
+    "01282": {
+        "name": "Laddhad College of Pharmacy, Yelgaon, Buldhana",
+        "courses": {
+            "Pharmacy": "0128282310"
+        }
+    },
+    "01283": {
+        "name": "P R Pote Patil College of Pharmacy, Amravati",
+        "courses": {
+            "Pharmacy": "0128382310"
+        }
+    },
+    "01284": {
+        "name": "Dr. Rajendra Gode Institute of Pharmacy, Amravati",
+        "courses": {
+            "Pharmacy": "0128482310"
+        }
+    },
+    "01285": {
+        "name": "MES College of Pharmacy, Mehkar",
+        "courses": {
+            "Pharmacy": "0128582310"
+        }
+    },
+    "01286": {
+        "name": "Institute of Pharmacy & Research, Badnera",
+        "courses": {
+            "Pharmacy": "0128682310"
+        }
+    },
+    "01291": {
+        "name": "Shri. Sant Gajanan Maharaj College Of Pharmacy, Buldhana",
+        "courses": {
+            "Pharmacy": "0129182310"
+        }
+    },
+    "01292": {
+        "name": "Dr.R.N.Lahoti Institute Of Pharmaceutical Education And Research Center, Sultanpur",
+        "courses": {
+            "Pharmacy": "0129282310"
+        }
+    },
+    "01293": {
+        "name": "Shraddha Institute Of Pharmacy, Washim",
+        "courses": {
+            "Pharmacy": "0129382310"
+        }
+    },
+    "01294": {
+        "name": "Samarth College Of Pharmacy, Deulgaon Raja",
+        "courses": {
+            "Pharmacy": "0129482310"
+        }
+    },
+    "01295": {
+        "name": "Karmayogi Tatyasaheb Bondre Institute Of Pharmacy, Chikhli",
+        "courses": {
+            "Pharmacy": "0129582310"
+        }
+    },
+    "01299": {
+        "name": "NK College of Pharmacy, Antraj Khamgaon",
+        "courses": {
+            "Pharmacy": "0129982310"
+        }
+    },
+    "05005": {
+        "name": "NDMVP Samaj's College of Pharmacy, Nashik",
+        "courses": {
+            "Pharmacy": "0500582310"
+        }
+    },
+    "05154": {
+        "name": "Mahatma Gandhi Vidya Mandir's Pharmacy College, Panchavati, Nashik",
+        "courses": {
+            "Pharmacy": "0515482310",
+            "Pharm D ( Doctor of Pharmacy)": "0515410010"
+        }
+    },
+    "05185": {
+        "name": "Pravara Rural Education Society's Pravara Rural College of Pharmacy,Pravararanagar",
+        "courses": {
+            "Pharmacy": "0518582310",
+            "Pharm D ( Doctor of Pharmacy)": "0518510010"
+        }
+    },
+    "05191": {
+        "name": "Dr. Vithalrao Vikhe Patil Foundation's College of Pharmacy, Ahmednagar",
+        "courses": {
+            "Pharmacy": "0519182310",
+            "Pharm D ( Doctor of Pharmacy)": "0519110010"
+        }
+    },
+    "05192": {
+        "name": "SNJB's Shriman Sureshdada Jain College of Pharmacy, Neminagar, Chandwad, Nashik",
+        "courses": {
+            "Pharmacy": "0519282310"
+        }
+    },
+    "05193": {
+        "name": "Mula Education Society's College of Pharmacy.Sonai",
+        "courses": {
+            "Pharmacy": "0519382310"
+        }
+    },
+    "05194": {
+        "name": "Amrutvahini College of Pharmacy, Sangamner",
+        "courses": {
+            "Pharmacy": "0519482310"
+        }
+    },
+    "05197": {
+        "name": "Jagdamba Education Soceity,S.N.D. College of Pharmacy Babhulgaon, Nashik",
+        "courses": {
+            "Pharmacy": "0519782310",
+            "Pharm D ( Doctor of Pharmacy)": "0519710010"
+        }
+    },
+    "05198": {
+        "name": "S.M.B.T. College Of Pharmacy Nandi Hills,Dhamangaon, Nashik.",
+        "courses": {
+            "Pharmacy": "0519882310"
+        }
+    },
+    "05201": {
+        "name": "Pravara Rural Education Society's College of Pharmacy (For Women) Chincholi Dist Nashik",
+        "courses": {
+            "Pharmacy": "0520182350F"
+        }
+    },
+    "05202": {
+        "name": "Nasik Gramin Shikshan Prasarak Mandal's College of Pharmacy, Anjneri , Nashik-Trimbak Road, Nashik",
+        "courses": {
+            "Pharmacy": "0520282310"
+        }
+    },
+    "05203": {
+        "name": "K.B.H.S.S. Trust's Institute of Pharmacy, Malegaon Camp, Malegaon, Nashik",
+        "courses": {
+            "Pharmacy": "0520382310"
+        }
+    },
+    "05205": {
+        "name": "MGVM's Samajshri Prashantdada Hiray College of Pharmacy, Malegaon Camp, Malegaon",
+        "courses": {
+            "Pharmacy": "0520582310"
+        }
+    },
+    "05207": {
+        "name": "MET's, Institute of Pharmacy,Bhujbal Knowledge City, Metleague Colleges, Adgaon, Nashik",
+        "courses": {
+            "Pharmacy": "0520782310",
+            "Pharm D ( Doctor of Pharmacy)": "0520710010"
+        }
+    },
+    "05208": {
+        "name": "Royal College of Pharmacetical Education & Research, Sione, Khrud, Malegaon",
+        "courses": {
+            "Pharmacy": "0520882310"
+        }
+    },
+    "05210": {
+        "name": "Kalyani Charitable Trust, Ravindra Gambhirrao Sapkal College of Pharmacy, Anjaneri Tal. Trimbakeshwar Dist. Nashik",
+        "courses": {
+            "Pharmacy": "0521082310"
+        }
+    },
+    "05211": {
+        "name": "Shri. Vivekanand Nursing Home Trust, College of Pharmacy, Rahuri Factory, Ahmednagar",
+        "courses": {
+            "Pharmacy": "0521182310"
+        }
+    },
+    "05212": {
+        "name": "Shri. Gurudatta Shikshan Sansthas Loknete Dr. J.D. Pawar College of Pharmacy, Manur",
+        "courses": {
+            "Pharmacy": "0521282310"
+        }
+    },
+    "05303": {
+        "name": "Hon. Shri. Babanrao Pachpute Vichardhara Trust, Group of Institutions (Integrated Campus)-Parikrama, Kashti Shrigondha,",
+        "courses": {
+            "Pharmacy": "0530382310"
+        }
+    },
+    "05391": {
+        "name": "Sandip Institute of Pharmaceutical Science, Nashik.",
+        "courses": {
+            "Pharmacy": "0539182310"
+        }
+    },
+    "05405": {
+        "name": "Matoshri College of Pharmacy, Eklahare, Nashik",
+        "courses": {
+            "Pharmacy": "0540582310",
+            "Pharm D ( Doctor of Pharmacy)": "0540510010"
+        }
+    },
+    "05410": {
+        "name": "Gokhale Education Society's Sir Dr. M.S.Gosavi College of Pharmaceutical Education & Research, Nashik",
+        "courses": {
+            "Pharmacy": "0541082310"
+        }
+    },
+    "05416": {
+        "name": "Abasaheb Kakade College of B Pharmacy, At.Bodhegaon, Shevgaon, Ahmednagar",
+        "courses": {
+            "Pharmacy": "0541682310"
+        }
+    },
+    "05451": {
+        "name": "Dr. N.J. Paulbudhe College of Pharmacy, Ahmednagar",
+        "courses": {
+            "Pharmacy": "0545182310"
+        }
+    },
+    "06257": {
+        "name": "Rajgad Dnyanpeeth's College of Pharmacy, Bhor",
+        "courses": {
+            "Pharmacy": "0625782310"
+        }
+    },
+    "06258": {
+        "name": "Siddhant College of Pharmacy, Sudumbre",
+        "courses": {
+            "Pharmacy": "0625882310"
+        }
+    },
+    "06358": {
+        "name": "Sinhgad College of Pharmacy, Vadgaon, Pune",
+        "courses": {
+            "Pharmacy": "0635882310"
+        }
+    },
+    "06361": {
+        "name": "Vishal Institute of Pharmaceutical Education & Research, Ale, (Alephata), Dist. Pune",
+        "courses": {
+            "Pharmacy": "0636182310"
+        }
+    },
+    "06362": {
+        "name": "Sinhgad Technical Education Society, Smt. Kashibai Navale College of Pharmacy, Kondhwa,(Bk.), Pune",
+        "courses": {
+            "Pharmacy": "0636282310"
+        }
+    },
+    "06363": {
+        "name": "Sinhgad Institute of Pharmacy, Narhe(Ambegaon), Pune",
+        "courses": {
+            "Pharmacy": "0636382310"
+        }
+    },
+    "06364": {
+        "name": "Progressive Education Society's Modern College of Pharmacy( for Women), Moshi.(Tal.Haveli)",
+        "courses": {
+            "Pharmacy": "0636482350F",
+            "Pharm D ( Doctor of Pharmacy)": "0636410050F"
+        }
+    },
+    "06365": {
+        "name": "Shree Gajanan Maharaj Shikshan Prasarak Mandal Sharadchandra Pawar College of Pharmacy, At Dumbaarwadi (Otur)",
+        "courses": {
+            "Pharmacy": "0636582310"
+        }
+    },
+    "06367": {
+        "name": "Rajarshi Shahu College of Pharmacy & Research, Tathawade, Pune",
+        "courses": {
+            "Pharmacy": "0636782310"
+        }
+    },
+    "06368": {
+        "name": "Shri Chatrapati Sambhaji Shikshan Sanstha's Sitabai Thite College of Pharmarcy, Shirur, (Ghodnadi). Pune",
+        "courses": {
+            "Pharmacy": "0636882310"
+        }
+    },
+    "06370": {
+        "name": "Progressive Education Society's Modern College of Pharmacy, Nigdi, Pune",
+        "courses": {
+            "Pharmacy": "0637082310",
+            "Pharm D ( Doctor of Pharmacy)": "0637010010"
+        }
+    },
+    "06371": {
+        "name": "Dr. D.Y. Patil College of Pharmacy , Akurdi, Pune",
+        "courses": {
+            "Pharmacy": "0637182310",
+            "Pharm D ( Doctor of Pharmacy)": "0637110010"
+        }
+    },
+    "06372": {
+        "name": "Poona District Education Association's Seth Govind Raghunath Sable College of Pharmacy , Saswad, Pune",
+        "courses": {
+            "Pharmacy": "0637282310"
+        }
+    },
+    "06375": {
+        "name": "Dr. D.Y. Patil Unitech Society's Dr. D.Y. Patil Institute of Pharmaceutical Science & Research, Pimpri, Pune",
+        "courses": {
+            "Pharmacy": "0637582310",
+            "Pharm D ( Doctor of Pharmacy)": "0637510010"
+        }
+    },
+    "06376": {
+        "name": "All India Shri Shivaji Memorial Society's College of Pharmacy, Pune",
+        "courses": {
+            "Pharmacy": "0637682310"
+        }
+    },
+    "06377": {
+        "name": "SVPM'S College of Pharmacy, Malegaon(BK) Baramati, Pune",
+        "courses": {
+            "Pharmacy": "0637782310"
+        }
+    },
+    "06378": {
+        "name": "Sinhgad Technical Education Society's Sinhgad Institute of Pharmaceutical Sciences , Lonavala",
+        "courses": {
+            "Pharmacy": "0637882310"
+        }
+    },
+    "06380": {
+        "name": "Marathwada Mitra Mandal's College of Pharmacy,Thergaon( Kalewadi) ,Pune",
+        "courses": {
+            "Pharmacy": "0638082310",
+            "Pharm D ( Doctor of Pharmacy)": "0638010010"
+        }
+    },
+    "06382": {
+        "name": "Rajamata Jijau Shiksan Prasark Mandal College of Pharmacy, Dudul Gaon, Pune",
+        "courses": {
+            "Pharmacy": "0638282310"
+        }
+    },
+    "06385": {
+        "name": "Poona District Education Association, Shankarrao Ursal College of Pharmaceutical Sciences & Research Centre, Kharadi, Tal: Haveli",
+        "courses": {
+            "Pharmacy": "0638582310"
+        }
+    },
+    "06387": {
+        "name": "Jayawantrao Sawant College of Pharmacy & Research, Hadapsar, Pune",
+        "courses": {
+            "Pharmacy": "0638782310"
+        }
+    },
+    "06396": {
+        "name": "Swargeeya Sanjibhai Rupjibhai Memorial Trust S.S.R. College of Pharmacy, Silvassa",
+        "courses": {
+            "Pharmacy": "0639682310"
+        }
+    },
+    "06823": {
+        "name": "Shri.Jain Vidyaparasark Mandal's Rasiklal M. Dhariwal Institute of Pharmceutical Education & Research, Pune.",
+        "courses": {
+            "Pharmacy": "0682382310"
+        }
+    },
+    "06833": {
+        "name": "Dattakala College of Pharmacy, Chincholi, Daund",
+        "courses": {
+            "Pharmacy": "0683382310"
+        }
+    },
+    "06879": {
+        "name": "Loknete Shri. Dadapatil Pharate College of Pharmacy, At Post Manadavgan Pharata, Tal.Shirur, Dist. Pune",
+        "courses": {
+            "Pharmacy": "0687982310"
+        }
+    },
+    "06008": {
+        "name": "Government College of Pharmacy, Karad",
+        "courses": {
+            "Pharmacy": "0600882310"
+        }
+    },
+    "06256": {
+        "name": "Bharati Vidyapeeth's College of Pharmacy, Kolhapur",
+        "courses": {
+            "Pharmacy": "0625682310"
+        }
+    },
+    "06355": {
+        "name": "Shri Balasaheb Mane Shikshan Prasarak Mandal's Ashokrao Mane College of Pharmacy,Peth Vadgaon, Kolhapur",
+        "courses": {
+            "Pharmacy": "0635582310"
+        }
+    },
+    "06356": {
+        "name": "Tatyasaheb Kore College of Pharmacy, Warananagar",
+        "courses": {
+            "Pharmacy": "0635682310",
+            "Pharm D ( Doctor of Pharmacy)": "0635610010"
+        }
+    },
+    "06388": {
+        "name": "Shri Appasaheb Birnale College of Pharmacy, Sangli",
+        "courses": {
+            "Pharmacy": "0638882310"
+        }
+    },
+    "06389": {
+        "name": "K.E. Socities. Rajarambapu College of Pharmacy, Kasegaon, Sangli",
+        "courses": {
+            "Pharmacy": "0638982310"
+        }
+    },
+    "06393": {
+        "name": "Samarth Education Trust Arvind Gavali college of Pharmacy, Satara",
+        "courses": {
+            "Pharmacy": "0639382310"
+        }
+    },
+    "06394": {
+        "name": "Shree Santkrupa College of Pharmacy, Ghogaon,Satara",
+        "courses": {
+            "Pharmacy": "0639482310"
+        }
+    },
+    "06491": {
+        "name": "Shri Y.S.P.Mandal's Vasantidevi Patil Institute of Pharmacy , Kodoli, Dist.Kolhapur",
+        "courses": {
+            "Pharmacy": "0649182310",
+            "Pharm D ( Doctor of Pharmacy)": "0649110010"
+        }
+    },
+    "06616": {
+        "name": "Sant Gajanan Maharaj College of Pharmacy, Gadhinglaj",
+        "courses": {
+            "Pharmacy": "0661682310"
+        }
+    },
+    "06890": {
+        "name": "Teerthankar Education Society's Dr. Shivajirao Kadam College of B.Pharmacy, Kasbe Digraj Sangli",
+        "courses": {
+            "Pharmacy": "0689082310"
+        }
+    },
+    "06893": {
+        "name": "Sant Dnyaneshwar Shikshan Sanstha, Annasaheb Dange College of B.Pharmacy, Ashta, Sangli",
+        "courses": {
+            "Pharmacy": "0689382310"
+        }
+    },
+    "06904": {
+        "name": "Anandi Pharmacy College, Kalambe Tarf Kale",
+        "courses": {
+            "Pharmacy": "0690482310"
+        }
+    },
+    "06907": {
+        "name": "Sarogini College of Pharmacy, Kolhapur",
+        "courses": {
+            "Pharmacy": "0690782310"
+        }
+    },
+    "03017": {
+        "name": "C U Shah College of Pharmacy for Women, Mumbai",
+        "courses": {
+            "Pharmacy": "0301782350F"
+        }
+    },
+    "02029": {
+        "name": "School of Pharmacy,Swami Ramanand Teerth,Marathwada University,Nanded",
+        "courses": {
+            "Pharmacy": "0202982310"
+        }
+    },
+    "02147": {
+        "name": "Maharashtra College of Pharmacy, Nilanga",
+        "courses": {
+            "Pharmacy": "0214782310"
+        }
+    },
+    "02149": {
+        "name": "Sharda Bhavan Education Society's Nanded Pharmacy College, Nanded",
+        "courses": {
+            "Pharmacy": "0214982310"
+        }
+    },
+    "02152": {
+        "name": "Shivlingeshwar College of Pharmacy, Almala, Dist. Latur",
+        "courses": {
+            "Pharmacy": "0215282310",
+            "Pharm D ( Doctor of Pharmacy)": "0215210010"
+        }
+    },
+    "02156": {
+        "name": "Dayanand Education Society's Dayanand College of Pharmacy, Latur",
+        "courses": {
+            "Pharmacy": "0215682310"
+        }
+    },
+    "02157": {
+        "name": "Sahyog Sewabhavi Sanstha's Indira College of Pharmacy, Nanded",
+        "courses": {
+            "Pharmacy": "0215782310",
+            "Pharm D ( Doctor of Pharmacy)": "0215710010"
+        }
+    },
+    "02253": {
+        "name": "Channabasweshwar Pharmacy College ( Degree), Latur",
+        "courses": {
+            "Pharmacy": "0225382310",
+            "Pharm D ( Doctor of Pharmacy)": "0225310010"
+        }
+    },
+    "02538": {
+        "name": "Latur College of Pharmacy, Latur",
+        "courses": {
+            "Pharmacy": "0253882310"
+        }
+    },
+    "02541": {
+        "name": "Sarswati Institute of Pharmacy, Kurtadi, Hingoli",
+        "courses": {
+            "Pharmacy": "0254182310"
+        }
+    },
+    "02548": {
+        "name": "Swargiya Lilawati Satish Awhad D.Pharmacy College(Minority), Kharab Khandgaon.",
+        "courses": {
+            "Pharmacy": "0254882310"
+        }
+    },
+    "02550": {
+        "name": "Prerana Institute of Pharmacy(D.Pharmacy), Parbhani",
+        "courses": {
+            "Pharmacy": "0255082310"
+        }
+    },
+    "02553": {
+        "name": "Latur College of Pharmacy, Gurunathappa Bavage Knowledge City",
+        "courses": {
+            "Pharmacy": "0255382310"
+        }
+    },
+    "02556": {
+        "name": "Rajashri Shahu College of Pharmacy, Markhel",
+        "courses": {
+            "Pharmacy": "0255682310"
+        }
+    },
+    "02559": {
+        "name": "Kandhar College of Pharmacy, Kandhar",
+        "courses": {
+            "Pharmacy": "0255982310"
+        }
+    },
+    "02574": {
+        "name": "Durgamata Institute of Pharmacy, Darmapuri, Parbhani",
+        "courses": {
+            "Pharmacy": "0257482310"
+        }
+    },
+    "02577": {
+        "name": "Dayanand Education Society's Dayanand Institute of Pharmacy, Latur",
+        "courses": {
+            "Pharmacy": "0257782310"
+        }
+    },
+    "02583": {
+        "name": "Swami Vivekanand College of Pharmacy, Udgir",
+        "courses": {
+            "Pharmacy": "0258382310"
+        }
+    },
+    "02585": {
+        "name": "Balwantrao Chavan College of Pharmacy Naigaon(BZ), Nanded",
+        "courses": {
+            "Pharmacy": "0258582310"
+        }
+    },
+    "02593": {
+        "name": "S.R. Institute of Diploma in Pharmacy, Udgir",
+        "courses": {
+            "Pharmacy": "0259382310"
+        }
+    },
+    "02610": {
+        "name": "Shivprasad College Of Pharmacy, mukhed",
+        "courses": {
+            "Pharmacy": "0261082310"
+        }
+    },
+    "02612": {
+        "name": "Shrimati Latatai Baburao Patil Institute Of Pharmacy, Khandgaon, Bendri",
+        "courses": {
+            "Pharmacy": "0261282310"
+        }
+    },
+    "02618": {
+        "name": "Shri Sambhaji College Of Pharmacy, Nanded",
+        "courses": {
+            "Pharmacy": "0261882310"
+        }
+    },
+    "02626": {
+        "name": "Jay Bharat College of Pharmacy Dapka, Taluka Nilanga, Dist.Latur",
+        "courses": {
+            "Pharmacy": "0262682310"
+        }
+    },
+    "02628": {
+        "name": "Saraswati Institute of Pharmacy, Pangri, Dist.Nanded",
+        "courses": {
+            "Pharmacy": "0262882310"
+        }
+    },
+    "02639": {
+        "name": "Allam Prabhu College of Pharmacy, Latur",
+        "courses": {
+            "Pharmacy": "0263982310"
+        }
+    },
+    "02640": {
+        "name": "Shriram Pratishtan Aditya Institute of Pharmacy, Sailu",
+        "courses": {
+            "Pharmacy": "0264082310"
+        }
+    },
+    "02645": {
+        "name": "Dr. Narayanrao Chate College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0264582310"
+        }
+    },
+    "02661": {
+        "name": "MAEER Pune's Maharashtra Institute of Pharmaceutical sciences, Latur",
+        "courses": {
+            "Pharmacy": "0266182310"
+        }
+    },
+    "02761": {
+        "name": "Shivajirao Patil Kavekar College of Pharmacy",
+        "courses": {
+            "Pharmacy": "0276182310"
+        }
+    }
+}

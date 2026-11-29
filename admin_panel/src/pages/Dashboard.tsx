@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db, isFirebaseDemo, auth } from '../firebase';
 import Header from '../components/Header';
-import { Users, FileText, Download, Eye, School, PlayCircle, BookOpen } from 'lucide-react';
+import { Users, FileText, Download, Eye, School, PlayCircle, BookOpen, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const AdminAnalytics = React.lazy(() => import('../components/AdminAnalytics'));
@@ -126,23 +126,50 @@ export default function Dashboard() {
   // ==== STUDENT VIEW ====
   if (userProfile?.role === 'student') {
     return (
-      <div className="flex-1 bg-[#F8FAFC] min-h-screen transition-colors font-sans">
-        <Header title={`Welcome, ${userProfile.name ? userProfile.name.split(' ')[0] : 'Student'}!`} />
-        <main className="p-6 md:p-8 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <button onClick={() => navigate('/library')} className="group text-left bg-gradient-to-br from-blue-600 to-indigo-700 p-8 rounded-[24px] shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-white/20 transition-colors duration-500"></div>
-              <BookOpen className="h-14 w-14 text-blue-200 mb-6 drop-shadow-md group-hover:scale-110 transition-transform duration-300 relative z-10" />
-              <h2 className="text-3xl font-extrabold mb-3 text-white tracking-tight relative z-10">My Library</h2>
-              <p className="text-blue-100/90 font-medium text-[15px] relative z-10">Browse {userProfile.branch} materials for {userProfile.collegeName}.</p>
+      <div className="flex-1 bg-[#F8FAFC] min-h-screen transition-colors font-sans relative">
+        <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-blue-50/80 to-transparent pointer-events-none"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-300/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-indigo-300/10 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <Header 
+          title={
+            <div>
+              <h2 className="text-[24px] md:text-[32px] font-extrabold text-slate-800 tracking-tight leading-tight whitespace-normal break-normal animate-in fade-in slide-in-from-left-[25px] duration-[500ms] delay-[100ms] fill-mode-both ease-out">
+                Welcome back, {userProfile.name ? userProfile.name.split(' ')[0] : 'Pavan'}!
+              </h2>
+              <p className="text-slate-500 font-medium text-[15px] mt-1 animate-in fade-in slide-in-from-left-[25px] duration-[600ms] delay-[250ms] fill-mode-both ease-out">
+                Continue your learning journey.
+              </p>
+            </div>
+          } 
+        />
+        <main className="p-6 md:p-10 max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <button onClick={() => navigate('/library')} className="group text-left bg-gradient-to-br from-[#2563EB] to-[#4F46E5] p-6 md:p-10 rounded-[24px] md:rounded-[28px] shadow-[0_25px_60px_rgba(37,99,235,0.25)] hover:shadow-[0_30px_70px_rgba(37,99,235,0.3)] hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between min-h-[240px] md:min-h-[260px]">
+              <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-white/20 transition-colors duration-500"></div>
+              <div>
+                <div className="h-16 w-16 bg-white/20 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform duration-300">
+                  <BookOpen className="h-8 w-8 text-white drop-shadow-md" />
+                </div>
+                <h2 className="text-[32px] font-extrabold mb-3 text-white tracking-tight relative z-10">My Library</h2>
+                <p className="text-blue-100 font-medium text-[16px] relative z-10 max-w-[280px]">Browse {userProfile.branch} materials for {userProfile.collegeName}.</p>
+              </div>
+              <div className="absolute bottom-8 right-8 w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center group-hover:scale-105 transition-all shadow-sm">
+                 <ChevronRight className="h-6 w-6 text-white" />
+              </div>
             </button>
 
-            <button onClick={() => navigate('/competitive')} className="group text-left bg-white border border-slate-100 p-8 rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(245,158,11,0.08)] hover:border-orange-100 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
-              <div className="h-14 w-14 rounded-[16px] bg-orange-50 border border-orange-100 flex items-center justify-center mb-6 group-hover:bg-orange-500 group-hover:border-orange-500 transition-colors duration-300 shadow-sm">
-                <FileText className="h-7 w-7 text-orange-500 group-hover:text-white transition-colors duration-300" />
+            <button onClick={() => navigate('/competitive')} className="group text-left bg-white/80 backdrop-blur-xl border border-[#E2E8F0] p-6 md:p-10 rounded-[24px] md:rounded-[28px] shadow-[0_12px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.06)] hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between min-h-[240px] md:min-h-[260px]">
+              <div>
+                <div className="h-16 w-16 bg-orange-50/80 border border-orange-100/80 rounded-full flex items-center justify-center mb-6 group-hover:bg-orange-500 group-hover:border-orange-500 transition-colors duration-300 shadow-sm group-hover:shadow-md group-hover:scale-110">
+                  <FileText className="h-8 w-8 text-orange-500 group-hover:text-white transition-colors duration-300" />
+                </div>
+                <h2 className="text-[32px] font-extrabold text-slate-800 mb-3 tracking-tight group-hover:text-orange-600 transition-colors">Competitive Exams</h2>
+                <p className="text-slate-500 font-medium text-[16px] max-w-[280px]">Access premium UPSC, MPSC, Banking, and SSC materials.</p>
               </div>
-              <h2 className="text-3xl font-extrabold text-slate-800 mb-3 tracking-tight group-hover:text-orange-600 transition-colors">Competitive Exams</h2>
-              <p className="text-slate-500 font-medium text-[15px]">Access premium UPSC, MPSC, Banking, and SSC materials.</p>
+              <div className="absolute bottom-8 right-8 w-12 h-12 border border-slate-200 bg-slate-50 rounded-full flex items-center justify-center group-hover:bg-orange-50 group-hover:border-orange-100 group-hover:scale-105 transition-all shadow-sm">
+                 <ChevronRight className="h-6 w-6 text-slate-400 group-hover:text-orange-500" />
+              </div>
             </button>
           </div>
         </main>
@@ -153,47 +180,71 @@ export default function Dashboard() {
   // ==== TEACHER VIEW ====
   if (userProfile?.role === 'teacher') {
     return (
-      <div className="flex-1 bg-[#F8FAFC] min-h-screen transition-colors font-sans">
-        <Header title={`Welcome, Professor ${userProfile.name ? userProfile.name.split(' ')[0] : ''}`} />
-        <main className="p-6 md:p-8 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <button onClick={() => navigate('/upload')} className="group text-left cursor-pointer bg-gradient-to-br from-purple-600 to-pink-600 p-8 rounded-[24px] shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
-              <div className="absolute bottom-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-20 -mb-20 group-hover:bg-white/20 transition-colors duration-500"></div>
-              <FileText className="h-14 w-14 text-purple-200 mb-6 drop-shadow-md group-hover:scale-110 transition-transform duration-300 relative z-10" />
-              <h2 className="text-3xl font-extrabold mb-3 text-white tracking-tight relative z-10">Upload Material</h2>
-              <p className="text-purple-100/90 font-medium text-[15px] relative z-10">Share premium notes, PPTs, or videos with your classes.</p>
+      <div className="flex-1 bg-[#F8FAFC] min-h-screen transition-colors font-sans relative">
+        <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-blue-50/80 to-transparent pointer-events-none"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-300/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-300/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <Header 
+          title={
+            <div>
+              <h2 className="text-[24px] md:text-[32px] font-extrabold text-slate-800 tracking-tight leading-tight whitespace-normal break-normal animate-in fade-in slide-in-from-left-[25px] duration-[500ms] delay-[100ms] fill-mode-both ease-out">
+                Welcome back, Professor {userProfile.name ? userProfile.name.split(' ')[0] : ''}!
+              </h2>
+              <p className="text-slate-500 font-medium text-[15px] mt-1 animate-in fade-in slide-in-from-left-[25px] duration-[600ms] delay-[250ms] fill-mode-both ease-out">
+                Continue inspiring your students.
+              </p>
+            </div>
+          } 
+        />
+        <main className="p-6 md:p-10 max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <button onClick={() => navigate('/upload')} className="group text-left cursor-pointer bg-gradient-to-br from-[#2563EB] to-[#4F46E5] p-6 md:p-10 rounded-[24px] md:rounded-[28px] shadow-[0_25px_60px_rgba(37,99,235,0.25)] hover:shadow-[0_30px_70px_rgba(37,99,235,0.3)] hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between min-h-[240px] md:min-h-[260px]">
+              <div className="absolute bottom-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-20 -mb-20 group-hover:bg-white/20 transition-colors duration-500"></div>
+              <div>
+                <div className="h-16 w-16 bg-white/20 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform duration-300">
+                  <FileText className="h-8 w-8 text-white drop-shadow-md" />
+                </div>
+                <h2 className="text-[32px] font-extrabold mb-3 text-white tracking-tight relative z-10">Upload Material</h2>
+                <p className="text-blue-100 font-medium text-[16px] relative z-10 max-w-[280px]">Share premium notes, PPTs, or videos with your classes.</p>
+              </div>
+              <div className="absolute bottom-8 right-8 w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center group-hover:scale-105 transition-all shadow-sm">
+                 <ChevronRight className="h-6 w-6 text-white" />
+              </div>
             </button>
 
-            <div className="bg-white border border-slate-100 p-8 rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] transition-all">
-              <div className="flex justify-between items-center mb-6">
-                <h2 className="text-xl font-extrabold text-slate-800 tracking-tight">Recent Uploads</h2>
-                <div className="bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 shadow-sm">
-                  <span className="text-[13px] font-extrabold text-blue-700 uppercase tracking-wider">Total: {stats.filesCount}</span>
+            <div className="bg-white/80 backdrop-blur-xl border border-[#E2E8F0] p-6 md:p-10 rounded-[24px] md:rounded-[28px] shadow-[0_12px_40px_rgba(0,0,0,0.03)] transition-all flex flex-col min-h-[240px] md:min-h-[260px] min-w-0">
+              <div className="flex justify-between items-center mb-6 md:mb-8">
+                <h2 className="text-lg md:text-xl font-extrabold text-slate-800 tracking-tight truncate pr-2">Recent Uploads</h2>
+                <div className="bg-blue-50 px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-blue-100 shadow-sm shrink-0">
+                  <span className="text-[13px] font-extrabold text-blue-700 tracking-wider">Total: {stats.filesCount}</span>
                 </div>
               </div>
               
               {recentActivities.length === 0 ? (
-                <div className="text-center py-10 bg-slate-50/50 rounded-[16px] border border-dashed border-slate-200">
+                <div className="text-center py-10 bg-slate-50/50 rounded-[20px] border border-dashed border-slate-200">
                   <p className="text-slate-500 font-medium text-[15px]">You haven't uploaded any materials yet.</p>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-4 flex-1">
                   {recentActivities.map(activity => (
-                    <div key={activity.id} className="group flex items-center justify-between p-4 bg-slate-50/50 rounded-[16px] border border-slate-100 hover:border-blue-200 hover:bg-blue-50/30 transition-all duration-300 hover:shadow-sm">
-                      <div className="flex items-center gap-4">
-                        <div className="p-2.5 bg-white rounded-[12px] border border-slate-100 shadow-sm group-hover:shadow group-hover:scale-105 transition-all">
-                          <FileText className="h-5 w-5 text-blue-500" />
+                    <div key={activity.id} className="group flex items-center justify-between gap-4 p-4 md:p-5 bg-white rounded-[16px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-slate-100 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:border-blue-100 hover:bg-blue-50/30 transition-all duration-300">
+                      <div className="flex items-center gap-3 md:gap-5 flex-1 min-w-0">
+                        <div className="h-10 w-10 md:h-12 md:w-12 shrink-0 bg-blue-50 rounded-full border border-blue-100 shadow-sm group-hover:bg-blue-500 group-hover:border-blue-500 flex items-center justify-center transition-colors duration-300">
+                          <FileText className="h-4 w-4 md:h-5 md:w-5 text-blue-600 group-hover:text-white transition-colors duration-300" />
                         </div>
-                        <div>
-                          <p className="font-bold text-slate-800 text-[15px] leading-tight group-hover:text-blue-700 transition-colors">{activity.name}</p>
-                          <p className="text-[13px] font-medium text-slate-500 mt-0.5">{new Date(activity.timestamp).toLocaleDateString()}</p>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-bold text-slate-800 text-[14px] md:text-[16px] leading-tight group-hover:text-blue-700 transition-colors break-words">{activity.name}</p>
+                          <div className="flex flex-wrap items-center gap-1.5 md:gap-3 mt-1.5 text-[12px] md:text-[13px] font-medium text-slate-500">
+                            <span className="whitespace-nowrap">{new Date(activity.timestamp).toLocaleDateString()}</span>
+                            <span className="w-1 h-1 rounded-full bg-slate-300 shrink-0"></span>
+                            <span className="truncate">{activity.type}</span>
+                          </div>
                         </div>
                       </div>
-                      <div className="flex gap-2">
-                        <button onClick={() => navigate('/my-uploads')} className="h-8 px-4 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 hover:shadow-sm transition-all duration-300 text-[13px] font-bold">
-                          View
-                        </button>
-                      </div>
+                      <button onClick={() => navigate('/my-uploads')} className="shrink-0 h-8 md:h-9 px-4 md:px-5 flex items-center justify-center rounded-full bg-slate-50 border border-slate-200 text-slate-600 hover:text-white hover:border-blue-600 hover:bg-gradient-to-br hover:from-[#2563EB] hover:to-[#4F46E5] hover:shadow-md transition-all duration-300 text-[12px] md:text-[13px] font-bold">
+                        View
+                      </button>
                     </div>
                   ))}
                 </div>

@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { collection, getDocs, doc, setDoc, deleteDoc, writeBatch, query, limit, startAfter, orderBy, QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
 import { db, isFirebaseDemo } from '../firebase';
 import Header from '../components/Header';
-import { Plus, Trash2, Database, School, Layers, Upload, Download, Loader2 } from 'lucide-react';
+import { Search, Plus, Upload, MoreVertical, Edit2, Trash2, Building2, MapPin, X, Loader2, AlertCircle, CheckCircle2, ChevronRight, Check, Database, School, Layers, Download } from 'lucide-react';
+import { getBranchDisplayInfo } from '../utils/branchUtils';
 import { maharashtraColleges } from '../data/maharashtra_dte_colleges';
 
 export interface College {
@@ -133,11 +134,15 @@ export default function CollegeManagement() {
       if (isFirebaseDemo) {
         const brsStored = localStorage.getItem('demo_branches');
         const exmsStored = localStorage.getItem('demo_exams');
-        setBranches(brsStored ? JSON.parse(brsStored) : []);
+        let parsedBranches = brsStored ? JSON.parse(brsStored) : [];
+        parsedBranches = parsedBranches.sort((a: any, b: any) => getBranchDisplayInfo(a.name).rank - getBranchDisplayInfo(b.name).rank);
+        setBranches(parsedBranches);
         setExams(exmsStored ? JSON.parse(exmsStored) : []);
       } else {
         const branchesSnap = await getDocs(collection(db, 'branches'));
-        setBranches(branchesSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() } as Branch)));
+        let parsedBranches = branchesSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() } as Branch));
+        parsedBranches = parsedBranches.sort((a: any, b: any) => getBranchDisplayInfo(a.name).rank - getBranchDisplayInfo(b.name).rank);
+        setBranches(parsedBranches);
         const examsSnap = await getDocs(collection(db, 'exams'));
         setExams(examsSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() } as any)));
       }

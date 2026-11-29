@@ -1,0 +1,2330 @@
+{
+    "01111": {
+        "name": "P.G. Department of Computer Science & Technology, D.C.P.E., H.V.P. Mandal, Amravati",
+        "courses": {
+            "BCA": "0111110110"
+        }
+    },
+    "02036": {
+        "name": "SCHOOL OF COMPUTATIONAL SCIENCES",
+        "courses": {
+            "BCA": "0203610110"
+        }
+    },
+    "02113": {
+        "name": "G. S. Mandal's Maharashtra Institute of Technology, Aurangabad",
+        "courses": {
+            "BCA": "0211310110"
+        }
+    },
+    "02664": {
+        "name": "Deogiri College, Chh. Sambhaji Nagar",
+        "courses": {
+            "BCA": "0266410110"
+        }
+    },
+    "03176": {
+        "name": "Thakur College of Engineering and Technology, Kandivali, Mumbai",
+        "courses": {
+            "BCA": "0317610110"
+        }
+    },
+    "03223": {
+        "name": "Mahatma Education Society's Pillai HOC College of Engineering & Technology, Tal. Khalapur. Dist. Raigad",
+        "courses": {
+            "BCA": "0322310110"
+        }
+    },
+    "03554": {
+        "name": "SMT. P. N. DOSHI WOMEN'S COLLEGE",
+        "courses": {
+            "BCA": "0355410150FU"
+        }
+    },
+    "03557": {
+        "name": "SATISH PRADHAN DNYANASADHANA COLLEGE THANE",
+        "courses": {
+            "BCA": "0355710110U"
+        }
+    },
+    "03561": {
+        "name": "VPMS K G JOSHI COLLEGE OF ARTS AND N G BEDEKAR COLLEGE OF COMMERCE AUTONOMOUS",
+        "courses": {
+            "BCA": "0356110110U"
+        }
+    },
+    "03575": {
+        "name": "DR BHANUBEN MAHENDRA NANAVATI COLLEGE OF HOME SCIENCE",
+        "courses": {
+            "BCA": "0357510150FU"
+        }
+    },
+    "03576": {
+        "name": "GURU NANAK KHALSA COLLEGE OF ARTS SCIENCE AND COMMERCE",
+        "courses": {
+            "BCA": "0357610170U"
+        }
+    },
+    "03593": {
+        "name": "DTSS COLLEGE OF COMMERCE",
+        "courses": {
+            "BCA": "0359310170U"
+        }
+    },
+    "03628": {
+        "name": "REENA MEHTA COLLEGE OF ARTS SCIENCE COMMERCE AND MANAGEMENT STUDIES",
+        "courses": {
+            "BCA": "0362810110"
+        }
+    },
+    "03651": {
+        "name": "KANDIVLI EDUCATION SOCIETY'S B K SHROFF COLLEGE OF ARTS AND M H SHROFF COLLEGE OF COMMERCE",
+        "courses": {
+            "BCA": "0365110110"
+        }
+    },
+    "04137": {
+        "name": "Sir Shantilal Badjate Charitable Trust's S. B. Jain Institute of technology, Management & Research, Nagpur",
+        "courses": {
+            "BCA": "0413710110"
+        }
+    },
+    "04138": {
+        "name": "Jaidev Education Society, J D College of Engineering and Management, Nagpur",
+        "courses": {
+            "BCA": "0413810110"
+        }
+    },
+    "04147": {
+        "name": "K.D.K. College of Engineering, Nagpur",
+        "courses": {
+            "BCA": "0414710110"
+        }
+    },
+    "04151": {
+        "name": "Tulsiramji Gaikwad Patil College of Engineering & Technology, Nagpur",
+        "courses": {
+            "BCA": "0415110110"
+        }
+    },
+    "04174": {
+        "name": "ST. Vincent Pallotti College of Engineering & Technology, Nagpur",
+        "courses": {
+            "BCA": "0417410110"
+        }
+    },
+    "05101": {
+        "name": "Khandesh College Education Society's Institute of Management & Research, Jalgaon",
+        "courses": {
+            "BCA": "0510110110"
+        }
+    },
+    "05109": {
+        "name": "Sandip Foundation, Sandip Institute of Technology and Research Centre, Mahiravani, Nashik",
+        "courses": {
+            "BCA": "0510910110"
+        }
+    },
+    "05112": {
+        "name": "Padmashree Dr. Vithalrao Vikhe Patil Foundation's Institute of Business Management & Rural Development, Ahmednagar",
+        "courses": {
+            "BCA": "0511210110"
+        }
+    },
+    "05120": {
+        "name": "MET's Institute of Management, Adgaon, Nashik",
+        "courses": {
+            "BCA": "0512010110"
+        }
+    },
+    "05124": {
+        "name": "Jagadamba Education Soc. Nashik's S.N.D. College of Engineering & Research, Babulgaon",
+        "courses": {
+            "BCA": "0512410110"
+        }
+    },
+    "05548": {
+        "name": "KCES MOOLJI JAITHA COLLEGE",
+        "courses": {
+            "BCA": "0554810170U"
+        }
+    },
+    "05567": {
+        "name": "SHIKSHAN PRASARAK SANSTHAS SANGAMNER NAGARPALIKA ARTS D J MALPANI COMMERCE AND B N SARDA SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "0556710170U"
+        }
+    },
+    "05572": {
+        "name": "NEW ARTS COMMERCE AND SCIENCE COLLEGE AHMEDNAGAR",
+        "courses": {
+            "BCA": "0557210170U"
+        }
+    },
+    "05579": {
+        "name": "THE KANDESH EDUCATION SOCIETYS PRATAP COLLEGE AMALNER",
+        "courses": {
+            "BCA": "0557910170U"
+        }
+    },
+    "06141": {
+        "name": "Jaywant Shikshan Prasarak Mandal's,Rajarshi Shahu College of Engineering, Tathawade, Pune",
+        "courses": {
+            "BCA": "0614110110"
+        }
+    },
+    "06145": {
+        "name": "JSPM'S Jaywantrao Sawant College of Engineering,Pune",
+        "courses": {
+            "BCA": "0614510110"
+        }
+    },
+    "06211": {
+        "name": "S.A.P.D.J. Pathshala's Hirachand Nemchand College of Commerce Department of Management Studies, Solapur",
+        "courses": {
+            "BCA": "0621110110"
+        }
+    },
+    "06213": {
+        "name": "Chh. Shahu Institute Of Business Edu And Res Vasantraodada Patil Institute Of Management Studies & Research, Sangli",
+        "courses": {
+            "BCA": "0621310110"
+        }
+    },
+    "06214": {
+        "name": "K. E. Society's Rajarambapu Institute of Technology, Walwa, Sangli",
+        "courses": {
+            "BCA": "0621410110"
+        }
+    },
+    "06283": {
+        "name": "Annasaheb Dange College of Engineering and Technology, Ashta, Sangli",
+        "courses": {
+            "BCA": "0628310110"
+        }
+    },
+    "06310": {
+        "name": "Nutan Maharashtra Vidya Prasarak Mandal, Nutan Maharashtra Institute of Engineering &Technology, Talegaon station, Pune",
+        "courses": {
+            "BCA": "0631010110"
+        }
+    },
+    "06545": {
+        "name": "Samarth Education Trust's Arvind Gavali College Of Engineering Panwalewadi, Varye,Satara.",
+        "courses": {
+            "BCA": "0654510110"
+        }
+    },
+    "06547": {
+        "name": "Suryadatta Educational Foundation, Suryadatta Institute of Management and Mass Communication, Pune",
+        "courses": {
+            "BCA": "0654710110"
+        }
+    },
+    "06632": {
+        "name": "Navsahyadri Education Society's Group of Institutions",
+        "courses": {
+            "BCA": "0663210110"
+        }
+    },
+    "06757": {
+        "name": "Yashoda Technical Campus, Wadhe, Satara.",
+        "courses": {
+            "BCA": "0675710110"
+        }
+    },
+    "06812": {
+        "name": "Progressive Education Society's Modern Institute of Business Studies, Nigdi, Pune",
+        "courses": {
+            "BCA": "0681210110"
+        }
+    },
+    "06822": {
+        "name": "Pimpri Chinchwad Education Trust's Pimpri Chinchwad College Of Engineering And Research, Ravet",
+        "courses": {
+            "BCA": "0682210110"
+        }
+    },
+    "06899": {
+        "name": "Chhatrapati Shahu Institute of Business Education & Research, Kolhapur",
+        "courses": {
+            "BCA": "0689910110"
+        }
+    },
+    "16125": {
+        "name": "Vivekanand College, Kolhapur",
+        "courses": {
+            "BCA": "1612510110"
+        }
+    },
+    "16137": {
+        "name": "DHANANJAYRAO GADGIL COLLEGE OF COMMERCE SATARA",
+        "courses": {
+            "BCA": "1613710170U"
+        }
+    },
+    "16145": {
+        "name": "KARMAVEER BHAURAO PATIL MAHAVIDYALAYA PANDHARPUR AUTONOMOUS",
+        "courses": {
+            "BCA": "1614510170U"
+        }
+    },
+    "16150": {
+        "name": "SANGAMESHWAR COLLEGE SOLAPUR",
+        "courses": {
+            "BCA": "1615010170U"
+        }
+    },
+    "16164": {
+        "name": "TULJARAM CHATURCHAD COLLEGE OF ARTS SCIENCE AND COMMERCE",
+        "courses": {
+            "BCA": "1616410170U"
+        }
+    },
+    "16187": {
+        "name": "ABASAHEB GARWARE COLLEGE",
+        "courses": {
+            "BCA": "1618710170U"
+        }
+    },
+    "16188": {
+        "name": "KAMALA COLLEGE KOLHAPUR",
+        "courses": {
+            "BCA": "1618810150FU"
+        }
+    },
+    "16207": {
+        "name": "SADGURU GADGE MAHARAJ COLLEGE KARAD",
+        "courses": {
+            "BCA": "1620710110U"
+        }
+    },
+    "16211": {
+        "name": "DESHBHAKTA RATNAPPA KUMBHAR COLLEGE OF COMMERCE KOLHAPUR",
+        "courses": {
+            "BCA": "1621110110"
+        }
+    },
+    "16226": {
+        "name": "MODERN COLLEGE OF ARTS SCIENCE AND COMMERCE",
+        "courses": {
+            "BCA": "1622610110"
+        }
+    },
+    "16232": {
+        "name": "MAEER'S MIT ARTS COMMERCE AND SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "1623210110"
+        }
+    },
+    "16252": {
+        "name": "PROGRESSIVE EDUCATION SOCIETY'S MODERN COLLEGE OF ARTS SCIENCE AND COMMERCE GANESHKHIND PUNE",
+        "courses": {
+            "BCA": "1625210110"
+        }
+    },
+    "16327": {
+        "name": "PROF RAMKRISHNA MORE ARTS COMMERCE AND SCIENCE COLLEGE AKURDI PUNE",
+        "courses": {
+            "BCA": "1632710110U"
+        }
+    },
+    "16328": {
+        "name": "RAJGAD DNYANPEETH'S ANANTRAO THOPTE COLLEGE BHOR",
+        "courses": {
+            "BCA": "1632810110U"
+        }
+    },
+    "02001": {
+        "name": "Dr. B. A. M.University Dept. Of Management Science, Aurangabad",
+        "courses": {
+            "BCA": "0200110110"
+        }
+    },
+    "02622": {
+        "name": "Jay Bhavani Institute of Management, Badnapur, Jalna",
+        "courses": {
+            "BCA": "0262210110"
+        }
+    },
+    "02625": {
+        "name": "VSS Dr.Shivaji Madan Institute of Management, Jalna",
+        "courses": {
+            "BCA": "0262510110"
+        }
+    },
+    "02669": {
+        "name": "ASHTI TALUKA SHIKSHAN PRASARAK MANDALS ADV.B.D.HAMABRDE MAHAVIDYALAYA ASHTI",
+        "courses": {
+            "BCA": "0266910170U"
+        }
+    },
+    "02670": {
+        "name": "TERNA MAHAVIDYALAYA ARTS SCIENCE AND COMMERCE DHARASHIV",
+        "courses": {
+            "BCA": "0267010170U"
+        }
+    },
+    "02671": {
+        "name": "MAULANA AZAD COLLEGE OF ARTS SCIENCE AND COMMERCE",
+        "courses": {
+            "BCA": "0267110170U"
+        }
+    },
+    "02672": {
+        "name": "NIRMAL KRIDA AND SAMAJ PRABODHAN TRUST'S ARTS SCIENCE AND COMMERCE COLLEGE BADNAPUR PATHRIKAR CAMPUS",
+        "courses": {
+            "BCA": "0267210170U"
+        }
+    },
+    "02685": {
+        "name": "YOGESHWARI MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "0268510170U"
+        }
+    },
+    "02686": {
+        "name": "VAIDYANATH COLLEGE",
+        "courses": {
+            "BCA": "0268610170U"
+        }
+    },
+    "02689": {
+        "name": "SMT. S.K.GANDHI ARTS AMOLAK SCINCE P.H.GANDHI COMMERCE COLLEGE KADA",
+        "courses": {
+            "BCA": "0268910170U"
+        }
+    },
+    "02690": {
+        "name": "MILLIYA ARTS SCIENCE AND MANAGEMENT SCIENCE COLLEGE BEED",
+        "courses": {
+            "BCA": "0269010170U"
+        }
+    },
+    "02695": {
+        "name": "MARATHWADA INSTITUTE OF TECHNOLOGY CIDCO ,CHHATRAPATI SAMBHAJINAGAR",
+        "courses": {
+            "BCA": "0269510110"
+        }
+    },
+    "02696": {
+        "name": "SHREEYASH INSTITUTE OF MANAGEMENT STUDIES AND RESEARCH",
+        "courses": {
+            "BCA": "0269610110"
+        }
+    },
+    "02698": {
+        "name": "MAHARAJA SAYAJIRAO GAIKWAD MAHAVIDYALAYA CIDCO AURANGABAD",
+        "courses": {
+            "BCA": "0269810110"
+        }
+    },
+    "02699": {
+        "name": "ADVANCED COMPUTER COLLEGE",
+        "courses": {
+            "BCA": "0269910110"
+        }
+    },
+    "02702": {
+        "name": "BILL GATES INSTITUTE OF COMPUTER SCIENCE AND MANAGEMENT",
+        "courses": {
+            "BCA": "0270210110"
+        }
+    },
+    "02704": {
+        "name": "HITECH COLLEGE OF MANAGEMENT AND COMPUTER SCIENCE",
+        "courses": {
+            "BCA": "0270410110"
+        }
+    },
+    "02707": {
+        "name": "K T COLLEGE OF COMPUTER SCIENCE",
+        "courses": {
+            "BCA": "0270710110"
+        }
+    },
+    "02711": {
+        "name": "SUPRIYATAI SULE COLLEGE OF MANAGEMENT SCIENCE",
+        "courses": {
+            "BCA": "0271110110"
+        }
+    },
+    "02712": {
+        "name": "KALAVATI INSTITUTE OF MANAGEMENT",
+        "courses": {
+            "BCA": "0271210110"
+        }
+    },
+    "02720": {
+        "name": "DR.SOW.I.B.P.MAHILA KALA MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "0272010110"
+        }
+    },
+    "02732": {
+        "name": "DR GANGABHAU PATHRIKAR INSTITUTE OF MANAGEMENT AND COMPUTER SCIENCE",
+        "courses": {
+            "BCA": "0273210110"
+        }
+    },
+    "02733": {
+        "name": "AASAWA BROTHERS BUSINESS SCHOOL ARTS SCIENCE COMMERCE",
+        "courses": {
+            "BCA": "0273310110"
+        }
+    },
+    "02738": {
+        "name": "MODERN COLLEGE OF COMPUTER SCIENCE AND INFORMATION TECHNOLOGY",
+        "courses": {
+            "BCA": "0273810110"
+        }
+    },
+    "02739": {
+        "name": "TULSI COMPUTER SCIENCE AND INFORMATION TECHNOLOGY COLLEGE, BEED",
+        "courses": {
+            "BCA": "0273910110"
+        }
+    },
+    "02740": {
+        "name": "DR ABDUL KALAM COMPUTER SCIENCE AND INFORMATION TECHNOLOGY",
+        "courses": {
+            "BCA": "0274010110"
+        }
+    },
+    "02741": {
+        "name": "GURUKUL COLLEGE OF COMPUTER SCIENCE AND INFORMATION TECHNOLOGY",
+        "courses": {
+            "BCA": "0274110110"
+        }
+    },
+    "02752": {
+        "name": "RAJE SHAHAJI SENIOR COLLEGE",
+        "courses": {
+            "BCA": "0275210110"
+        }
+    },
+    "02776": {
+        "name": "Deogiri Instiute of Technology and Management Studies",
+        "courses": {
+            "BCA": "0277610110"
+        }
+    },
+    "02778": {
+        "name": "SHIVCHHATRAPATI COLLEGE",
+        "courses": {
+            "BCA": "0277810110"
+        }
+    },
+    "02780": {
+        "name": "Vinayakrao Patil Mahavidyalaya, Vaijapur",
+        "courses": {
+            "BCA": "0278010110"
+        }
+    },
+    "02783": {
+        "name": "Shri. Muktanand College, Gangapur",
+        "courses": {
+            "BCA": "0278310110"
+        }
+    },
+    "02793": {
+        "name": "Aditya Insitute of BCA BBA and BMS",
+        "courses": {
+            "BCA": "0279310110"
+        }
+    },
+    "02799": {
+        "name": "Navgan Shikshan Sanstha Rajuris Arts and Commerce College, Parli Vaijnath Dist.Beed",
+        "courses": {
+            "BCA": "0279910110"
+        }
+    },
+    "02810": {
+        "name": "Inspireel Institute of Management",
+        "courses": {
+            "BCA": "0281010110"
+        }
+    },
+    "02508": {
+        "name": "GRAMIN TECHNICAL AND MANAGEMENT CAMPUS NANDED.",
+        "courses": {
+            "BCA": "0250810110"
+        }
+    },
+    "06321": {
+        "name": "Vidya Vikas Pratishthan Institute of Engineering and Technology, Solapur",
+        "courses": {
+            "BCA": "0632110110"
+        }
+    },
+    "06781": {
+        "name": "Bhagwant Institute of Technology, Barshi",
+        "courses": {
+            "BCA": "0678110110"
+        }
+    },
+    "04153": {
+        "name": "Sarvodaya Shikshan Mandal's Sardar Patel Mahavidayalaya, Dept. of Computer Studies & Research, Chandrapur",
+        "courses": {
+            "BCA": "0415310110"
+        }
+    },
+    "05102": {
+        "name": "Godavari Institute of Management & Research, Jalgaon",
+        "courses": {
+            "BCA": "0510210110"
+        }
+    },
+    "05150": {
+        "name": "R.C. Patel Educational Trust, Institute of Management Reasearch & Development, Shirpur",
+        "courses": {
+            "BCA": "0515010110"
+        }
+    },
+    "05169": {
+        "name": "Nagaon Education Society's Gangamai College of Engineering, Nagaon, Tal Dist Dhule",
+        "courses": {
+            "BCA": "0516910110"
+        }
+    },
+    "05546": {
+        "name": "DHANAJI NANA MAHAVIDYALYA",
+        "courses": {
+            "BCA": "0554610170U"
+        }
+    },
+    "05547": {
+        "name": "KISAN VIDYA PRASARAK SANSTHAS SPDM ARTS SBB AND SHD COMMERCE AND SMA SCIENCE COLLEGE SHIRPUR",
+        "courses": {
+            "BCA": "0554710170U"
+        }
+    },
+    "05549": {
+        "name": "DHULE EDUCATION SOCIETY'S M. D. PALESHA COMMERCE COLLEGE",
+        "courses": {
+            "BCA": "0554910170U"
+        }
+    },
+    "05550": {
+        "name": "BHUSAWAL ARTS SCIENCE AND P O NAHATA COMMERCE COLLEGE BHUSAWAL",
+        "courses": {
+            "BCA": "0555010170U"
+        }
+    },
+    "05552": {
+        "name": "NANASAHEB YASHWANTRAO NARAYANRAO CHAVAN ARTS SCIENCE AND COMMERCE COLLEGE CHALISGAON",
+        "courses": {
+            "BCA": "0555210170U"
+        }
+    },
+    "05553": {
+        "name": "MUKTAINAGAR TALUKA EDUCATION SOCIETYS SMT GODAWARIBAI GANPATRAO KHADSE COLLEGE",
+        "courses": {
+            "BCA": "0555310170U"
+        }
+    },
+    "05554": {
+        "name": "ZULAL BHILAJIRAO PATIL COLLEGE",
+        "courses": {
+            "BCA": "0555410170U"
+        }
+    },
+    "05555": {
+        "name": "ARTS COMMERCE AND SCIENCE COLLEGE DHARANGAON",
+        "courses": {
+            "BCA": "0555510170U"
+        }
+    },
+    "05556": {
+        "name": "DADASAHEB DR.SURESH G.PATIL COLLEGE CHOPDA",
+        "courses": {
+            "BCA": "0555610170U"
+        }
+    },
+    "05557": {
+        "name": "DHANAJI NANA CHAUDHARI VIDYA PRABODHINI SANCHALIT SHIRISH MADHUKARRAO CHAUDHARI COLLEGE JALGAON",
+        "courses": {
+            "BCA": "0555710170U"
+        }
+    },
+    "05559": {
+        "name": "VIDYABHARTI SHAIKSHANIK MANDAL AMARAVATI'S SANT MUKTABAI ARTS COMMERCE AND SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "0555910170U"
+        }
+    },
+    "05560": {
+        "name": "R C PATEL ARTS COMMERCE AND SCIENCE COLLEGE SHIRPUR",
+        "courses": {
+            "BCA": "0556010170U"
+        }
+    },
+    "05563": {
+        "name": "PANKAJ SHAIKSHANIK AND SAMAJIK SANSTHA PANKAJ KALA MAHAVIDYALAYA CHOPDA",
+        "courses": {
+            "BCA": "0556310170U"
+        }
+    },
+    "05569": {
+        "name": "SHRI SHIVAJI VIDYA PRASARAK SANSTHA L.K.DR.P.R.GHOGREY SCIENCE COLLEGE DHULE",
+        "courses": {
+            "BCA": "0556910170U"
+        }
+    },
+    "05571": {
+        "name": "SMT PK KOTECHA MAHILA MAHAVIDYALAYA BHUSAWAL",
+        "courses": {
+            "BCA": "0557110150FU"
+        }
+    },
+    "05577": {
+        "name": "GDM ARTS KRN COMMERCE AND MD SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "0557710170U"
+        }
+    },
+    "05578": {
+        "name": "HR Patel Arts and Science College, Shirpur",
+        "courses": {
+            "BCA": "0557810150U"
+        }
+    },
+    "05585": {
+        "name": "SWODHARAK VIDYARTHI SANSTHAS DADASAHEB RAWAL COLLEGE",
+        "courses": {
+            "BCA": "0558510170U"
+        }
+    },
+    "05589": {
+        "name": "SHRI SHETH MURLIDHARJI MANSINGKA ARTS SCIENCE AND COMMERCE COLLEGE PACHORA",
+        "courses": {
+            "BCA": "0558910170U"
+        }
+    },
+    "05592": {
+        "name": "SYSTEL TECHNICAL EDUCATION SOCIETYS SYSTEL INSTITUTE OF MANAGEMENT AND RESEARCH",
+        "courses": {
+            "BCA": "0559210110"
+        }
+    },
+    "05594": {
+        "name": "SHAHADA TALUKA EDUCATIONAL SOCIETY AND COOP. EDUCATIONAL SOCIETY LTD. INSTITUTE OF MANAGEMENT RESEARCH AND",
+        "courses": {
+            "BCA": "0559410110"
+        }
+    },
+    "05598": {
+        "name": "K NARKHEDE COLLEGE BHUSAVAL",
+        "courses": {
+            "BCA": "0559810110"
+        }
+    },
+    "05599": {
+        "name": "MKD ARTS COMMERCE SCIENCE AND FASHION DESIGNING COLLEGE",
+        "courses": {
+            "BCA": "0559910110"
+        }
+    },
+    "05602": {
+        "name": "SS AND SS'S VIDYADHAN COLLEGE VALWADI DHULE",
+        "courses": {
+            "BCA": "0560210110"
+        }
+    },
+    "05608": {
+        "name": "INSTITUTE OF MANAGEMENT AN RESEARCH JAMNER",
+        "courses": {
+            "BCA": "0560810110"
+        }
+    },
+    "05611": {
+        "name": "SARASWATI MAHAVIDYALAY DEVGAON DEVLI",
+        "courses": {
+            "BCA": "0561110110"
+        }
+    },
+    "05615": {
+        "name": "SSBTS ARTS COMMERCE AND SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "0561510110"
+        }
+    },
+    "05629": {
+        "name": "SMT SITABAI MANGILAL AGRAWAL INSTITUTE OF MANAGEMENT",
+        "courses": {
+            "BCA": "0562910110"
+        }
+    },
+    "05645": {
+        "name": "HON. BHAGYALAXMI T BAVISKAR INSTITUTE OF MANAGEMENT RESEARCH AND DEVELOPMENT DAHIWAD SHIRPUR",
+        "courses": {
+            "BCA": "0564510110"
+        }
+    },
+    "05646": {
+        "name": "AAISHEB MALTIBAI CHITRAKATHI BCA COLLEGE",
+        "courses": {
+            "BCA": "0564610110"
+        }
+    },
+    "05666": {
+        "name": "N.D. Marathe Arts Commerce and Science College Shindkheda",
+        "courses": {
+            "BCA": "0566610110"
+        }
+    },
+    "03615": {
+        "name": "BAKLIWAL FOUNDATION",
+        "courses": {
+            "BCA": "0361510110"
+        }
+    },
+    "03709": {
+        "name": "SAHYOG COLLEGE OF ARTS COMMERCE AND SCIENCE",
+        "courses": {
+            "BCA": "0370910110"
+        }
+    },
+    "03713": {
+        "name": "Konkan Ratna Kala Mahavidyalaya, Bharane",
+        "courses": {
+            "BCA": "0371310310"
+        }
+    },
+    "04017": {
+        "name": "KAVIKULAGURU KALIDAS SANSKRIT UNIVERSITY RAMTEK",
+        "courses": {
+            "BCA": "0401710110U"
+        }
+    },
+    "04747": {
+        "name": "JANAPRABHA COLLEGE, RAMTEK",
+        "courses": {
+            "BCA": "0474710110"
+        }
+    },
+    "06031": {
+        "name": "Punyashlok Ahilyadevi Holkar Solapur University, Solapur",
+        "courses": {
+            "BCA": "0603110110"
+        }
+    },
+    "06737": {
+        "name": "Prin. K.P. Mangalvedhekar Institute Of Management Career Development And Research, Solapur",
+        "courses": {
+            "BCA": "0673710110"
+        }
+    },
+    "16144": {
+        "name": "DESHBHAKATA SAMBHAJIRAO GARAD MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "1614410170U"
+        }
+    },
+    "16163": {
+        "name": "DR.GANPATRAO DESHMUKH MAHAVIDYALAYA SANGOLA",
+        "courses": {
+            "BCA": "1616310170U"
+        }
+    },
+    "16184": {
+        "name": "B. P. SULAKHE COMMERCE COLLEGE BARSHI",
+        "courses": {
+            "BCA": "1618410170U"
+        }
+    },
+    "16198": {
+        "name": "RAYAT SHIKSHAN SANSTHAS LAXMIBAI BHAURAO PATIL MAHILA MAHAVIDYALAYA SOLAPUR",
+        "courses": {
+            "BCA": "1619810150FU"
+        }
+    },
+    "16201": {
+        "name": "SHRIMAN BHAUSAHEB ZADBUKE MAHAVIDYALAYA BARSHI",
+        "courses": {
+            "BCA": "1620110110"
+        }
+    },
+    "16206": {
+        "name": "SHRIRAM INSTITUTE OF INFORMATION TECHNOLOGY PANIV",
+        "courses": {
+            "BCA": "1620610110"
+        }
+    },
+    "16210": {
+        "name": "ZADBUKE MAHAVIDYALAYA KARMALA",
+        "courses": {
+            "BCA": "1621010110"
+        }
+    },
+    "16216": {
+        "name": "SANGOLA MAHAVIDYALAYA SANGOLA",
+        "courses": {
+            "BCA": "1621610110"
+        }
+    },
+    "16220": {
+        "name": "NEW SATARA COLLEGE OF BCA",
+        "courses": {
+            "BCA": "1622010110"
+        }
+    },
+    "16227": {
+        "name": "GREENFINGERS COLLEGE OF COPUTER AND TECHNOLOGY SHANKARNAGAR AKLUJ",
+        "courses": {
+            "BCA": "1622710110"
+        }
+    },
+    "16229": {
+        "name": "DESHBHAKT HARINARAYAN BANKATLAL SONI COLLEGE SOLAPUR",
+        "courses": {
+            "BCA": "1622910110"
+        }
+    },
+    "16231": {
+        "name": "A. R.BURLA MAHILA VARISHTHA MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "1623110150F"
+        }
+    },
+    "16249": {
+        "name": "GLOBAL VILLAGE ARTS SCIENCE AND COMMERCE COLLEGE BORAMANI",
+        "courses": {
+            "BCA": "1624910110"
+        }
+    },
+    "16270": {
+        "name": "INSTITUTE OF COMPUTER AND MANAGEMENT STUDIES",
+        "courses": {
+            "BCA": "1627010110"
+        }
+    },
+    "16278": {
+        "name": "SAHAKAR MAHARSHI SHANKARRAO MOHITE PATIL MAHAVIDYALAY NATEPUTE",
+        "courses": {
+            "BCA": "1627810110"
+        }
+    },
+    "16294": {
+        "name": "DR. P.D. PATIL COLLEGE OF COMPUTER SCIENCE AND MANAGEMENT STUDIES",
+        "courses": {
+            "BCA": "1629410110"
+        }
+    },
+    "16296": {
+        "name": "D. A. V. VELANKAR COLLEGE OF COMMERCE SOLAPUR",
+        "courses": {
+            "BCA": "1629610110"
+        }
+    },
+    "04124": {
+        "name": "Amar Seva Mandal's Kamla Nehru Mahavidyalaya, Nagpur",
+        "courses": {
+            "BCA": "0412410110"
+        }
+    },
+    "04128": {
+        "name": "Ranibai Agnihotri Institute of Computer Information Technology, Wardha",
+        "courses": {
+            "BCA": "0412810110"
+        }
+    },
+    "04152": {
+        "name": "Shri Shivaji Education Society Amravati's Science College (MCA), Nagpur",
+        "courses": {
+            "BCA": "0415210110"
+        }
+    },
+    "04157": {
+        "name": "V. M. Vasant Commerce, J.M. Thakar Arts & J.J. Patel Science College,Nagpur",
+        "courses": {
+            "BCA": "0415710110"
+        }
+    },
+    "04700": {
+        "name": "Tulaskar Institute of Science and Technology, Hinganghat, Wardha",
+        "courses": {
+            "BCA": "0470010110"
+        }
+    },
+    "04704": {
+        "name": "SHRI MATHURADAS MOHOTA SCIENCE OF COLLEGE NAGPUR",
+        "courses": {
+            "BCA": "0470410170U"
+        }
+    },
+    "04705": {
+        "name": "DR AMBEDKAR COLLEGE, NAGPUR",
+        "courses": {
+            "BCA": "0470510170"
+        }
+    },
+    "04706": {
+        "name": "DHOTE BANDHU SCIENCE COLLEGE, GONDIA",
+        "courses": {
+            "BCA": "0470610170U"
+        }
+    },
+    "04708": {
+        "name": "J M PATEL ARTS COMMERCE AND SCIENCE COLLEGE, BHANDARA",
+        "courses": {
+            "BCA": "0470810170U"
+        }
+    },
+    "04712": {
+        "name": "HISLOP COLLEGE, NAGPUR",
+        "courses": {
+            "BCA": "0471210170U"
+        }
+    },
+    "04715": {
+        "name": "BHALERAO SCIENCE COLLEGE, SAONER",
+        "courses": {
+            "BCA": "0471510170U"
+        }
+    },
+    "04719": {
+        "name": "ST. FRANCIS DE SALES COLLEGE, NAGPUR",
+        "courses": {
+            "BCA": "0471910110"
+        }
+    },
+    "04721": {
+        "name": "REVNATH CHOURE COLLEGE, SAONER",
+        "courses": {
+            "BCA": "0472110110"
+        }
+    },
+    "04725": {
+        "name": "DR. S.C. GULHANE PRERNA COLLEGE OF COMMERCE SCIENCE AND ARTS, NAGPUR",
+        "courses": {
+            "BCA": "0472510110"
+        }
+    },
+    "04738": {
+        "name": "CITY PRIDE COLLEGE, NAGPUR",
+        "courses": {
+            "BCA": "0473810110"
+        }
+    },
+    "04739": {
+        "name": "CITY PREMIER COLLEGE, NAGPUR",
+        "courses": {
+            "BCA": "0473910110"
+        }
+    },
+    "04740": {
+        "name": "ATLANTA COLLEGE, NAGPUR",
+        "courses": {
+            "BCA": "0474010110"
+        }
+    },
+    "04743": {
+        "name": "K R PANDAV MAHAVIDYALAYA, NAGPUR",
+        "courses": {
+            "BCA": "0474310110"
+        }
+    },
+    "04745": {
+        "name": "SANTAJI MAHAVIDYALAYA NAGPUR",
+        "courses": {
+            "BCA": "0474510110"
+        }
+    },
+    "04758": {
+        "name": "Taywade College, Mahadula, Koradi, Dist. Nagpur",
+        "courses": {
+            "BCA": "0475810110"
+        }
+    },
+    "01102": {
+        "name": "Vidya Bharati Mahavidyalaya Department of Research and PG Studies in Science & Management, Amravati",
+        "courses": {
+            "BCA": "0110210110"
+        }
+    },
+    "01106": {
+        "name": "Hari Kishan Jaju Education Sanstha's,College of Management & Computer Science, Yavatmal",
+        "courses": {
+            "BCA": "0110610110"
+        }
+    },
+    "01113": {
+        "name": "Sadhana Shikshan Mandal, Saraswati College, Shegaon",
+        "courses": {
+            "BCA": "0111310110"
+        }
+    },
+    "01268": {
+        "name": "Siddhivinayak Technical Campus, School of Engineering & Research Technology, Shirasgon, Nile",
+        "courses": {
+            "BCA": "0126810110"
+        }
+    },
+    "01313": {
+        "name": "RAJASTHAN ARYAN ARTS SHRI MITHULALJI KACHOLIYA COMMERCE AND SHRI SATYANARAYAN RAMKRUSHANJI RATHI SCIENCE",
+        "courses": {
+            "BCA": "0131310170U"
+        }
+    },
+    "01314": {
+        "name": "SMT RADHADEVI GOENKA COLLEGE FOR WOMEN, AKOLA",
+        "courses": {
+            "BCA": "0131410150FU"
+        }
+    },
+    "01315": {
+        "name": "GOPIKABAI SITARAM GAWANDE MAHAVIDYALAYA UMARKHED",
+        "courses": {
+            "BCA": "0131510170U"
+        }
+    },
+    "01316": {
+        "name": "SHANKARLAL KHANDELWAL ARTS SCIENCE AND COMMERCE COLLEGE",
+        "courses": {
+            "BCA": "0131610170U"
+        }
+    },
+    "01317": {
+        "name": "SWATANTRYA SAINIK SHRI KANHAIYALALJI RAMCHANDRA INNANI MAHAVIDYALAYA KARANJA LAD",
+        "courses": {
+            "BCA": "0131710170U"
+        }
+    },
+    "01318": {
+        "name": "SMT. KESHARBAI LAHOTI MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "0131810170"
+        }
+    },
+    "01319": {
+        "name": "MAHATMA JYOTIBA FULE MAHAVIDYALAYA AMRAVATI",
+        "courses": {
+            "BCA": "0131910170U"
+        }
+    },
+    "01320": {
+        "name": "G S SCIENCE ARTS AND COMMERCE COLLEGE KHAMGAON",
+        "courses": {
+            "BCA": "0132010170U"
+        }
+    },
+    "01321": {
+        "name": "Swami Vivekananda College Of Management, Science and Arts, Warud.",
+        "courses": {
+            "BCA": "0132110110"
+        }
+    },
+    "01322": {
+        "name": "SMT.MAHERBANU COLLEGE OF SCIENCE AND COMMERCE",
+        "courses": {
+            "BCA": "0132210110"
+        }
+    },
+    "01323": {
+        "name": "MATOSHRI SHANTABAI GOTE ARTS COMMERCE AND SCIENCE COLLEGE WASHIM",
+        "courses": {
+            "BCA": "0132310110"
+        }
+    },
+    "01324": {
+        "name": "SHRI SHIVAJI SCIENCE COLLEGE AMRAVATI",
+        "courses": {
+            "BCA": "0132410110"
+        }
+    },
+    "01326": {
+        "name": "VIDYA BHAVAN COLLEGE OF MANAGEMENT AND RESEARCH, YAVATMAL",
+        "courses": {
+            "BCA": "0132610110"
+        }
+    },
+    "01327": {
+        "name": "BRIJLAL BIYANI SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "0132710110"
+        }
+    },
+    "01330": {
+        "name": "BHARAT RATNA DR APJ ABDUL KALAM COLLEGE FOR UG AND PG COURSES WITH MILLENIUM SKILLS INNOVATION INCUBATION",
+        "courses": {
+            "BCA": "0133010110"
+        }
+    },
+    "01332": {
+        "name": "UTKARSH ART, COMMERCE AND SCIENCE COLLEGE, SINDKHED RAJA.",
+        "courses": {
+            "BCA": "0133210110"
+        }
+    },
+    "01333": {
+        "name": "SHRI KANIFNATH SCIENCE COLLEGE KARANJA KHERDA",
+        "courses": {
+            "BCA": "0133310310"
+        }
+    },
+    "01335": {
+        "name": "SHRI BACCHUBHAU KADU BCA MAHAVIDYALAYA JARUD",
+        "courses": {
+            "BCA": "0133510110"
+        }
+    },
+    "01336": {
+        "name": "GAYADEVI JOSHI ARYABHATTA MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "0133610110"
+        }
+    },
+    "01337": {
+        "name": "LATE BABANRAO DESHMUKH MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "0133710110"
+        }
+    },
+    "01339": {
+        "name": "SUSHGANGA INSTITUTE OF MANAGEMENT",
+        "courses": {
+            "BCA": "0133910110"
+        }
+    },
+    "01340": {
+        "name": "LATE NARAYANRAO AMRUTRAO DESHMUKH ARTS AND COMMERCE COLLEGE",
+        "courses": {
+            "BCA": "0134010110"
+        }
+    },
+    "01346": {
+        "name": "Shri Shivaji Science and Arts College Chikhli Dist Buldhana Maharashtra",
+        "courses": {
+            "BCA": "0134610110"
+        }
+    },
+    "05111": {
+        "name": "B. P. Hivale Education Society's Institute of Management Studies Career Development Research, Ahmednagar",
+        "courses": {
+            "BCA": "0511110110"
+        }
+    },
+    "05119": {
+        "name": "C.H.M.E. Society's Dr. Moonje Institute for Management & Computer Studies, Nashik",
+        "courses": {
+            "BCA": "0511910110"
+        }
+    },
+    "05127": {
+        "name": "Kalyani Charitable Trust, Kalyani Ravindra Sapkal College of Management Studies, Nashik",
+        "courses": {
+            "BCA": "0512710110"
+        }
+    },
+    "05320": {
+        "name": "Abhinav Education Society's Institute of Management & Business Administration, Akole",
+        "courses": {
+            "BCA": "0532010110"
+        }
+    },
+    "05331": {
+        "name": "Sandip Foundation's, Sandip Institute of Engineering & Management, Nashik",
+        "courses": {
+            "BCA": "0533110110"
+        }
+    },
+    "05386": {
+        "name": "Dr. B.V. Hiray College of Management & Research Centre, Malegaon.",
+        "courses": {
+            "BCA": "0538610110"
+        }
+    },
+    "05564": {
+        "name": "SHRI CHHATRAPATI SHIVAJI MAHAVIDYALAYA SHRIGONDA DIST AHMEDNAGAR",
+        "courses": {
+            "BCA": "0556410170U"
+        }
+    },
+    "05568": {
+        "name": "KVN NAIK ARTS COMMERCE AND SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "0556810170U"
+        }
+    },
+    "05574": {
+        "name": "MARATHA VIDHYA PRASARAK SAMAJ NASHIK GMD ARTS BW COMMERCE AND SCIENCE COLLEGE SINNAR",
+        "courses": {
+            "BCA": "0557410170U"
+        }
+    },
+    "05586": {
+        "name": "ARTS COMMERCE AND SCIENCE COLLEGE NANDGAON",
+        "courses": {
+            "BCA": "0558610170U"
+        }
+    },
+    "05591": {
+        "name": "ARTS AND COMMERCE COLLEGE BELAPUR",
+        "courses": {
+            "BCA": "0559110170U"
+        }
+    },
+    "05593": {
+        "name": "SANTOSH COLLEGE OF MANAGEMENT AND COMPUTER SCIENCE",
+        "courses": {
+            "BCA": "0559310110"
+        }
+    },
+    "05596": {
+        "name": "MATOSHRI EDUCATION SOCIETY",
+        "courses": {
+            "BCA": "0559610110"
+        }
+    },
+    "05600": {
+        "name": "JAGDAMBA EDUCATION SOCIETY S.N.D. ARTS COMMERCE SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "0560010110"
+        }
+    },
+    "05607": {
+        "name": "ADSUL COMPUTER AND MANAGEMENT INSTITUTE",
+        "courses": {
+            "BCA": "0560710110"
+        }
+    },
+    "05609": {
+        "name": "NATIONAL SENIOR COLLEGE",
+        "courses": {
+            "BCA": "0560910110"
+        }
+    },
+    "05613": {
+        "name": "PARIKRAMA ARTS COMMERCE AND SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "0561310110"
+        }
+    },
+    "05614": {
+        "name": "MATOSHRI ARTS SCIENCE AND COMPUTER SCIENCE",
+        "courses": {
+            "BCA": "0561410110"
+        }
+    },
+    "05616": {
+        "name": "VISHWABHARATI ACADEMY'S COLLEGE OF COMPUTER SCIENCE AND MANAGEMENT",
+        "courses": {
+            "BCA": "0561610110"
+        }
+    },
+    "05619": {
+        "name": "COMMERCE MANAGEMENT AND COMPUTER SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "0561910110"
+        }
+    },
+    "05620": {
+        "name": "KRT ARTS BH COMMERCE AND AM SCIENCE COLLEGE NASHIK",
+        "courses": {
+            "BCA": "0562010110"
+        }
+    },
+    "05621": {
+        "name": "MARATHA VIDYA PRASARAK SAMAJ'S S V K T ARTS SCIENCE AND COMMERCE COLLEGE",
+        "courses": {
+            "BCA": "0562110110"
+        }
+    },
+    "05627": {
+        "name": "MARATHA VIDYA PRASARAK SAMAJS",
+        "courses": {
+            "BCA": "0562710110"
+        }
+    },
+    "05628": {
+        "name": "MARATHA VIDYA PRASARAK SAMAJS ARTS AND COMMERCE COLLEGE SOYGAON",
+        "courses": {
+            "BCA": "0562810110"
+        }
+    },
+    "05638": {
+        "name": "MODERN COLLEGE OF BCA SONAI",
+        "courses": {
+            "BCA": "0563810110"
+        }
+    },
+    "05647": {
+        "name": "MAHATMA GANDHI VIDHYAMANDIR'S PANCHAVATI COLLEGE OF MANAGEMENT AND COMPUTER SCIENCE",
+        "courses": {
+            "BCA": "0564710110"
+        }
+    },
+    "05649": {
+        "name": "PRINCIPAL NEW ARTS COMM AND SCIENCE COLLEGE SHEVGAON",
+        "courses": {
+            "BCA": "0564910110"
+        }
+    },
+    "05650": {
+        "name": "K K WAGH ARTS COMMERCE SCIENCE AND COMPUTER SCIENCE COLLEGE NASHIK",
+        "courses": {
+            "BCA": "0565010110"
+        }
+    },
+    "06122": {
+        "name": "TSSMS's Pd. Vasantdada Patil Institute of Technology, Bavdhan, Pune",
+        "courses": {
+            "BCA": "0612210110"
+        }
+    },
+    "06127": {
+        "name": "Shrinath Shikshan Prasarak Mandal, R.M. Dhariwal Sinhgad Management School, Pune",
+        "courses": {
+            "BCA": "0612710110"
+        }
+    },
+    "06129": {
+        "name": "Jayawant Shikshan Prasarak Mandal's Jayawant Institute of Management Studies, Tathawade Pune-411033",
+        "courses": {
+            "BCA": "0612910110"
+        }
+    },
+    "06137": {
+        "name": "Vidya Pratishthan Institute of Information Technology, Baramati, Pune",
+        "courses": {
+            "BCA": "0613710110"
+        }
+    },
+    "06138": {
+        "name": "Genba Sopanrao Moze Trust Parvatibai Genba Moze College of Engineering,Wagholi, Pune",
+        "courses": {
+            "BCA": "0613810110"
+        }
+    },
+    "06140": {
+        "name": "Dnyan Kala Krida & Krishi Prathishtan's Maharashtra Institute of Management, Kalamb, Pune",
+        "courses": {
+            "BCA": "0614010110"
+        }
+    },
+    "06143": {
+        "name": "JSPM's Jayawantrao Sawant Institute of Management & Research, Hadapsar, Pune",
+        "courses": {
+            "BCA": "0614310110"
+        }
+    },
+    "06144": {
+        "name": "Genba Sopanrao Moze College of Engineering, Baner-Balewadi, Pune",
+        "courses": {
+            "BCA": "0614410110"
+        }
+    },
+    "06158": {
+        "name": "Rajmata Jijau Shikshan Prasarak Mandal's Institute of Computer and Management Research, Dudulgaon, Pune",
+        "courses": {
+            "BCA": "0615810110"
+        }
+    },
+    "06164": {
+        "name": "Psd Shastri Educational Foundation's Asma Institute Of Management, Pune",
+        "courses": {
+            "BCA": "0616410110"
+        }
+    },
+    "06167": {
+        "name": "Kamla Education Society's Pratibha Institute of Business Management, Chinchwad, Pune",
+        "courses": {
+            "BCA": "0616710110"
+        }
+    },
+    "06168": {
+        "name": "Shikshan Maharshi Dr. D.Y. Patil Centre for Management & Research, Chikhali , Pune",
+        "courses": {
+            "BCA": "0616810110"
+        }
+    },
+    "06188": {
+        "name": "Eagle Education Society's Unique Institute of Management, Pune",
+        "courses": {
+            "BCA": "0618810110"
+        }
+    },
+    "06191": {
+        "name": "Shri Bhairavnath Shikshan Prasarak Mandal's Adhalrao Patil Institute of Management and Research, Landewadi",
+        "courses": {
+            "BCA": "0619110110"
+        }
+    },
+    "06311": {
+        "name": "Jayawant Shikshan Prasarak Mandal, Bhivarabai Sawant Institute of Technology & Research, Wagholi",
+        "courses": {
+            "BCA": "0631110110"
+        }
+    },
+    "06366": {
+        "name": "Saibalaji Education Society, International Institute of Management & Human Resource Development(W), Nere Marunje, Pune",
+        "courses": {
+            "BCA": "0636610150F"
+        }
+    },
+    "06548": {
+        "name": "Suryadatta Educational Foundation, Suryadatta Institute of Business Management and Technology, Pune",
+        "courses": {
+            "BCA": "0654810110"
+        }
+    },
+    "06628": {
+        "name": "Dattakala Group Of Institutions, Swami - Chincholi Tal. Daund Dist. Pune",
+        "courses": {
+            "BCA": "0662810110"
+        }
+    },
+    "06758": {
+        "name": "Sahyadri Valley College of Engineering & Technology, Rajuri, Pune.",
+        "courses": {
+            "BCA": "0675810110"
+        }
+    },
+    "06775": {
+        "name": "Yashaswi Education Society's International Institute of Management Science, Chinchwad, Pune",
+        "courses": {
+            "BCA": "0677510110"
+        }
+    },
+    "06990": {
+        "name": "Jaihind Institute of Management and Research",
+        "courses": {
+            "BCA": "0699010110"
+        }
+    },
+    "06992": {
+        "name": "Pune Cambridge Institute of Management and Computer Application, Ambegaon Pathar, Pune",
+        "courses": {
+            "BCA": "0699210110"
+        }
+    },
+    "16122": {
+        "name": "Pharate Patil Management Institutes",
+        "courses": {
+            "BCA": "1612210110"
+        }
+    },
+    "16173": {
+        "name": "INDRAYANI MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "1617310170U"
+        }
+    },
+    "16193": {
+        "name": "BHARATIYA JAIN SANGHATANAS ARTS SCIENCE AND COMMERCE COLLEGE",
+        "courses": {
+            "BCA": "1619310170U"
+        }
+    },
+    "16202": {
+        "name": "MES SENIOR COLLEGE",
+        "courses": {
+            "BCA": "1620210110"
+        }
+    },
+    "16208": {
+        "name": "P.JOG COLLEGE OF SCIENCE AND COMMERCE",
+        "courses": {
+            "BCA": "1620810110"
+        }
+    },
+    "16222": {
+        "name": "MODERN COLLEGE OF COMMERCE AND COMPUTER STUDIES",
+        "courses": {
+            "BCA": "1622210110"
+        }
+    },
+    "16233": {
+        "name": "MODERN COLLEGE OF ARTS SCIENCE AND COMMERCE WARJE PUNE",
+        "courses": {
+            "BCA": "1623310110"
+        }
+    },
+    "16237": {
+        "name": "RAJMATA JIJAU SHIKSHAN PRASARAK MANDALS ARTS COMMERCE AND SCIENCE COLLEGE BHOSARI PUNE",
+        "courses": {
+            "BCA": "1623710110"
+        }
+    },
+    "16246": {
+        "name": "SAMARTH COLLEGE OF COMPUTER SCIENCE",
+        "courses": {
+            "BCA": "1624610110"
+        }
+    },
+    "16253": {
+        "name": "SVPM's COLLEGE OF COMMERCE, SCIENCE AND COMPUTER EDUCATION,MALEGAON(BK.), BARAMATI",
+        "courses": {
+            "BCA": "1625310110"
+        }
+    },
+    "16271": {
+        "name": "AAER'S ASIAN COLLEGE OF SCIENCE AND COMMERCE",
+        "courses": {
+            "BCA": "1627110110"
+        }
+    },
+    "16274": {
+        "name": "SANKALP COLLEGE OF BBA AND BCA",
+        "courses": {
+            "BCA": "1627410110"
+        }
+    },
+    "16287": {
+        "name": "SINHGAD COLLEGE OF SCIENCE",
+        "courses": {
+            "BCA": "1628710110"
+        }
+    },
+    "16288": {
+        "name": "SMT. KASHIBAI NAVALE COLLEGE OF COMMERCE",
+        "courses": {
+            "BCA": "1628810110"
+        }
+    },
+    "16289": {
+        "name": "SINHGAD TECHNICAL EDUCATION SOCIETY'S SINHGAD COLLEGE OF ARTS AND COMMERCE",
+        "courses": {
+            "BCA": "1628910110"
+        }
+    },
+    "16290": {
+        "name": "SINHGAD COLLEGE OF COMMERCE",
+        "courses": {
+            "BCA": "1629010110"
+        }
+    },
+    "16291": {
+        "name": "NIVRUTTI BABAJI NAVALE COLLEGE OF COMMERCE AND SCIENCE",
+        "courses": {
+            "BCA": "1629110110"
+        }
+    },
+    "16299": {
+        "name": "PRIN DR SUDHAKARRAO JADHAVAR ARTS COMMERCE AND SCIENCE COLLEGE",
+        "courses": {
+            "BCA": "1629910110"
+        }
+    },
+    "16300": {
+        "name": "VISHWAKARMA COLLEGE OF ARTS COMMERCE AND SCIENCE",
+        "courses": {
+            "BCA": "1630010110"
+        }
+    },
+    "16303": {
+        "name": "SUBHARDRA EDUCATIONAL SOCIETY SNBP COLLEGE OF ARTS COMMERCE SCIENCE AND MANAGEMENT STUDIES",
+        "courses": {
+            "BCA": "1630310110"
+        }
+    },
+    "16325": {
+        "name": "BHARAT SHIKSHAN PRASARAK MANDAL JAIKRANTI COLLEGE OF COMPUTER SCIENCE AND MANAGEMENT STUDIES",
+        "courses": {
+            "BCA": "1632510110"
+        }
+    },
+    "16329": {
+        "name": "SWARAJ COLLEGE OF ARTS COMMERCE AND SCIENCE",
+        "courses": {
+            "BCA": "1632910110"
+        }
+    },
+    "16332": {
+        "name": "PDEAS ANNASAHEB MAGAR MAHAVIDYALAYA HADAPSAR",
+        "courses": {
+            "BCA": "1633210110"
+        }
+    },
+    "16333": {
+        "name": "SHARADCHANDRA PAWAR ARTS AND COMMERCE COLLEGE PUNE",
+        "courses": {
+            "BCA": "1633310110"
+        }
+    },
+    "16334": {
+        "name": "POONA COLLEGE OF ARTS SCIENCE AND COMMERCE",
+        "courses": {
+            "BCA": "1633410110U"
+        }
+    },
+    "16355": {
+        "name": "Audyogik Shikshan Mandal's Nextgen Technical Campus",
+        "courses": {
+            "BCA": "1635510110"
+        }
+    },
+    "16366": {
+        "name": "Trinity College of Arts Commerce and Science",
+        "courses": {
+            "BCA": "1636610110"
+        }
+    },
+    "16367": {
+        "name": "KPS Institute of Management and Technology",
+        "courses": {
+            "BCA": "1636710110"
+        }
+    },
+    "06038": {
+        "name": "SHIVAJI UNIVERSITY KOLHAPUR",
+        "courses": {
+            "BCA": "0603810110"
+        }
+    },
+    "06040": {
+        "name": "SADHANA COLLEGE OF COMMERCE GADHINGLAJ",
+        "courses": {
+            "BCA": "0604010110"
+        }
+    },
+    "06208": {
+        "name": "Deccan Education Society's Chintamanrao Institute of Management Development & Research, Sangli",
+        "courses": {
+            "BCA": "0620810110"
+        }
+    },
+    "06210": {
+        "name": "Rayat Shikshan Sanstha's Karmaveer Bhaurao Patil Institute of Management Studies & Research, Satara",
+        "courses": {
+            "BCA": "0621010110"
+        }
+    },
+    "06248": {
+        "name": "KFS - Krishna Institute of Computer Application & Management, Wathar",
+        "courses": {
+            "BCA": "0624810110"
+        }
+    },
+    "06650": {
+        "name": "Vishwakarma Dadasaheb Chavan Institute of Management and Research, Malwadi",
+        "courses": {
+            "BCA": "0665010110"
+        }
+    },
+    "16130": {
+        "name": "KARMAVEER HIRE ARTS SCIENCE COMMERCE AND EDUCATION COLLEGE",
+        "courses": {
+            "BCA": "1613010170U"
+        }
+    },
+    "16131": {
+        "name": "HON SHRI ANNASAHEB DANGE ARTS COMMERCE AND SCIENCE COLLEGE HATKANANGALE",
+        "courses": {
+            "BCA": "1613110170U"
+        }
+    },
+    "16133": {
+        "name": "DR GHALI COLLEGE GADHINGLAJ",
+        "courses": {
+            "BCA": "1613310170U"
+        }
+    },
+    "16134": {
+        "name": "ADARSH COLLEGE VITA",
+        "courses": {
+            "BCA": "1613410170U"
+        }
+    },
+    "16135": {
+        "name": "DEVCHAND COLLEGE ARJUNNAGAR",
+        "courses": {
+            "BCA": "1613510170U"
+        }
+    },
+    "16136": {
+        "name": "SHIVRAJ COLLEGE OF ARTS COMMERCE AND D S KADAM SCIENCE COLLEGE GADHINGLAJ",
+        "courses": {
+            "BCA": "1613610170U"
+        }
+    },
+    "16138": {
+        "name": "SAVITRIBAI PHULE MAHILA MAHAVIDYALAYA SATARA",
+        "courses": {
+            "BCA": "1613810150FU"
+        }
+    },
+    "16140": {
+        "name": "KRANTIAGRANI DR. G. D. BAPU LAD MAHAVIDYALAYA KUNDAL",
+        "courses": {
+            "BCA": "1614010170U"
+        }
+    },
+    "16141": {
+        "name": "DAHIWADI COLLEGE DAHIWADI",
+        "courses": {
+            "BCA": "1614110170U"
+        }
+    },
+    "16146": {
+        "name": "SHRIPATRAO KADAM MAHAVIDYALAYA SHIRWAL",
+        "courses": {
+            "BCA": "1614610170U"
+        }
+    },
+    "16147": {
+        "name": "R B MADKHOLKAR MAHAVIDYALAYA CHANDGAD",
+        "courses": {
+            "BCA": "1614710170U"
+        }
+    },
+    "16149": {
+        "name": "ARTS COMMERCE AND SCIENCE COLLEGE KOWAD",
+        "courses": {
+            "BCA": "1614910170U"
+        }
+    },
+    "16152": {
+        "name": "D R MANE MAHAVIDYALAYA KAGAL",
+        "courses": {
+            "BCA": "1615210170U"
+        }
+    },
+    "16153": {
+        "name": "MUDHOJI COLLEGE PHALTAN",
+        "courses": {
+            "BCA": "1615310170U"
+        }
+    },
+    "16154": {
+        "name": "D P BHOSALE COLLEGE KOREGAON",
+        "courses": {
+            "BCA": "1615410170U"
+        }
+    },
+    "16155": {
+        "name": "YASHWANTRAO CHAVAN WARANA MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "1615510170U"
+        }
+    },
+    "16158": {
+        "name": "KARMAVEER BHAURAO PATIL ISLAMPUR",
+        "courses": {
+            "BCA": "1615810110"
+        }
+    },
+    "16162": {
+        "name": "GANPATRAO ARWADE COLLEGE OF COMMERCE SANGLI",
+        "courses": {
+            "BCA": "1616210170U"
+        }
+    },
+    "16165": {
+        "name": "Loknete Prof. Sharad Patil Mahavidyalaya, Miraj",
+        "courses": {
+            "BCA": "1616510170U"
+        }
+    },
+    "16166": {
+        "name": "ARTS COMMERCE AND SCIENCE COLLEGE PALUS",
+        "courses": {
+            "BCA": "1616610170U"
+        }
+    },
+    "16169": {
+        "name": "SHRI SHIV SHAHU MAHAVIDYALAYA SARUD",
+        "courses": {
+            "BCA": "1616910170U"
+        }
+    },
+    "16171": {
+        "name": "SHRIMANT BABASAHEB DESHMUKH MAHAVIDYALAYA ATPADI",
+        "courses": {
+            "BCA": "1617110170U"
+        }
+    },
+    "16176": {
+        "name": "WARANA MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "1617610170U"
+        }
+    },
+    "16189": {
+        "name": "JANATA SHIKSHAN SANSTHA'S KISAN VEER MAHAVIDYALAY WAI SATARA",
+        "courses": {
+            "BCA": "1618910170U"
+        }
+    },
+    "16192": {
+        "name": "SHRI SHAHAJI CHHATRAPATI MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "1619210170U"
+        }
+    },
+    "16200": {
+        "name": "YASHWANTRAO CHAVAN MAHAVIDYALAYA, ISLAMPUR",
+        "courses": {
+            "BCA": "1620010110"
+        }
+    },
+    "16203": {
+        "name": "DATTAJIRAO KADAM ARTS SCIENCE AND COMMERCE COLLEGE ICHALKARANJI",
+        "courses": {
+            "BCA": "1620310110"
+        }
+    },
+    "16205": {
+        "name": "ARTS COMMERCE AND SCIENCE MAHILA MAHAVIDYALAYA TASGAON",
+        "courses": {
+            "BCA": "1620510150F"
+        }
+    },
+    "16209": {
+        "name": "SMT. KUSUMTAI RAJARAMBAPU PATIL KANYA MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "1620910150F"
+        }
+    },
+    "16212": {
+        "name": "BALASAHEB DESAI COLLEGE PATAN",
+        "courses": {
+            "BCA": "1621210110"
+        }
+    },
+    "16213": {
+        "name": "GOPAL KRISHNA GOKHALE COLLEGE",
+        "courses": {
+            "BCA": "1621310110"
+        }
+    },
+    "16214": {
+        "name": "DR PATANGRAO KADAM MAHAVIDYALYA RAMANANDNAGAR BURLI",
+        "courses": {
+            "BCA": "1621410110"
+        }
+    },
+    "16215": {
+        "name": "PADMABHUSHAN DR.VASANTRAODADA PATIL MAHAVIDYLAYA TASGAON",
+        "courses": {
+            "BCA": "1621510110"
+        }
+    },
+    "16217": {
+        "name": "SMT MATHUBAI GARWARE KANYA MAHAVIDYALYA SANGLI",
+        "courses": {
+            "BCA": "1621710150F"
+        }
+    },
+    "16224": {
+        "name": "RAJE RAMRAO MAHAVIDYALAY JATH",
+        "courses": {
+            "BCA": "1622410110"
+        }
+    },
+    "16225": {
+        "name": "SHRI PRINCE SHIVAJI MARATHA BOARDING HOUSE'S THE NEW COLLEGE KOLHAPUR",
+        "courses": {
+            "BCA": "1622510110"
+        }
+    },
+    "16228": {
+        "name": "YASHWANTRAO CHAVAN MAHAVIDHYALAYA HALKARNI",
+        "courses": {
+            "BCA": "1622810110"
+        }
+    },
+    "16242": {
+        "name": "JAYSINGPUR COLLEGE JAYSINGPUR",
+        "courses": {
+            "BCA": "1624210110"
+        }
+    },
+    "16251": {
+        "name": "BALWANT COLLEGE VITA",
+        "courses": {
+            "BCA": "1625110110"
+        }
+    },
+    "16256": {
+        "name": "JEEVAN PRABODHINI VITA'S SOU. SHOBHAKAKI BABAR KANYA MAHAVIDYALAYA, VITA",
+        "courses": {
+            "BCA": "1625610110"
+        }
+    },
+    "16262": {
+        "name": "SHRI R K PATIL ARTS COMMERCE AND SCIENCE COLLEGE SANKH",
+        "courses": {
+            "BCA": "1626210110"
+        }
+    },
+    "16267": {
+        "name": "SKE BCA COLLEGE",
+        "courses": {
+            "BCA": "1626710110"
+        }
+    },
+    "16353": {
+        "name": "Shivsamarth Institute of Management, Talmawale",
+        "courses": {
+            "BCA": "1635310110"
+        }
+    },
+    "02666": {
+        "name": "Mangaldeep College of Engineering",
+        "courses": {
+            "BCA": "0266610150F"
+        }
+    },
+    "02693": {
+        "name": "JEEVAN REKHA PRATISTHAN'S MAHILA BCA MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "0269310150F"
+        }
+    },
+    "03047": {
+        "name": "MAHARSHI KARVE MODEL COLLEGE FOR WOMEN",
+        "courses": {
+            "BCA": "0304710150FU"
+        }
+    },
+    "03607": {
+        "name": "DNYANKUNJ COLLEGE OF INFORMATION TECHNOLOGY AND MANAGEMENT",
+        "courses": {
+            "BCA": "0360710150F"
+        }
+    },
+    "03616": {
+        "name": "Maharshi Karve Mahila Mahavidyalay, Ratnagiri",
+        "courses": {
+            "BCA": "0361610150F"
+        }
+    },
+    "03636": {
+        "name": "REGAL COLLEGE OF TECHNOLOGY AND MANAGEMENT",
+        "courses": {
+            "BCA": "0363610150F"
+        }
+    },
+    "03637": {
+        "name": "REGAL COLLEGE OF TECHNOLOGY",
+        "courses": {
+            "BCA": "0363710150F"
+        }
+    },
+    "03640": {
+        "name": "REGAL COLLEGE OF COMPUTER APPLICATION KANKAVLI",
+        "courses": {
+            "BCA": "0364010150F"
+        }
+    },
+    "04016": {
+        "name": "SNDT WOMENS UNIVERSITY MUMBAI BALLARPUR CAMPUS MAHARSHI KARVE MAHILA SAKSHAMIKARAN DYNAN SANKUL",
+        "courses": {
+            "BCA": "0401610150F"
+        }
+    },
+    "04720": {
+        "name": "AAKAR COLLEGE OF MANAGEMENT FOR WOMEN, HINGNA",
+        "courses": {
+            "BCA": "0472010150F"
+        }
+    },
+    "05604": {
+        "name": "SHAHADA TALUKA EDUCATIONAL SOCIETY AND COOPRETIVE EDUCATIONAL SOCIETY LTD SENIOR ARTS MAHILA MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "0560410110F"
+        }
+    },
+    "05605": {
+        "name": "W.K.B.S. MANDAL'S ARTS AND COMMERCE COLLEGE FOR WOMEN DEOPUR DHULE",
+        "courses": {
+            "BCA": "0560510150F"
+        }
+    },
+    "05610": {
+        "name": "DR VARSHA PATIL WOMENS COLLEGE OF COMPUTER APPLICATION",
+        "courses": {
+            "BCA": "0561010150F"
+        }
+    },
+    "05612": {
+        "name": "BCA COLLEGE BHANSHIWARE",
+        "courses": {
+            "BCA": "0561210150F"
+        }
+    },
+    "05617": {
+        "name": "KAI. BAHUSAHEB HIRAY SAMARNIKA SAMITI TRUST'S INDIRA COLLEGE",
+        "courses": {
+            "BCA": "0561710150F"
+        }
+    },
+    "05623": {
+        "name": "KEN KENDRE COLLEGE OF TECHNOLOGY AND MANAGEMENT",
+        "courses": {
+            "BCA": "0562310150F"
+        }
+    },
+    "05635": {
+        "name": "DR S R AJMERA BCA COLLEGE FOR WOMEN",
+        "courses": {
+            "BCA": "0563510150F"
+        }
+    },
+    "06971": {
+        "name": "K.B. Joshi Institute of Information Technology, Pune",
+        "courses": {
+            "BCA": "0697110150F"
+        }
+    },
+    "16183": {
+        "name": "SHRI GUJARATI SEVA SAMAJ SANGLI SANCHALIT SMT CHAMPABEN BALCHAND SHAH MAHILA MAHAVIDYALAYA SANGLI",
+        "courses": {
+            "BCA": "1618310150FU"
+        }
+    },
+    "16194": {
+        "name": "SNDT ARTS AND COMMERCE COLLEGE FOR WOMEN",
+        "courses": {
+            "BCA": "1619410150FU"
+        }
+    },
+    "16218": {
+        "name": "SHAHID VIRPATNI LAXMI MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "1621810150F"
+        }
+    },
+    "16238": {
+        "name": "MAHARSHI KARVE MAHILA MAHAVIDYALAY SATARA",
+        "courses": {
+            "BCA": "1623810150F"
+        }
+    },
+    "16247": {
+        "name": "MAHARSHI KARVE MAHILA MAHAVIDYALAY WAI",
+        "courses": {
+            "BCA": "1624710150F"
+        }
+    },
+    "02034": {
+        "name": "NEW MODEL DEGREE COLLEGE",
+        "courses": {
+            "BCA": "0203410110U"
+        }
+    },
+    "02119": {
+        "name": "Shree Sharda Bhavan Education Society's Institute of Technology & Management, Nanded",
+        "courses": {
+            "BCA": "0211910110"
+        }
+    },
+    "02129": {
+        "name": "M.S. Bidve Engineering College, Latur",
+        "courses": {
+            "BCA": "0212910110"
+        }
+    },
+    "02635": {
+        "name": "Shri. Sambhaji College of Management & Technology, Degaon Road, Opp. Nadla Digras, Khadkut, Nanded",
+        "courses": {
+            "BCA": "0263510110"
+        }
+    },
+    "02637": {
+        "name": "Jijau Institute of Engineering Technology and Management, Khandgaon (Bendri), Taluka Naigaon, District Nanded",
+        "courses": {
+            "BCA": "0263710110"
+        }
+    },
+    "02667": {
+        "name": "DAYANAND COLLEGE OF COMMERCE LATUR",
+        "courses": {
+            "BCA": "0266710170U"
+        }
+    },
+    "02674": {
+        "name": "MAHARASHTRA MAHAVIDYALAYA NILANGA",
+        "courses": {
+            "BCA": "0267410170U"
+        }
+    },
+    "02675": {
+        "name": "MAHARASHTRA UDAYAGIRI MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "0267510170U"
+        }
+    },
+    "02676": {
+        "name": "LATE SOW KAMALTAI JAMKAR MAHILA MAHAVIDYALAYA PARBHANI",
+        "courses": {
+            "BCA": "0267610170FU"
+        }
+    },
+    "02677": {
+        "name": "SHRI SHIVAJI COLLEGE PARBHANI",
+        "courses": {
+            "BCA": "0267710170U"
+        }
+    },
+    "02678": {
+        "name": "MAHATMA GANDHI MAHAVIDYALAYA AHMEDPUR",
+        "courses": {
+            "BCA": "0267810170U"
+        }
+    },
+    "02679": {
+        "name": "SHARDA MAHAVIDYALAYA ARTS AND SCIENCE PARBHANI",
+        "courses": {
+            "BCA": "0267910170U"
+        }
+    },
+    "02680": {
+        "name": "MAHATMA BASWESHWAR MAHAVIDYALAYA LATUR",
+        "courses": {
+            "BCA": "0268010170U"
+        }
+    },
+    "02681": {
+        "name": "SANJIVANI MAHAVIDYALAYA CHAPOLI",
+        "courses": {
+            "BCA": "0268110170U"
+        }
+    },
+    "02684": {
+        "name": "SHIVAJI MAHAVIDYALAYA UDGIR",
+        "courses": {
+            "BCA": "0268410170U"
+        }
+    },
+    "02687": {
+        "name": "DNYANOPASAK SHIKSHAN MANDALS COLLEGE OF ARTS COMMERCE AND SCIENCE",
+        "courses": {
+            "BCA": "0268710170U"
+        }
+    },
+    "02691": {
+        "name": "NUTAN MAHAVIDYALAYA SELU",
+        "courses": {
+            "BCA": "0269110170U"
+        }
+    },
+    "02692": {
+        "name": "COLLEGE OF COMPUTER SCIENCE AND INFORMATION TECHNOLOGY",
+        "courses": {
+            "BCA": "0269210110"
+        }
+    },
+    "02694": {
+        "name": "JAY BHARAT COLLEGE OF MCA DAPKA TQ.NILANGA DIST LATUR",
+        "courses": {
+            "BCA": "0269410110"
+        }
+    },
+    "02703": {
+        "name": "DNYANSADHANA MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "0270310110"
+        }
+    },
+    "02710": {
+        "name": "GOVINDRAO PATIL PAUL POLYTECHNIC AND COMPUTER SCIENE COLLEGE, HADGAON",
+        "courses": {
+            "BCA": "0271010110"
+        }
+    },
+    "02713": {
+        "name": "SMT.SHAKUNTALABAI BORDIKAR BCA COLLEGE JINTUR",
+        "courses": {
+            "BCA": "0271310110"
+        }
+    },
+    "02715": {
+        "name": "GODAVARI COLLEGE OF COMPUTER SCIENCE AND INFORMATION TECHNOLOGY KOLPA LATUR",
+        "courses": {
+            "BCA": "0271510110"
+        }
+    },
+    "02717": {
+        "name": "NANDIGRAM INSTITUTE OF INFORMATION TECHNOLOGY",
+        "courses": {
+            "BCA": "0271710110"
+        }
+    },
+    "02718": {
+        "name": "MASTER DEENANATH MANGESHKAR MAHAVIDYALAYA",
+        "courses": {
+            "BCA": "0271810110"
+        }
+    },
+    "02719": {
+        "name": "MAHATMA PHULE BCA COLLEGE PARBHANI 265",
+        "courses": {
+            "BCA": "0271910110"
+        }
+    },
+    "02724": {
+        "name": "CHATRAPATI SAMBHJI MAHARAJ COLLEGE MAHUR",
+        "courses": {
+            "BCA": "0272410110"
+        }
+    },
+    "02731": {
+        "name": "SHIVNERI MAHAVIDYALAYA PALAM",
+        "courses": {
+            "BCA": "0273110110"
+        }
+    },
+    "02734": {
+        "name": "SWAMI VIVEKANAND MAHAVIDYALAYA UDGIR",
+        "courses": {
+            "BCA": "0273410110"
+        }
+    },
+    "02735": {
+        "name": "RAJIV GANDHI COLLEGE OF COMPUTER SCIENCE AND MANAGEMENT",
+        "courses": {
+            "BCA": "0273510110"
+        }
+    },
+    "02736": {
+        "name": "MGMS COLLEGE OF COMPUTER SCIENCE AND IT",
+        "courses": {
+            "BCA": "0273610110"
+        }
+    },
+    "02737": {
+        "name": "MODERN COLLEGE OF COMPUTER SCIENCE AND INFORMATION TECHNOLOGY",
+        "courses": {
+            "BCA": "0273710110"
+        }
+    },
+    "02746": {
+        "name": "SINDHU COLLEGE OF IT AND SCIENCE DEGLOOR",
+        "courses": {
+            "BCA": "0274610110"
+        }
+    },
+    "02748": {
+        "name": "YUVAK PRATISHTHANS MIT COLLEGE OF COMPUTER SCI AND IT VASMAT",
+        "courses": {
+            "BCA": "0274810110"
+        }
+    },
+    "02749": {
+        "name": "VISHWABHARTI MAHAVIDYALAYA NANDED",
+        "courses": {
+            "BCA": "0274910110"
+        }
+    },
+    "02750": {
+        "name": "VASANT KALE COLLEGE OF COMPUTATIONAL AND MANAGEMENT SCIENCE",
+        "courses": {
+            "BCA": "0275010110"
+        }
+    },
+    "02773": {
+        "name": "Sumanbai Bengal College of BCA",
+        "courses": {
+            "BCA": "0277310110"
+        }
+    },
+    "02782": {
+        "name": "Vishweshwarayya Institute of Management and Technology",
+        "courses": {
+            "BCA": "0278210110"
+        }
+    }
+}

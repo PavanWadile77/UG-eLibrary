@@ -3,6 +3,9 @@ import { collection, query, where, getDocs, limit, orderBy } from 'firebase/fire
 import { db, isFirebaseDemo } from '../firebase';
 import { Search, Loader2, ChevronDown } from 'lucide-react';
 import { maharashtraColleges } from '../data/maharashtra_dte_colleges';
+import { pharmacyColleges } from '../data/pharmacyColleges';
+import { polytechnicColleges } from '../data/polytechnicColleges';
+import { bcaColleges } from '../data/bcaColleges';
 
 export interface College {
   id?: string;
@@ -19,9 +22,10 @@ interface SearchableCollegeDropdownProps {
   value: string; // The dteCode of the selected college
   onChange: (college: College | null) => void;
   error?: string;
+  educationCategory?: 'Engineering' | 'Pharmacy' | 'Polytechnic' | 'B.Sc. Nursing' | 'BCA';
 }
 
-export default function SearchableCollegeDropdown({ value, onChange, error }: SearchableCollegeDropdownProps) {
+export default function SearchableCollegeDropdown({ value, onChange, error, educationCategory = 'Engineering' }: SearchableCollegeDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [results, setResults] = useState<College[]>([]);
@@ -67,8 +71,19 @@ export default function SearchableCollegeDropdown({ value, onChange, error }: Se
             console.error('Failed to load selected college from Firestore, trying fallback', err);
           }
           
-          const found = maharashtraColleges.find(c => String(c.dteCode) === String(value));
-          if (found) setSelectedCollege(found);
+          if (educationCategory === 'Pharmacy') {
+            const found = pharmacyColleges.find(c => String(c.dteCode) === String(value));
+            if (found) setSelectedCollege(found as College);
+          } else if (educationCategory === 'Polytechnic') {
+            const found = polytechnicColleges.find(c => String(c.dteCode) === String(value));
+            if (found) setSelectedCollege(found as College);
+          } else if (educationCategory === 'BCA') {
+            const found = bcaColleges.find(c => String(c.dteCode) === String(value));
+            if (found) setSelectedCollege(found as College);
+          } else {
+            const found = maharashtraColleges.find(c => String(c.dteCode) === String(value));
+            if (found) setSelectedCollege(found as College);
+          }
         }
       }
     };
@@ -142,16 +157,21 @@ export default function SearchableCollegeDropdown({ value, onChange, error }: Se
           }
         }
 
-        // 3. Fallback to maharashtraColleges master dataset
+        // 3. Fallback to master dataset
         if (list.length === 0) {
-          source = 'Master Dataset (maharashtraColleges)';
-          total = maharashtraColleges.length;
-          list = maharashtraColleges.filter(c => {
+          const masterList = 
+            educationCategory === 'Pharmacy' ? pharmacyColleges : 
+            educationCategory === 'Polytechnic' ? polytechnicColleges : 
+            educationCategory === 'BCA' ? bcaColleges : 
+            maharashtraColleges;
+          source = 'Master Dataset';
+          total = masterList.length;
+          list = masterList.filter(c => {
             if (!c) return false;
             const nMatch = c.name ? c.name.toLowerCase().includes(lowerTerm) : false;
             const dMatch = c.dteCode ? String(c.dteCode).includes(searchTerm) : false;
             return nMatch || dMatch;
-          }).slice(0, displayLimit);
+          }).slice(0, displayLimit) as College[];
         }
 
         setResults(list);
@@ -175,42 +195,42 @@ export default function SearchableCollegeDropdown({ value, onChange, error }: Se
   return (
     <div className="relative w-full" ref={dropdownRef}>
       <div 
-        className={`w-full flex items-center justify-between rounded-xl border ${error ? 'border-red-300 bg-red-50' : 'border-slate-200 bg-white'} px-4 py-3 text-sm shadow-sm cursor-pointer hover:border-blue-400 transition-colors`}
+        className={`w-full flex items-center justify-between rounded-[16px] border-[1.5px] ${error ? 'border-red-300 bg-red-50' : 'border-[#E2E8F0] bg-white'} px-4 lg:px-5 py-3.5 lg:py-4 text-[15px] lg:text-[16px] shadow-sm cursor-pointer hover:border-[#2563EB]/40 focus-within:border-[#2563EB] focus-within:ring-4 focus-within:ring-[#2563EB]/10 transition-all duration-200`}
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className={selectedCollege ? 'text-slate-800 font-medium truncate' : 'text-slate-400'}>
+        <span className={selectedCollege ? 'text-slate-900 font-bold truncate' : 'text-slate-500 font-medium'}>
           {selectedCollege ? `${selectedCollege.name} (${selectedCollege.dteCode})` : 'Search or select a college...'}
         </span>
-        <ChevronDown className="h-4 w-4 text-slate-400 ml-2 flex-shrink-0" />
+        <ChevronDown className="h-5 w-5 text-slate-400 ml-2 flex-shrink-0" />
       </div>
       
       {error && <p className="text-xs text-red-500 mt-1 font-medium">{error}</p>}
 
-
-
       {isOpen && (
-        <div className="absolute z-50 mt-2 w-full rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden">
-          <div className="p-2 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
-            <Search className="h-4 w-4 text-slate-400" />
+        <div className="absolute z-50 mt-2 w-full rounded-[16px] border border-[#E2E8F0] bg-white shadow-[0_12px_40px_rgba(15,23,42,0.12)] overflow-hidden">
+          <div className="p-3 border-b border-slate-100 bg-slate-50 flex items-center gap-2 lg:gap-3">
+            <Search className="h-4 w-4 lg:h-5 lg:w-5 text-slate-400 ml-1 shrink-0" />
             <input
               type="text"
               autoFocus
-              className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
+              className="w-full bg-transparent text-[14px] lg:text-[15px] outline-none placeholder:text-slate-400 text-slate-800 font-medium"
               placeholder="Type DTE Code or College Name..."
               value={searchTerm}
               onChange={handleSearchChange}
             />
-            {loading && <Loader2 className="h-4 w-4 text-blue-500 animate-spin" />}
+            {loading && <Loader2 className="h-4 w-4 lg:h-5 lg:w-5 text-[#2563EB] animate-spin mr-1 shrink-0" />}
           </div>
           
-          <ul className="max-h-60 overflow-y-auto py-1" onScroll={handleScroll}>
+          <ul className="max-h-48 lg:max-h-60 overflow-y-auto py-1" onScroll={handleScroll}>
             {results.length === 0 && !loading ? (
-              <li className="px-4 py-3 text-sm text-slate-500 text-center">No colleges found.</li>
+              <li className="px-4 py-3 text-[13px] lg:text-sm text-slate-500 text-center">
+                No colleges found.
+              </li>
             ) : (
               results.map((col) => (
                 <li 
                   key={col.dteCode}
-                  className="px-4 py-2.5 hover:bg-blue-50 cursor-pointer text-sm border-b border-slate-50 last:border-0"
+                  className="px-3 lg:px-4 py-2.5 hover:bg-blue-50 cursor-pointer text-[13px] lg:text-sm border-b border-slate-50 last:border-0"
                   onClick={() => {
                     setSelectedCollege(col);
                     onChange(col);
@@ -218,10 +238,10 @@ export default function SearchableCollegeDropdown({ value, onChange, error }: Se
                     setSearchTerm('');
                   }}
                 >
-                  <div className="font-semibold text-slate-800">{col.name}</div>
-                  <div className="text-xs text-slate-500 flex gap-2 mt-0.5">
+                  <div className="font-semibold text-slate-800 leading-tight lg:leading-normal">{col.name}</div>
+                  <div className="text-[11px] lg:text-xs text-slate-500 flex flex-wrap gap-1.5 lg:gap-2 mt-1 lg:mt-0.5">
                     <span className="font-medium text-blue-600 bg-blue-100/50 px-1.5 py-0.5 rounded">DTE: {col.dteCode}</span>
-                    {col.district && <span>{col.district}</span>}
+                    {col.district && <span className="py-0.5">{col.district}</span>}
                   </div>
                 </li>
               ))

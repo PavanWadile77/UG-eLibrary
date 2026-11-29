@@ -1,53 +1,107 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Functions for role checking
+    
+    // Helper functions
     function isAuthenticated() {
       return request.auth != null;
     }
     
-    function isAdmin() {
-      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
     
-    function isTeacher() {
-      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+    function getUserRole() {
+      return getUserData().role;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && (getUserRole() == 'admin');
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
     }
 
-    // Users Collection
+    // --- COLLECTION RULES ---
+
+    // Users collection (Students and Admins)
     match /users/{userId} {
       allow read: if isAuthenticated();
-      // User can create and update their own profile, but cannot assign 'admin' role
-      allow create, update: if (request.auth.uid == userId && request.resource.data.role != 'admin') || isAdmin();
+      allow create: if isAuthenticated() && isOwner(userId);
+      allow update: if isAuthenticated() && (isOwner(userId) || isAdmin());
       allow delete: if isAdmin();
     }
 
-    // Resources Collection
-    match /resources/{resourceId} {
-      allow read: if isAuthenticated();
-      // Teachers can upload, but initially it must be pending
-      allow create: if isTeacher() || isAdmin();
-      allow update, delete: if isAdmin() || (isTeacher() && resource.data.uploadedBy == request.auth.uid);
-    }
-
-    // Notifications Collection
-    match /notifications/{notifId} {
-      allow read: if isAuthenticated();
-      allow create, update, delete: if isAdmin();
-    }
-
-    // Subjects Collection
-    match /subjects/{subjectId} {
-      allow read: if isAuthenticated();
-      allow create, update, delete: if isTeacher() || isAdmin();
-    }
-
-    // System Settings / Colleges / Branches
-    match /{collection}/{document=**} {
+    // Colleges (DTE Codes)
+    match /colleges/{collegeId} {
       allow read: if isAuthenticated();
       allow write: if isAdmin();
+    }
+
+    // Branches
+    match /branches/{branchId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Years
+    match /years/{yearId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Subjects
+    match /subjects/{subjectId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+    }
+
+    // Resources
+    match /resources/{resourceId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+    }
+
+    // Folders (Unlimited nesting system)
+    match /folders/{folderId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+    }
+
+    // Files (Notes, Books, PDFs, Videos, Audio)
+    match /files/{fileId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+    }
+
+    // History System (Automatically stored student logs)
+    match /history/{historyId} {
+      allow read, write: if isAuthenticated() && (request.resource.data.userId == request.auth.uid || resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // Bookmarks System
+    match /bookmarks/{bookmarkId} {
+      allow read, write: if isAuthenticated() && (request.resource.data.userId == request.auth.uid || resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // Downloads Log System
+    match /downloads/{downloadId} {
+      allow read, write: if isAuthenticated() && (request.resource.data.userId == request.auth.uid || resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read: if isAuthenticated();
+      allow create, delete: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+      allow update: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher') || 
+                   (isAuthenticated() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deletedBy', 'isRead', 'readAt']));
+    }
+
+    // Analytics
+    match /analytics/{analyticsId} {
+      allow read: if isAdmin();
+      allow write: if isAuthenticated();
     }
   }
 }

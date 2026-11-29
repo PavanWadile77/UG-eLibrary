@@ -3,6 +3,7 @@ import { collection, getDocs, doc, setDoc, deleteDoc, query, where } from 'fireb
 import { db, auth, isFirebaseDemo } from '../firebase';
 import Header from '../components/Header';
 import { Folder, FolderPlus, FileText, Upload, Trash2, ChevronRight, Loader2, Film, Volume2, Archive, Image } from 'lucide-react';
+import { getBranchDisplayInfo } from '../utils/branchUtils';
 
 interface College {
   id: string;
@@ -107,10 +108,11 @@ export default function ContentManagement() {
           if (colList.length > 0) setSelectedDte(colList[0].dteCode);
 
           const brsStored = localStorage.getItem('demo_branches');
-          const branchList: Branch[] = brsStored ? JSON.parse(brsStored) : [
+          let branchList: Branch[] = brsStored ? JSON.parse(brsStored) : [
             { id: 'cse', name: 'Computer Engineering' },
             { id: 'it', name: 'Information Technology' }
           ];
+          branchList = branchList.sort((a, b) => getBranchDisplayInfo(a.name).rank - getBranchDisplayInfo(b.name).rank);
           setBranches(branchList);
           if (branchList.length > 0) setSelectedBranch(branchList[0].name);
         } else {
@@ -120,7 +122,8 @@ export default function ContentManagement() {
           if (colList.length > 0) setSelectedDte(colList[0].dteCode);
 
           const branchesSnap = await getDocs(collection(db, 'branches'));
-          const branchList: Branch[] = branchesSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() } as Branch));
+          let branchList: Branch[] = branchesSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() } as Branch));
+          branchList = branchList.sort((a, b) => getBranchDisplayInfo(a.name).rank - getBranchDisplayInfo(b.name).rank);
           setBranches(branchList);
           if (branchList.length > 0) setSelectedBranch(branchList[0].name);
         }

@@ -54,19 +54,25 @@ service cloud.firestore {
     // Subjects
     match /subjects/{subjectId} {
       allow read: if isAuthenticated();
-      allow write: if isAdmin();
+      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+    }
+
+    // Resources
+    match /resources/{resourceId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
     }
 
     // Folders (Unlimited nesting system)
     match /folders/{folderId} {
       allow read: if isAuthenticated();
-      allow write: if isAdmin();
+      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
     }
 
     // Files (Notes, Books, PDFs, Videos, Audio)
     match /files/{fileId} {
       allow read: if isAuthenticated();
-      allow write: if isAdmin();
+      allow write: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
     }
 
     // History System (Automatically stored student logs)
@@ -87,7 +93,9 @@ service cloud.firestore {
     // Notifications
     match /notifications/{notificationId} {
       allow read: if isAuthenticated();
-      allow write: if isAdmin();
+      allow create, delete: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher');
+      allow update: if isAdmin() || (isAuthenticated() && getUserRole() == 'teacher') || 
+                   (isAuthenticated() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deletedBy', 'isRead', 'readAt']));
     }
 
     // Analytics

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { collection, query, where, getDocs, updateDoc, doc, increment } from 'firebase/firestore';
 import { db, isFirebaseDemo, auth } from '../firebase';
 import Header from '../components/Header';
-import { RESOURCE_CATEGORIES } from '../constants';
+import { RESOURCE_CATEGORIES, POLYTECHNIC_SEMESTERS } from '../constants';
 import { Search, BookOpen, Download, Bookmark, Eye, Filter, PlayCircle, FileText, ChevronDown, User, Clock, Library } from 'lucide-react';
 
 export default function StudentLibrary() {
@@ -154,7 +154,11 @@ export default function StudentLibrary() {
                 onChange={e => setSemesterFilter(e.target.value)}
                 className="w-full h-[56px] appearance-none bg-white hover:bg-slate-50 focus:bg-white border border-slate-200/80 rounded-[16px] px-5 outline-none focus:border-[#2563EB] focus:ring-[4px] focus:ring-[#2563EB]/15 font-bold text-[15px] text-slate-700 transition-all duration-300 shadow-sm cursor-pointer"
               >
-                {[1, 2, 3, 4, 5, 6, 7, 8].map(s => <option key={s} value={`Sem ${s}`}>Semester {s}</option>)}
+                {userProfile?.educationCategory === 'Polytechnic' ? (
+                  POLYTECHNIC_SEMESTERS.map((s, i) => <option key={i+1} value={`Sem ${i+1}`}>{s}</option>)
+                ) : (
+                  [1, 2, 3, 4, 5, 6, 7, 8].map(s => <option key={s} value={`Sem ${s}`}>Semester {s}</option>)
+                )}
               </select>
               <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-slate-400 pointer-events-none group-focus-within:text-[#2563EB] transition-colors" />
             </div>

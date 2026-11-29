@@ -4,9 +4,12 @@ import { db, isFirebaseDemo, auth } from '../firebase';
 import Header from '../components/Header';
 import { User, School, Target, Save, CheckCircle2, AlertCircle, Moon, Bell, Settings } from 'lucide-react';
 import SearchableCollegeDropdown, { College } from '../components/SearchableCollegeDropdown';
+import { DEFAULT_BRANCHES, processBranches, getCollegeBranches, getPharmacyBranches, getPolytechnicBranches, getBCABranches } from '../utils/branchUtils';
+import { POLYTECHNIC_SEMESTERS } from '../constants';
 
 export default function ProfileSettings() {
   const [loading, setLoading] = useState(false);
+  const [saveSuccessState, setSaveSuccessState] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [profile, setProfile] = useState<any>(null);
@@ -18,7 +21,7 @@ export default function ProfileSettings() {
   const [selectedCollege, setSelectedCollege] = useState<College | null>(null);
   const [branch, setBranch] = useState('');
   const [semester, setSemester] = useState('');
-  const [examInterests, setExamInterests] = useState<string[]>([]);
+  const [educationCategory, setEducationCategory] = useState<'Engineering' | 'Pharmacy' | 'Polytechnic' | 'B.Sc. Nursing' | 'BCA'>('Engineering');
   
   // UI toggles
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('theme') === 'dark');
@@ -35,14 +38,6 @@ export default function ProfileSettings() {
       localStorage.setItem('theme', 'light');
     }
   };
-
-  const defaultBranches = [
-    'Computer Engineering', 'Information Technology', 'AI & DS', 'AI & ML',
-    'Mechanical Engineering', 'Civil Engineering', 'Electrical Engineering',
-    'Electronics & Telecommunication', 'Chemical Engineering', 'Pharmacy', 
-    'Computer Science and Engineering', 'Electronics and Computer Engineering', 'Data Science', 'Other'
-  ];
-  const competitiveExamsList = ['UPSC', 'MPSC', 'SSC', 'Banking', 'Railway', 'Defence'];
 
   useEffect(() => {
     async function loadData() {
@@ -63,7 +58,8 @@ export default function ProfileSettings() {
           setName(p.name || '');
           setBranch(p.branch || '');
           setSemester(p.semester || 'Sem 1');
-          setExamInterests(p.competitiveInterests || []);
+          setEducationCategory(p.educationCategory || 'Engineering');
+          setEmailNotifs(p.notificationsEnabled !== false);
         
         // Setup initial selected college if exists
         if (p.dteCode && p.collegeName) {
@@ -93,7 +89,8 @@ export default function ProfileSettings() {
         dteCode: selectedCollege ? selectedCollege.dteCode : profile.dteCode,
         branch,
         semester,
-        competitiveInterests: examInterests
+        educationCategory,
+        notificationsEnabled: emailNotifs
       };
 
       const nameChanged = name.trim() !== profile.name;
@@ -132,30 +129,42 @@ export default function ProfileSettings() {
         }
       }
       
-      const collegeChanged = selectedCollege && selectedCollege.dteCode !== profile.dteCode;
-      if (collegeChanged) {
-        setSuccess('College updated successfully');
-      } else {
-        setSuccess('Profile updated successfully');
-      }
+      setProfile({ ...profile, ...updatedData });
+      
+      // Dispatch custom event to globally update Header and Sidebar immediately
+      window.dispatchEvent(new CustomEvent('profileUpdated', { detail: { ...profile, ...updatedData } }));
+
+      setSuccess('Profile updated successfully.');
+      setSaveSuccessState(true);
+      setLoading(false);
+
+      setTimeout(() => {
+        setSaveSuccessState(false);
+      }, 1500);
+
+      setTimeout(() => {
+        setSuccess('');
+      }, 3000);
+
     } catch (err: any) {
       setError(err.message || 'Failed to update profile.');
-    } finally {
       setLoading(false);
     }
   };
 
-  const toggleExam = (exam: string) => {
-    setExamInterests(prev => 
-      prev.includes(exam) ? prev.filter(e => e !== exam) : [...prev, exam]
-    );
-  };
-
   if (!profile) return <div className="p-8 font-sans font-medium text-slate-500">Loading Profile...</div>;
 
-  const availableBranches = selectedCollege && selectedCollege.branches
-    ? selectedCollege.branches.split(/[,|]/).map(b => b.trim()).filter(Boolean)
-    : defaultBranches;
+  const availableBranches = selectedCollege
+    ? (educationCategory === 'Pharmacy' 
+        ? getPharmacyBranches(selectedCollege.dteCode).map(b => b.name)
+        : (educationCategory === 'Polytechnic' 
+            ? getPolytechnicBranches(selectedCollege.dteCode).map(b => b.branchName) 
+            : (educationCategory === 'BCA' 
+                ? getBCABranches(selectedCollege.dteCode).map(b => b.name)
+                : getCollegeBranches(selectedCollege.dteCode))))
+    : [];
+    
+  const sortedBranches = processBranches(availableBranches);
 
   return (
     <div className="flex-1 min-h-screen bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF] dark:from-slate-900 dark:to-slate-950 transition-colors font-sans selection:bg-blue-100 relative overflow-hidden">
@@ -171,7 +180,7 @@ export default function ProfileSettings() {
         <h1 className="text-[34px] font-bold text-slate-900 dark:text-white tracking-tight mb-2">Profile Settings</h1>
         
         {/* Core Profile Info Header */}
-        <div className="bg-white dark:bg-slate-800 rounded-[24px] border border-[#E5E7EB] dark:border-slate-700 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-8 flex flex-col md:flex-row items-center gap-8 transition-all">
+        <div className="bg-white dark:bg-slate-800 rounded-[24px] border border-[#E5E7EB] dark:border-slate-700 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 md:gap-8 transition-all">
           
           <div className="h-[90px] w-[90px] rounded-full bg-gradient-to-tr from-blue-500 to-indigo-600 shadow-[0_0_24px_rgba(59,130,246,0.3)] flex items-center justify-center text-white ring-4 ring-white dark:ring-slate-800">
             <User className="h-10 w-10" />
@@ -201,12 +210,12 @@ export default function ProfileSettings() {
         <form onSubmit={handleSave} className="space-y-8">
           
           {/* Personal Information Section */}
-          <div className="bg-white dark:bg-slate-800 rounded-[22px] border border-[#E5E7EB] dark:border-slate-700 shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-8">
-            <div className="flex items-center gap-4 mb-8 pb-6 border-b border-slate-100 dark:border-slate-700">
-              <div className="w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                <User className="h-6 w-6" />
+          <div className="bg-white dark:bg-slate-800 rounded-[22px] border border-[#E5E7EB] dark:border-slate-700 shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-6 md:p-8">
+            <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8 pb-5 md:pb-6 border-b border-slate-100 dark:border-slate-700">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                <User className="h-5 w-5 md:h-6 md:w-6" />
               </div>
-              <h3 className="text-[24px] font-semibold text-slate-800 dark:text-white">Personal Information</h3>
+              <h3 className="text-[20px] md:text-[24px] font-semibold text-slate-800 dark:text-white">Personal Information</h3>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -239,24 +248,53 @@ export default function ProfileSettings() {
           </div>
 
           {/* Academic Information Section */}
-          <div className="bg-white dark:bg-slate-800 rounded-[22px] border border-[#E5E7EB] dark:border-slate-700 shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-8">
-            <div className="flex items-center gap-4 mb-8 pb-6 border-b border-slate-100 dark:border-slate-700">
-              <div className="w-12 h-12 rounded-full bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                <School className="h-6 w-6" />
+          <div className="bg-white dark:bg-slate-800 rounded-[22px] border border-[#E5E7EB] dark:border-slate-700 shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-6 md:p-8">
+            <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8 pb-5 md:pb-6 border-b border-slate-100 dark:border-slate-700">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <School className="h-5 w-5 md:h-6 md:w-6" />
               </div>
-              <h3 className="text-[24px] font-semibold text-slate-800 dark:text-white">Academic Information</h3>
+              <h3 className="text-[20px] md:text-[24px] font-semibold text-slate-800 dark:text-white">Academic Information</h3>
             </div>
             
             <div className="grid grid-cols-1 gap-8">
-              <div className="relative z-50">
+              <div className="relative z-50 group">
+                <label className="block text-[15px] font-medium text-[#6B7280] dark:text-slate-400 mb-2">Education Category</label>
+                <select
+                  value={educationCategory}
+                  onChange={(e) => {
+                    setEducationCategory(e.target.value as any);
+                    setSelectedCollege(null);
+                    setBranch('');
+                  }}
+                  className="w-full h-[56px] border border-[#E5E7EB] dark:border-slate-600 bg-white dark:bg-slate-800 dark:text-white rounded-[16px] px-4 text-[16px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-medium hover:border-slate-300 dark:hover:border-slate-500 shadow-sm appearance-none cursor-pointer"
+                >
+                  <option value="Engineering">Engineering / B.Tech</option>
+                  <option value="Pharmacy">Pharmacy</option>
+                  <option value="Polytechnic">Polytechnic / Diploma</option>
+                  <option value="B.Sc. Nursing">B.Sc. Nursing</option>
+                  <option value="BCA">BCA</option>
+                </select>
+                <div className="pointer-events-none absolute inset-y-0 right-4 top-8 flex items-center text-slate-400">
+                  <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+                </div>
+              </div>
+
+              <div className="relative z-40">
                 <label className="block text-[15px] font-medium text-[#6B7280] dark:text-slate-400 mb-2">College / Institute</label>
                 <div className="dark:text-slate-800 font-medium">
                   <SearchableCollegeDropdown
                     value={selectedCollege ? selectedCollege.dteCode : ''}
+                    educationCategory={educationCategory}
                     onChange={(c) => {
                       setSelectedCollege(c);
-                      if (c?.branches) {
-                        const bList = c.branches.split(/[,|]/).map(x => x.trim()).filter(Boolean);
+                      if (c) {
+                        const bList = educationCategory === 'Pharmacy'
+                          ? getPharmacyBranches(c.dteCode).map(b => b.name)
+                          : educationCategory === 'Polytechnic'
+                          ? getPolytechnicBranches(c.dteCode).map(b => b.branchName)
+                          : educationCategory === 'BCA'
+                          ? getBCABranches(c.dteCode).map(b => b.name)
+                          : getCollegeBranches(c.dteCode);
                         if (!bList.includes(branch)) {
                           setBranch('');
                         }
@@ -274,7 +312,13 @@ export default function ProfileSettings() {
                   className="w-full h-[56px] border border-[#E5E7EB] dark:border-slate-600 bg-white dark:bg-slate-800 dark:text-white rounded-[16px] px-4 text-[16px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-medium hover:border-slate-300 dark:hover:border-slate-500 shadow-sm appearance-none cursor-pointer"
                 >
                   <option value="" disabled>Select Branch</option>
-                  {availableBranches.map(b => <option key={b} value={b}>{b}</option>)}
+                  {educationCategory === 'Polytechnic' ? (
+                    <option value="" disabled>No Polytechnic college data available yet.</option>
+                  ) : sortedBranches.length === 0 ? (
+                    <option value="" disabled>No branch data available for this college.</option>
+                  ) : (
+                    sortedBranches.map(b => <option key={b.original} value={b.original}>{b.name}</option>)
+                  )}
                 </select>
                 <div className="pointer-events-none absolute inset-y-0 right-4 top-8 flex items-center text-slate-400">
                   <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
@@ -289,7 +333,11 @@ export default function ProfileSettings() {
                   className="w-full h-[56px] border border-[#E5E7EB] dark:border-slate-600 bg-white dark:bg-slate-800 dark:text-white rounded-[16px] px-4 text-[16px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-medium hover:border-slate-300 dark:hover:border-slate-500 shadow-sm appearance-none cursor-pointer"
                 >
                   <option value="" disabled>Select Semester</option>
-                  {[1, 2, 3, 4, 5, 6, 7, 8].map(s => <option key={s} value={`Sem ${s}`}>Semester {s}</option>)}
+                  {educationCategory === 'Polytechnic' ? (
+                    POLYTECHNIC_SEMESTERS.map((s, i) => <option key={i+1} value={`Sem ${i+1}`}>{s}</option>)
+                  ) : (
+                    [1, 2, 3, 4, 5, 6, 7, 8].map(s => <option key={s} value={`Sem ${s}`}>Semester {s}</option>)
+                  )}
                 </select>
                 <div className="pointer-events-none absolute inset-y-0 right-4 top-8 flex items-center text-slate-400">
                   <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
@@ -298,57 +346,40 @@ export default function ProfileSettings() {
             </div>
           </div>
 
-          {/* Exam Interests Section */}
-          <div className="bg-white dark:bg-slate-800 rounded-[22px] border border-[#E5E7EB] dark:border-slate-700 shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-8">
-            <div className="flex items-center gap-4 mb-8 pb-6 border-b border-slate-100 dark:border-slate-700">
-              <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-900/30 flex items-center justify-center text-rose-600 dark:text-rose-400">
-                <Target className="h-6 w-6" />
-              </div>
-              <h3 className="text-[24px] font-semibold text-slate-800 dark:text-white">Competitive Exam Interests</h3>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {competitiveExamsList.map(exam => {
-                const isSelected = examInterests.includes(exam);
-                return (
-                  <button
-                    key={exam}
-                    type="button"
-                    onClick={() => toggleExam(exam)}
-                    className={`h-[56px] rounded-[16px] border text-[15px] font-semibold transition-all duration-300 shadow-sm ${
-                      isSelected 
-                        ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 shadow-blue-500/10' 
-                        : 'border-[#E5E7EB] dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-slate-300'
-                    }`}
-                  >
-                    {exam}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Save Action */}
           <div className="flex justify-end pt-4">
             <button
               type="submit"
-              disabled={loading}
-              className="w-full md:w-auto h-[56px] px-10 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-[16px] rounded-[16px] shadow-[0_8px_20px_rgba(37,99,235,0.2)] hover:shadow-[0_12px_24px_rgba(37,99,235,0.3)] hover:-translate-y-0.5 transition-all disabled:opacity-50 flex justify-center items-center gap-3 relative overflow-hidden"
+              disabled={loading || saveSuccessState}
+              className={`w-full md:w-auto h-[56px] px-10 font-bold text-[16px] rounded-[16px] transition-all duration-300 disabled:opacity-80 flex justify-center items-center gap-3 relative overflow-hidden ${
+                saveSuccessState
+                  ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-[0_8px_20px_rgba(16,185,129,0.25)] scale-[1.02]'
+                  : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_8px_20px_rgba(37,99,235,0.2)] hover:shadow-[0_12px_24px_rgba(37,99,235,0.3)] hover:-translate-y-0.5'
+              }`}
             >
               <div className="absolute inset-0 bg-white/20 hover:bg-transparent transition-colors opacity-0 hover:opacity-100"></div>
-              <Save className="h-5 w-5" /> 
-              <span>Save Changes</span>
+              {saveSuccessState ? (
+                <>
+                  <CheckCircle2 className="h-5 w-5 animate-in zoom-in duration-300" />
+                  <span className="animate-in fade-in slide-in-from-bottom-2 duration-300">Saved Successfully</span>
+                </>
+              ) : (
+                <>
+                  <Save className="h-5 w-5 animate-in zoom-in duration-300" />
+                  <span className="animate-in fade-in slide-in-from-bottom-2 duration-300">Save Changes</span>
+                </>
+              )}
             </button>
           </div>
         </form>
 
         {/* Preferences Section */}
-        <div className="bg-white dark:bg-slate-800 rounded-[22px] border border-[#E5E7EB] dark:border-slate-700 shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-8">
-          <div className="flex items-center gap-4 mb-8 pb-6 border-b border-slate-100 dark:border-slate-700">
-            <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300">
-              <Settings className="h-6 w-6" />
+        <div className="bg-white dark:bg-slate-800 rounded-[22px] border border-[#E5E7EB] dark:border-slate-700 shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-6 md:p-8">
+          <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8 pb-5 md:pb-6 border-b border-slate-100 dark:border-slate-700">
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300">
+              <Settings className="h-5 w-5 md:h-6 md:w-6" />
             </div>
-            <h3 className="text-[24px] font-semibold text-slate-800 dark:text-white">Settings</h3>
+            <h3 className="text-[20px] md:text-[24px] font-semibold text-slate-800 dark:text-white">Settings</h3>
           </div>
           
           <div className="space-y-6">

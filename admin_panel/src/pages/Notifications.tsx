@@ -11,6 +11,7 @@ import {
 import { db, isFirebaseDemo } from '../firebase';
 import Header from '../components/Header';
 import { Bell, Send, Trash2, Plus, Loader2, AlertCircle, CheckCircle2, FileText, PlayCircle, Library } from 'lucide-react';
+import { DEFAULT_BRANCHES, processBranches } from '../utils/branchUtils';
 
 interface Notification {
   id: string;
@@ -27,20 +28,8 @@ interface Notification {
   url?: string;
 }
 
-const BRANCHES = [
-  'All Branches',
-  'Computer Engineering',
-  'Information Technology',
-  'Electronics & Telecommunication',
-  'Mechanical Engineering',
-  'Civil Engineering',
-  'Artificial Intelligence & Data Science',
-  'Electrical Engineering',
-  'Chemical Engineering',
-  'Computer Science and Engineering',
-  'Electronics and Computer Engineering',
-  'Data Science'
-];
+const sortedBranches = processBranches([...DEFAULT_BRANCHES]);
+const BRANCHES = ['All Branches', ...sortedBranches.map(b => b.original)];
 
 export default function Notifications() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
